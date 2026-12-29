@@ -221,6 +221,8 @@ public sealed class ArchiveOutputSafetyTests : IDisposable
         if (initiallyPresent) File.WriteAllText(target, "previous");
         var approved = OutputApproval.Capture([target]);
         var service = new ArchiveService(overwriteExisting: true, approved: approved);
+        // Advance past one Windows NTFS ChangeTime clock tick (~15.6 ms) for same-length in-place overwrite.
+        await Task.Delay(40);
         File.WriteAllText(target, "external");
 
         var conflict = await Assert.ThrowsAsync<ArchiveDestinationConflictException>(
