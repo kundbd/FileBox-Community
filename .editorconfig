@@ -1,0 +1,25 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{cs,ps1}]
+indent_style = space
+indent_size = 4
+
+[*.{xaml,csproj,props,xml,yml,json,iss}]
+indent_style = space
+indent_size = 2
+
+[*.sln]
+end_of_line = crlf
+
+[*.isl]
+charset = utf-8-bom
+
+[licenses/*.txt]
+trim_trailing_whitespace = false
+

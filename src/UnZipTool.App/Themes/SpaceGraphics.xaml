@@ -1,0 +1,60 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Space workbench artwork: icy orbit + isometric cube / cyan scan card / warm assistant node. -->
+  <DrawingImage x:Key="SpaceArchiveGraphic">
+    <DrawingImage.Drawing><DrawingGroup>
+      <GeometryDrawing Brush="Transparent" Geometry="M0,0 H160 V100 H0 Z" />
+      <GeometryDrawing Geometry="M18,50 A62,27 0 1 1 142,50 A62,27 0 1 1 18,50">
+        <GeometryDrawing.Pen><Pen Brush="#9FB8E8" Thickness="1"><Pen.DashStyle><DashStyle Dashes="3 4" /></Pen.DashStyle></Pen></GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Brush="#EEF4FF" Geometry="M40,44 L80,24 L120,44 L80,64 Z">
+        <GeometryDrawing.Pen><Pen Brush="#2563EB" Thickness="1.5" /></GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Brush="#D7E6FF" Geometry="M40,66 L80,46 L120,66 L80,86 Z">
+        <GeometryDrawing.Pen><Pen Brush="#2563EB" Thickness="1.2" /></GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M40,44 V66 M80,64 V86 M120,44 V66 M80,24 V64">
+        <GeometryDrawing.Pen><Pen Brush="#5B8DEF" Thickness="0.9" /></GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Brush="#7C6BE8" Geometry="M133,19 A4,4 0 1 1 125,19 A4,4 0 1 1 133,19" />
+      <GeometryDrawing Brush="#2AA6C7" Geometry="M37,85 A3,3 0 1 1 31,85 A3,3 0 1 1 37,85" />
+    </DrawingGroup></DrawingImage.Drawing>
+  </DrawingImage>
+  <DrawingImage x:Key="SpaceCheckGraphic">
+    <DrawingImage.Drawing><DrawingGroup>
+      <GeometryDrawing Brush="Transparent" Geometry="M0,0 H160 V100 H0 Z" />
+      <GeometryDrawing Brush="#EAFBFD" Geometry="M30,12 H86 L114,40 V88 H30 Z">
+        <GeometryDrawing.Pen><Pen Brush="#0E7C8C" Thickness="1.6" /></GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M86,12 V40 H114 M44,52 H70 M44,62 H70 M44,72 H58">
+        <GeometryDrawing.Pen><Pen Brush="#0E7C8C" Thickness="1.1" /></GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M24,50 A46,46 0 1 1 116,50 A46,46 0 1 1 24,50">
+        <GeometryDrawing.Pen><Pen Brush="#2AA6C7" Thickness="0.9"><Pen.DashStyle><DashStyle Dashes="2 4" /></Pen.DashStyle></Pen></GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M120,64 L133,77 L152,48">
+        <GeometryDrawing.Pen><Pen Brush="#12B5A5" Thickness="3" /></GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Brush="#8FE3EC" Geometry="M18,16 H26 V24 H18 Z M140,20 H148 V28 H140 Z" />
+    </DrawingGroup></DrawingImage.Drawing>
+  </DrawingImage>
+  <DrawingImage x:Key="SpaceAssistantGraphic">
+    <DrawingImage.Drawing><DrawingGroup>
+      <GeometryDrawing Brush="Transparent" Geometry="M0,0 H160 V100 H0 Z" />
+      <GeometryDrawing Geometry="M80,48 L28,20 M80,48 L134,24 M80,48 L120,84 M80,48 L38,86 M28,20 L38,86 M134,24 L120,84">
+        <GeometryDrawing.Pen><Pen Brush="#E0A45C" Thickness="1.3"><Pen.DashStyle><DashStyle Dashes="2 3" /></Pen.DashStyle></Pen></GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Brush="#FFF0DA" Geometry="M64,30 H96 V66 H64 Z">
+        <GeometryDrawing.Pen><Pen Brush="#C2701C" Thickness="1.5" /></GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Brush="#FFD9A8" Geometry="M64,30 H96 V40 H64 Z" />
+      <GeometryDrawing Geometry="M72,48 H88 M72,56 H82">
+        <GeometryDrawing.Pen><Pen Brush="#C2701C" Thickness="1.2" /></GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Brush="#F0A93C" Geometry="M34,18 A6,6 0 1 1 22,18 A6,6 0 1 1 34,18 M142,24 A6,6 0 1 1 130,24 A6,6 0 1 1 142,24" />
+      <GeometryDrawing Brush="#E0762B" Geometry="M44,86 A6,6 0 1 1 32,86 A6,6 0 1 1 44,86 M126,84 A6,6 0 1 1 114,84 A6,6 0 1 1 126,84" />
+      <GeometryDrawing Geometry="M74,47 H86 M80,41 V53">
+        <GeometryDrawing.Pen><Pen Brush="#C2701C" Thickness="1.6" /></GeometryDrawing.Pen>
+      </GeometryDrawing>
+    </DrawingGroup></DrawingImage.Drawing>
+  </DrawingImage>
+</ResourceDictionary>

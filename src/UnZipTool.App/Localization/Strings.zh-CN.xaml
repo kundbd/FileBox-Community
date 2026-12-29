@@ -1,0 +1,977 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+  <sys:String x:Key="+ 添加压缩任务（zip）" xml:space="preserve">+ 添加压缩任务（zip）</sys:String>
+  <sys:String x:Key="+ 添加图片转换（jpg）" xml:space="preserve">+ 添加图片转换（jpg）</sys:String>
+  <sys:String x:Key="+ 添加文档转 PDF" xml:space="preserve">+ 添加文档转 PDF</sys:String>
+  <sys:String x:Key="+ 添加解压任务" xml:space="preserve">+ 添加解压任务</sys:String>
+  <sys:String x:Key="+ 逐个压缩为 ZIP" xml:space="preserve">+ 逐个压缩为 ZIP</sys:String>
+  <sys:String x:Key="01 / 当前压缩包" xml:space="preserve">01 / 当前压缩包</sys:String>
+  <sys:String x:Key="03 / 输出设置" xml:space="preserve">03 / 输出设置</sys:String>
+  <sys:String x:Key="1. 解压（必选）" xml:space="preserve">1. 解压（必选）</sys:String>
+  <sys:String x:Key="100 MB（网盘常见）" xml:space="preserve">100 MB（网盘常见）</sys:String>
+  <sys:String x:Key="2. 转换图片" xml:space="preserve">2. 转换图片</sys:String>
+  <sys:String x:Key="3. 文档转 PDF" xml:space="preserve">3. 文档转 PDF</sys:String>
+  <sys:String x:Key="4. 分类整理" xml:space="preserve">4. 分类整理</sys:String>
+  <sys:String x:Key="700 MB（CD）" xml:space="preserve">700 MB（CD）</sys:String>
+  <sys:String x:Key="7z 写入：逐文件 LZMA，支持空目录；暂不支持密码、固实压缩和分卷。" xml:space="preserve">7z 写入：逐文件 LZMA，支持空目录；暂不支持密码、固实压缩和分卷。</sys:String>
+  <sys:String x:Key="BMP（.bmp，无压缩，体积很大）" xml:space="preserve">BMP（.bmp，无压缩，体积很大）</sys:String>
+  <sys:String x:Key="Excel 97-2003（.xls）" xml:space="preserve">Excel 97-2003（.xls）</sys:String>
+  <sys:String x:Key="Excel 工作簿（.xlsx）" xml:space="preserve">Excel 工作簿（.xlsx）</sys:String>
+  <sys:String x:Key="GIF（.gif，最多 256 色）" xml:space="preserve">GIF（.gif，最多 256 色）</sys:String>
+  <sys:String x:Key="GitHub 仓库" xml:space="preserve">GitHub 仓库</sys:String>
+  <sys:String x:Key="JPEG 质量" xml:space="preserve">JPEG 质量</sys:String>
+  <sys:String x:Key="JPEG（.jpg，有损，可调质量）" xml:space="preserve">JPEG（.jpg，有损，可调质量）</sys:String>
+  <sys:String x:Key="LibreOffice / OpenOffice 的原生格式。" xml:space="preserve">LibreOffice / OpenOffice 的原生格式。</sys:String>
+  <sys:String x:Key="LibreOffice / OpenOffice 的原生演示格式。" xml:space="preserve">LibreOffice / OpenOffice 的原生演示格式。</sys:String>
+  <sys:String x:Key="LibreOffice / OpenOffice 的原生表格格式。" xml:space="preserve">LibreOffice / OpenOffice 的原生表格格式。</sys:String>
+  <sys:String x:Key="LibreOffice 主程序" xml:space="preserve">LibreOffice 主程序</sys:String>
+  <sys:String x:Key="ODF 文本文档（.odt）" xml:space="preserve">ODF 文本文档（.odt）</sys:String>
+  <sys:String x:Key="ODF 演示文稿（.odp）" xml:space="preserve">ODF 演示文稿（.odp）</sys:String>
+  <sys:String x:Key="ODF 电子表格（.ods）" xml:space="preserve">ODF 电子表格（.ods）</sys:String>
+  <sys:String x:Key="PDF（.pdf）" xml:space="preserve">PDF（.pdf）</sys:String>
+  <sys:String x:Key="PDF（.pdf，每张图一页）" xml:space="preserve">PDF（.pdf，每张图一页）</sys:String>
+  <sys:String x:Key="PNG / JPG / BMP / GIF / TIFF 等互转，多页 PDF 合成。" xml:space="preserve">PNG / JPG / BMP / GIF / TIFF 等互转，多页 PDF 合成。</sys:String>
+  <sys:String x:Key="PNG（.png，无损，支持透明）" xml:space="preserve">PNG（.png，无损，支持透明）</sys:String>
+  <sys:String x:Key="PowerPoint 97-2003（.ppt）" xml:space="preserve">PowerPoint 97-2003（.ppt）</sys:String>
+  <sys:String x:Key="PowerPoint 演示文稿（.pptx）" xml:space="preserve">PowerPoint 演示文稿（.pptx）</sys:String>
+  <sys:String x:Key="Stable 内置引擎，文件处理无需网络。" xml:space="preserve">Stable 内置引擎，文件处理无需网络。</sys:String>
+  <sys:String x:Key="TAR（.tar，仅打包不压缩）" xml:space="preserve">TAR（.tar，仅打包不压缩）</sys:String>
+  <sys:String x:Key="TIFF（.tif，无损，印刷常用）" xml:space="preserve">TIFF（.tif，无损，印刷常用）</sys:String>
+  <sys:String x:Key="Windows 中的任务已停用。" xml:space="preserve">Windows 中的任务已停用。</sys:String>
+  <sys:String x:Key="Word 97-2003（.doc）" xml:space="preserve">Word 97-2003（.doc）</sys:String>
+  <sys:String x:Key="Word 文档（.docx）" xml:space="preserve">Word 文档（.docx）</sys:String>
+  <sys:String x:Key="XML（.xml）" xml:space="preserve">XML（.xml）</sys:String>
+  <sys:String x:Key="ZIP 恢复" xml:space="preserve">ZIP 恢复</sys:String>
+  <sys:String x:Key="ZIP 核对 CRC 或加密认证；其他格式只报告数据流读取结果，不保证没有损坏。" xml:space="preserve">ZIP 核对 CRC 或加密认证；其他格式只报告数据流读取结果，不保证没有损坏。</sys:String>
+  <sys:String x:Key="ZIP（.zip，兼容性最好）" xml:space="preserve">ZIP（.zip，兼容性最好）</sys:String>
+  <sys:String x:Key="gz（.gz，仅单文件）" xml:space="preserve">gz（.gz，仅单文件）</sys:String>
+  <sys:String x:Key="tar.bz2（.tar.bz2）" xml:space="preserve">tar.bz2（.tar.bz2）</sys:String>
+  <sys:String x:Key="tar.gz（.tar.gz）" xml:space="preserve">tar.gz（.tar.gz）</sys:String>
+  <sys:String x:Key="{}{0} 不支持透明通道，透明区域会变成白色。" xml:space="preserve">{0} 不支持透明通道，透明区域会变成白色。</sys:String>
+  <sys:String x:Key="{}{0} 个压缩包 · {1} 个文件 · 合计 {2}" xml:space="preserve">{0} 个压缩包 · {1} 个文件 · 合计 {2}</sys:String>
+  <sys:String x:Key="{}{0} 项来源" xml:space="preserve">{0} 项来源</sys:String>
+  <sys:String x:Key="{}{0} 项来源 · 共 {1} 个文件 · 合计 {2}" xml:space="preserve">{0} 项来源 · 共 {1} 个文件 · 合计 {2}</sys:String>
+  <sys:String x:Key="{}{0}失败" xml:space="preserve">{0}失败</sys:String>
+  <sys:String x:Key="{}{0}完成" xml:space="preserve">{0}完成</sys:String>
+  <sys:String x:Key="{}{0}等{1}项" xml:space="preserve">{0}等{1}项</sys:String>
+  <sys:String x:Key="· 不会更改双击压缩包时的默认打开方式。" xml:space="preserve">· 不会更改双击压缩包时的默认打开方式。</sys:String>
+  <sys:String x:Key="· 仅为当前用户设置，无需管理员权限。" xml:space="preserve">· 仅为当前用户设置，无需管理员权限。</sys:String>
+  <sys:String x:Key="· 取消勾选只移除指向当前程序的菜单。" xml:space="preserve">· 取消勾选只移除指向当前程序的菜单。</sys:String>
+  <sys:String x:Key="· 在 Windows 11 中，请在「显示更多选项」中查找 FileBox CE 命令，也可使用「打开方式」。" xml:space="preserve">· 在 Windows 11 中，请在「显示更多选项」中查找 FileBox CE 命令，也可使用「打开方式」。</sys:String>
+  <sys:String x:Key="…另有 {0} 个失败。" xml:space="preserve">…另有 {0} 个失败。</sys:String>
+  <sys:String x:Key="…另有 {0} 个跳过。" xml:space="preserve">…另有 {0} 个跳过。</sys:String>
+  <sys:String x:Key="…另有 {0} 张失败。" xml:space="preserve">…另有 {0} 张失败。</sys:String>
+  <sys:String x:Key="…另有 {0} 张跳过。" xml:space="preserve">…另有 {0} 张跳过。</sys:String>
+  <sys:String x:Key="「{0}」不是有效的压缩包，或分卷不完整。请确认全部卷都在同一个文件夹里。" xml:space="preserve">「{0}」不是有效的压缩包，或分卷不完整。请确认全部卷都在同一个文件夹里。</sys:String>
+  <sys:String x:Key="「{0}」不是有效的压缩包，或文件已损坏不完整。" xml:space="preserve">「{0}」不是有效的压缩包，或文件已损坏不完整。</sys:String>
+  <sys:String x:Key="「{0}」当前状态为「{1}」，无法生成整理建议。" xml:space="preserve">「{0}」当前状态为「{1}」，无法生成整理建议。</sys:String>
+  <sys:String x:Key="上一级" xml:space="preserve">上一级</sys:String>
+  <sys:String x:Key="上次解压的结果不存在，请重新运行工作流。" xml:space="preserve">上次解压的结果不存在，请重新运行工作流。</sys:String>
+  <sys:String x:Key="上移" xml:space="preserve">上移</sys:String>
+  <sys:String x:Key="下移" xml:space="preserve">下移</sys:String>
+  <sys:String x:Key="不分卷" xml:space="preserve">不分卷</sys:String>
+  <sys:String x:Key="不分卷，输出单个压缩包。" xml:space="preserve">不分卷，输出单个压缩包。</sys:String>
+  <sys:String x:Key="不同格式的排版和字体可能有差异，请检查结果。" xml:space="preserve">不同格式的排版和字体可能有差异，请检查结果。</sys:String>
+  <sys:String x:Key="不想每次询问：在设置里把关闭行为改成「直接退出程序」。" xml:space="preserve">不想每次询问：在设置里把关闭行为改成「直接退出程序」。</sys:String>
+  <sys:String x:Key="不支持的格式：{0}（支持 zip / rar / 7z / tar / tar.gz / tar.bz2 / tar.xz）" xml:space="preserve">不支持的格式：{0}（支持 zip / rar / 7z / tar / tar.gz / tar.bz2 / tar.xz）</sys:String>
+  <sys:String x:Key="不能与分卷或自解压混用。外层名称和总体积仍可见。临时文件中可能含明文数据，密码只在内存中暂存。" xml:space="preserve">不能与分卷或自解压混用。外层名称和总体积仍可见。临时文件中可能含明文数据，密码只在内存中暂存。</sys:String>
+  <sys:String x:Key="主题" xml:space="preserve">主题</sys:String>
+  <sys:String x:Key="主题与配色会保存在这台电脑上。" xml:space="preserve">主题与配色会保存在这台电脑上。</sys:String>
+  <sys:String x:Key="仅 ZIP，不支持分卷；生成 Windows 64 位程序。" xml:space="preserve">仅 ZIP，不支持分卷；生成 Windows 64 位程序。</sys:String>
+  <sys:String x:Key="仅从列表移除，不会删除原文件" xml:space="preserve">仅从列表移除，不会删除原文件</sys:String>
+  <sys:String x:Key="仅单卷 ZIP。收件人需 .NET 10 桌面运行时（x64）。" xml:space="preserve">仅单卷 ZIP。收件人需 .NET 10 桌面运行时（x64）。</sys:String>
+  <sys:String x:Key="仅打包、不压缩，体积基本不变，主要用于 Unix 归档。" xml:space="preserve">仅打包、不压缩，体积基本不变，主要用于 Unix 归档。</sys:String>
+  <sys:String x:Key="仅支持 Windows 64 位、ZIP 数据，不支持分卷；不会自动运行包内程序。" xml:space="preserve">仅支持 Windows 64 位、ZIP 数据，不支持分卷；不会自动运行包内程序。</sys:String>
+  <sys:String x:Key="仅解压选中" xml:space="preserve">仅解压选中</sys:String>
+  <sys:String x:Key="仅解压选中（{0}）" xml:space="preserve">仅解压选中（{0}）</sys:String>
+  <sys:String x:Key="仍乱码时，请保留原包，向打包者确认文件名编码。" xml:space="preserve">仍乱码时，请保留原包，向打包者确认文件名编码。</sys:String>
+  <sys:String x:Key="从 ZIP 中删除这 {0} 个文件？失败时保留原压缩包。" xml:space="preserve">从 ZIP 中删除这 {0} 个文件？失败时保留原压缩包。</sys:String>
+  <sys:String x:Key="从下一个压缩包接着解压；已暂停期间不会开始新的包" xml:space="preserve">从下一个压缩包接着解压；已暂停期间不会开始新的包</sys:String>
+  <sys:String x:Key="代码" xml:space="preserve">代码</sys:String>
+  <sys:String x:Key="任务 ID" xml:space="preserve">任务 ID</sys:String>
+  <sys:String x:Key="任务列表" xml:space="preserve">任务列表</sys:String>
+  <sys:String x:Key="任务名称" xml:space="preserve">任务名称</sys:String>
+  <sys:String x:Key="任务定义无效。" xml:space="preserve">任务定义无效。</sys:String>
+  <sys:String x:Key="任务尚未结束。请先取消或等待任务完成，再退出文件盒子。" xml:space="preserve">任务尚未结束。请先取消或等待任务完成，再退出文件盒子。</sys:String>
+  <sys:String x:Key="任务已注册，无法显示自定义或停用的计划。" xml:space="preserve">任务已注册，无法显示自定义或停用的计划。</sys:String>
+  <sys:String x:Key="任务正在取消或收尾，请稍后重试。" xml:space="preserve">任务正在取消或收尾，请稍后重试。</sys:String>
+  <sys:String x:Key="任务没有源文件。" xml:space="preserve">任务没有源文件。</sys:String>
+  <sys:String x:Key="任务调度" xml:space="preserve">任务调度</sys:String>
+  <sys:String x:Key="会把子目录一并打包；同名文件将先询问。" xml:space="preserve">会把子目录一并打包；同名文件将先询问。</sys:String>
+  <sys:String x:Key="位置可疑" xml:space="preserve">位置可疑</sys:String>
+  <sys:String x:Key="你可以直接拖拽多个压缩包到这里，也可以从文件夹批量导入。" xml:space="preserve">你可以直接拖拽多个压缩包到这里，也可以从文件夹批量导入。</sys:String>
+  <sys:String x:Key="使用 AES-256 设置 ZIP 密码，无需安装 7-Zip。" xml:space="preserve">使用 AES-256 设置 ZIP 密码，无需安装 7-Zip。</sys:String>
+  <sys:String x:Key="使用 check/create/extract/recover；--json 输出结构化结果。" xml:space="preserve">使用 check/create/extract/recover；--json 输出结构化结果。</sys:String>
+  <sys:String x:Key="使用帮助" xml:space="preserve">使用帮助</sys:String>
+  <sys:String x:Key="使用帮助与常见问题（F1）" xml:space="preserve">使用帮助与常见问题（F1）</sys:String>
+  <sys:String x:Key="使用自动化工作流处理新到的压缩包。" xml:space="preserve">使用自动化工作流处理新到的压缩包。</sys:String>
+  <sys:String x:Key="例如：{0}" xml:space="preserve">例如：{0}</sys:String>
+  <sys:String x:Key="供程序读取。Word 和 Excel 使用不同的 XML 格式。" xml:space="preserve">供程序读取。Word 和 Excel 使用不同的 XML 格式。</sys:String>
+  <sys:String x:Key="依据" xml:space="preserve">依据</sys:String>
+  <sys:String x:Key="保存为" xml:space="preserve">保存为</sys:String>
+  <sys:String x:Key="保存名称" xml:space="preserve">保存名称</sys:String>
+  <sys:String x:Key="保存工作流规则失败。" xml:space="preserve">保存工作流规则失败。</sys:String>
+  <sys:String x:Key="保存规则" xml:space="preserve">保存规则</sys:String>
+  <sys:String x:Key="保护文件名（需密码）" xml:space="preserve">保护文件名（需密码）</sys:String>
+  <sys:String x:Key="保护真实文件名" xml:space="preserve">保护真实文件名</sys:String>
+  <sys:String x:Key="保持原处（类型不确定）" xml:space="preserve">保持原处（类型不确定）</sys:String>
+  <sys:String x:Key="保留在后台" xml:space="preserve">保留在后台</sys:String>
+  <sys:String x:Key="保留在后台运行" xml:space="preserve">保留在后台运行</sys:String>
+  <sys:String x:Key="保留基本排版，兼容性好。" xml:space="preserve">保留基本排版，兼容性好。</sys:String>
+  <sys:String x:Key="保留基本结构与样式，可用浏览器打开。" xml:space="preserve">保留基本结构与样式，可用浏览器打开。</sys:String>
+  <sys:String x:Key="保留页面布局，适合阅读或打印。" xml:space="preserve">保留页面布局，适合阅读或打印。</sys:String>
+  <sys:String x:Key="修改时间" xml:space="preserve">修改时间</sys:String>
+  <sys:String x:Key="停止监控" xml:space="preserve">停止监控</sys:String>
+  <sys:String x:Key="像素" xml:space="preserve">像素</sys:String>
+  <sys:String x:Key="先核实文件来源。遇到可疑文件或安全软件报警，请取消并核对发布信息。" xml:space="preserve">先核实文件来源。遇到可疑文件或安全软件报警，请取消并核对发布信息。</sys:String>
+  <sys:String x:Key="先确认本机装了 Microsoft Office 或 LibreOffice（界面会提示）。" xml:space="preserve">先确认本机装了 Microsoft Office 或 LibreOffice（界面会提示）。</sys:String>
+  <sys:String x:Key="先解压，再依次执行所选步骤。某一步失败时，后续步骤会跳过。" xml:space="preserve">先解压，再依次执行所选步骤。某一步失败时，后续步骤会跳过。</sys:String>
+  <sys:String x:Key="先选择一个压缩包，再打开文件助手查看建议。" xml:space="preserve">先选择一个压缩包，再打开文件助手查看建议。</sys:String>
+  <sys:String x:Key="全部" xml:space="preserve">全部</sys:String>
+  <sys:String x:Key="全部文件" xml:space="preserve">全部文件</sys:String>
+  <sys:String x:Key="共 {0} 个文件，其中 {1} 个当前无法转换" xml:space="preserve">共 {0} 个文件，其中 {1} 个当前无法转换</sys:String>
+  <sys:String x:Key="共 {0} 个文件，可全部转换" xml:space="preserve">共 {0} 个文件，可全部转换</sys:String>
+  <sys:String x:Key="共 {0} 张 · 合计 {1}" xml:space="preserve">共 {0} 张 · 合计 {1}</sys:String>
+  <sys:String x:Key="共 {0} 项 · 合计 {1}" xml:space="preserve">共 {0} 项 · 合计 {1}</sys:String>
+  <sys:String x:Key="共 {0} 项 · 按内置规则分类" xml:space="preserve">共 {0} 项 · 按内置规则分类</sys:String>
+  <sys:String x:Key="关了窗口，程序怎么还在运行？" xml:space="preserve">关了窗口，程序怎么还在运行？</sys:String>
+  <sys:String x:Key="关于" xml:space="preserve">关于</sys:String>
+  <sys:String x:Key="关于 文件盒子" xml:space="preserve">关于 文件盒子</sys:String>
+  <sys:String x:Key="关闭" xml:space="preserve">关闭</sys:String>
+  <sys:String x:Key="关闭 文件盒子" xml:space="preserve">关闭 文件盒子</sys:String>
+  <sys:String x:Key="关闭主窗口" xml:space="preserve">关闭主窗口</sys:String>
+  <sys:String x:Key="关闭主窗口时" xml:space="preserve">关闭主窗口时</sys:String>
+  <sys:String x:Key="关闭主窗口时选「保留在后台」，程序会隐藏主窗口，只留托盘图标。" xml:space="preserve">关闭主窗口时选「保留在后台」，程序会隐藏主窗口，只留托盘图标。</sys:String>
+  <sys:String x:Key="关闭应用后，Windows 仍会按计划运行。可在任务计划程序中查看或删除任务。" xml:space="preserve">关闭应用后，Windows 仍会按计划运行。可在任务计划程序中查看或删除任务。</sys:String>
+  <sys:String x:Key="关闭窗口" xml:space="preserve">关闭窗口</sys:String>
+  <sys:String x:Key="其他" xml:space="preserve">其他</sys:String>
+  <sys:String x:Key="内容" xml:space="preserve">内容</sys:String>
+  <sys:String x:Key="分卷包、固实 7z 与批量解压" xml:space="preserve">分卷包、固实 7z 与批量解压</sys:String>
+  <sys:String x:Key="分卷包不能只解压其中一个卷。" xml:space="preserve">分卷包不能只解压其中一个卷。</sys:String>
+  <sys:String x:Key="分卷包请确保所有分卷都在同一个文件夹里，选第一个分卷即可。" xml:space="preserve">分卷包请确保所有分卷都在同一个文件夹里，选第一个分卷即可。</sys:String>
+  <sys:String x:Key="分卷压缩" xml:space="preserve">分卷压缩</sys:String>
+  <sys:String x:Key="分卷大小" xml:space="preserve">分卷大小</sys:String>
+  <sys:String x:Key="分卷是纯字节切分，缺少任意一卷都无法还原。" xml:space="preserve">分卷是纯字节切分，缺少任意一卷都无法还原。</sys:String>
+  <sys:String x:Key="分卷要放在同一目录；固实 7z 只能顺序读取。" xml:space="preserve">分卷要放在同一目录；固实 7z 只能顺序读取。</sys:String>
+  <sys:String x:Key="分类" xml:space="preserve">分类</sys:String>
+  <sys:String x:Key="分类建议由你预览、确认后再执行。" xml:space="preserve">分类建议由你预览、确认后再执行。</sys:String>
+  <sys:String x:Key="分类按文件名和路径判断。撤销前会校验文件内容，避免还原已修改的文件。" xml:space="preserve">分类按文件名和路径判断。撤销前会校验文件内容，避免还原已修改的文件。</sys:String>
+  <sys:String x:Key="分类整理计划无法安全执行，已保留解压结果。" xml:space="preserve">分类整理计划无法安全执行，已保留解压结果。</sys:String>
+  <sys:String x:Key="切到「压缩」页，点「添加文件」或「添加文件夹」。" xml:space="preserve">切到「压缩」页，点「添加文件」或「添加文件夹」。</sys:String>
+  <sys:String x:Key="切到「图片转换」页，添加图片。" xml:space="preserve">切到「图片转换」页，添加图片。</sys:String>
+  <sys:String x:Key="切到「文档转换」页，添加待转换文件。" xml:space="preserve">切到「文档转换」页，添加待转换文件。</sys:String>
+  <sys:String x:Key="切换语言" xml:space="preserve">切换语言</sys:String>
+  <sys:String x:Key="创建 7z" xml:space="preserve">创建 7z</sys:String>
+  <sys:String x:Key="创建加密 ZIP" xml:space="preserve">创建加密 ZIP</sys:String>
+  <sys:String x:Key="删除包内文件" xml:space="preserve">删除包内文件</sys:String>
+  <sys:String x:Key="删除计划任务失败。" xml:space="preserve">删除计划任务失败。</sys:String>
+  <sys:String x:Key="删除选中的包内文件…" xml:space="preserve">删除选中的包内文件…</sys:String>
+  <sys:String x:Key="制作自解压文件" xml:space="preserve">制作自解压文件</sys:String>
+  <sys:String x:Key="刷新任务状态" xml:space="preserve">刷新任务状态</sys:String>
+  <sys:String x:Key="前置步骤失败，已跳过" xml:space="preserve">前置步骤失败，已跳过</sys:String>
+  <sys:String x:Key="功能" xml:space="preserve">功能</sys:String>
+  <sys:String x:Key="加入文件或文件夹，选一个尚不存在的 .7z 输出路径，点“开始压缩”。" xml:space="preserve">加入文件或文件夹，选一个尚不存在的 .7z 输出路径，点“开始压缩”。</sys:String>
+  <sys:String x:Key="加密 ZIP 会要求输入密码；检查期间可以取消。" xml:space="preserve">加密 ZIP 会要求输入密码；检查期间可以取消。</sys:String>
+  <sys:String x:Key="加密分卷会先生成临时加密包再切分，需要额外的磁盘空间。" xml:space="preserve">加密分卷会先生成临时加密包再切分，需要额外的磁盘空间。</sys:String>
+  <sys:String x:Key="加密压缩包与密码" xml:space="preserve">加密压缩包与密码</sys:String>
+  <sys:String x:Key="动态背景" xml:space="preserve">动态背景</sys:String>
+  <sys:String x:Key="助手不联网、不上传文件名，也不需要显卡。" xml:space="preserve">助手不联网、不上传文件名，也不需要显卡。</sys:String>
+  <sys:String x:Key="助手完全离线，用内置规则给出分类与建议，不连接模型服务。" xml:space="preserve">助手完全离线，用内置规则给出分类与建议，不连接模型服务。</sys:String>
+  <sys:String x:Key="勾选“保护文件名（需密码）”，保存为 ZIP 后开始压缩。" xml:space="preserve">勾选“保护文件名（需密码）”，保存为 ZIP 后开始压缩。</sys:String>
+  <sys:String x:Key="勾选后可以右键打开或解压压缩包，也可以右键压缩文件和文件夹。" xml:space="preserve">勾选后可以右键打开或解压压缩包，也可以右键压缩文件和文件夹。</sys:String>
+  <sys:String x:Key="包内按目录查找文件。" xml:space="preserve">包内按目录查找文件。</sys:String>
+  <sys:String x:Key="包内搜索后可以只解压选中的条目。" xml:space="preserve">包内搜索后可以只解压选中的条目。</sys:String>
+  <sys:String x:Key="包内文件" xml:space="preserve">包内文件</sys:String>
+  <sys:String x:Key="包内文件将在这里显示" xml:space="preserve">包内文件将在这里显示</sys:String>
+  <sys:String x:Key="包内有子目录或工程文件（如 {0}）：建议保留原有目录结构，不要打散重排。" xml:space="preserve">包内有子目录或工程文件（如 {0}）：建议保留原有目录结构，不要打散重排。</sys:String>
+  <sys:String x:Key="单包展开上限必须大于零，稳定等待时间不得为负数。" xml:space="preserve">单包展开上限必须大于零，稳定等待时间不得为负数。</sys:String>
+  <sys:String x:Key="单包解压量超过 {0} 时会停止。" xml:space="preserve">单包解压量超过 {0} 时会停止。</sys:String>
+  <sys:String x:Key="卫星" xml:space="preserve">卫星</sys:String>
+  <sys:String x:Key="即使打开 ZIP 报错，仍可点“尝试恢复 ZIP”。" xml:space="preserve">即使打开 ZIP 报错，仍可点“尝试恢复 ZIP”。</sys:String>
+  <sys:String x:Key="历史" xml:space="preserve">历史</sys:String>
+  <sys:String x:Key="压好后所有卷要一起保留，解压时选第一卷。" xml:space="preserve">压好后所有卷要一起保留，解压时选第一卷。</sys:String>
+  <sys:String x:Key="压缩" xml:space="preserve">压缩</sys:String>
+  <sys:String x:Key="压缩包" xml:space="preserve">压缩包</sys:String>
+  <sys:String x:Key="压缩包不存在或不可访问：" xml:space="preserve">压缩包不存在或不可访问：</sys:String>
+  <sys:String x:Key="压缩包名称无法生成安全的输出目录。" xml:space="preserve">压缩包名称无法生成安全的输出目录。</sys:String>
+  <sys:String x:Key="压缩包密码" xml:space="preserve">压缩包密码</sys:String>
+  <sys:String x:Key="压缩包密码（明文）" xml:space="preserve">压缩包密码（明文）</sys:String>
+  <sys:String x:Key="压缩包展开体积超过了工作流安全上限，已中止。" xml:space="preserve">压缩包展开体积超过了工作流安全上限，已中止。</sys:String>
+  <sys:String x:Key="压缩包展开尺寸无效。" xml:space="preserve">压缩包展开尺寸无效。</sys:String>
+  <sys:String x:Key="压缩包已加密，需要密码：" xml:space="preserve">压缩包已加密，需要密码：</sys:String>
+  <sys:String x:Key="压缩包文件" xml:space="preserve">压缩包文件</sys:String>
+  <sys:String x:Key="压缩包本身就有 {0}，解压后可能占用更多空间，请预留足够空间。" xml:space="preserve">压缩包本身就有 {0}，解压后可能占用更多空间，请预留足够空间。</sys:String>
+  <sys:String x:Key="压缩包本身没有记录编码时，任何工具都只能猜。" xml:space="preserve">压缩包本身没有记录编码时，任何工具都只能猜。</sys:String>
+  <sys:String x:Key="压缩包的保存位置" xml:space="preserve">压缩包的保存位置</sys:String>
+  <sys:String x:Key="压缩包路径" xml:space="preserve">压缩包路径</sys:String>
+  <sys:String x:Key="压缩失败：{0}" xml:space="preserve">压缩失败：{0}</sys:String>
+  <sys:String x:Key="压缩工作台" xml:space="preserve">压缩工作台</sys:String>
+  <sys:String x:Key="压缩引擎" xml:space="preserve">压缩引擎</sys:String>
+  <sys:String x:Key="压缩文件或文件夹" xml:space="preserve">压缩文件或文件夹</sys:String>
+  <sys:String x:Key="压缩格式" xml:space="preserve">压缩格式</sys:String>
+  <sys:String x:Key="压缩模式" xml:space="preserve">压缩模式</sys:String>
+  <sys:String x:Key="压缩级别" xml:space="preserve">压缩级别</sys:String>
+  <sys:String x:Key="压缩结果是一个 Windows 可执行文件。" xml:space="preserve">压缩结果是一个 Windows 可执行文件。</sys:String>
+  <sys:String x:Key="原路径" xml:space="preserve">原路径</sys:String>
+  <sys:String x:Key="双击在软件内预览文本或常见静态图片，不会运行包内程序。" xml:space="preserve">双击在软件内预览文本或常见静态图片，不会运行包内程序。</sys:String>
+  <sys:String x:Key="双击文本或 PNG/JPG/BMP 图片，在软件内预览。" xml:space="preserve">双击文本或 PNG/JPG/BMP 图片，在软件内预览。</sys:String>
+  <sys:String x:Key="发送" xml:space="preserve">发送</sys:String>
+  <sys:String x:Key="取消" xml:space="preserve">取消</sys:String>
+  <sys:String x:Key="取消或失败会保留原包。分卷、文件名保护包和非 ZIP 不支持编辑。加密条目保持加密，不将密码写入磁盘。" xml:space="preserve">取消或失败会保留原包。分卷、文件名保护包和非 ZIP 不支持编辑。加密条目保持加密，不将密码写入磁盘。</sys:String>
+  <sys:String x:Key="取消本次运行" xml:space="preserve">取消本次运行</sys:String>
+  <sys:String x:Key="取消解压" xml:space="preserve">取消解压</sys:String>
+  <sys:String x:Key="取消选定任务" xml:space="preserve">取消选定任务</sys:String>
+  <sys:String x:Key="取消：停止后续操作（默认）" xml:space="preserve">取消：停止后续操作（默认）</sys:String>
+  <sys:String x:Key="另一个任务正在使用此配置或处理记录，请稍后再试。" xml:space="preserve">另一个任务正在使用此配置或处理记录，请稍后再试。</sys:String>
+  <sys:String x:Key="另存可校验的数据，不覆盖原包；无法重建缺失的数据。" xml:space="preserve">另存可校验的数据，不覆盖原包；无法重建缺失的数据。</sys:String>
+  <sys:String x:Key="只保留文字，丢失所有排版、图片与表格。" xml:space="preserve">只保留文字，丢失所有排版、图片与表格。</sys:String>
+  <sys:String x:Key="只保留通过 CRC 或加密认证的数据，不修改原包。无法重建缺失内容；中央目录损坏的 AES 包、分卷和非 ZIP 暂不支持恢复。" xml:space="preserve">只保留通过 CRC 或加密认证的数据，不修改原包。无法重建缺失内容；中央目录损坏的 AES 包、分卷和非 ZIP 暂不支持恢复。</sys:String>
+  <sys:String x:Key="只在你点击时，用默认浏览器打开 GitHub 发布页。" xml:space="preserve">只在你点击时，用默认浏览器打开 GitHub 发布页。</sys:String>
+  <sys:String x:Key="只对扁平列表开放；确认后才会移动文件" xml:space="preserve">只对扁平列表开放；确认后才会移动文件</sys:String>
+  <sys:String x:Key="只撤销当前窗口内的这次整理；关闭窗口后不保留撤销记录。" xml:space="preserve">只撤销当前窗口内的这次整理；关闭窗口后不保留撤销记录。</sys:String>
+  <sys:String x:Key="只监控可信目录。关闭应用会停止本次监控。" xml:space="preserve">只监控可信目录。关闭应用会停止本次监控。</sys:String>
+  <sys:String x:Key="只解压列表中选中的文件（Ctrl / Shift 可多选）" xml:space="preserve">只解压列表中选中的文件（Ctrl / Shift 可多选）</sys:String>
+  <sys:String x:Key="只重新读取并解压这一项，不影响其余项" xml:space="preserve">只重新读取并解压这一项，不影响其余项</sys:String>
+  <sys:String x:Key="只预览：不会移动任何文件" xml:space="preserve">只预览：不会移动任何文件</sys:String>
+  <sys:String x:Key="可以整理：确认后会把文件移动到下面的分类文件夹" xml:space="preserve">可以整理：确认后会把文件移动到下面的分类文件夹</sys:String>
+  <sys:String x:Key="可创建 ZIP、TAR、tar.gz、tar.bz2、gz 等，压缩选项随格式而变化。" xml:space="preserve">可创建 ZIP、TAR、tar.gz、tar.bz2、gz 等，压缩选项随格式而变化。</sys:String>
+  <sys:String x:Key="可同时处理多个任务，源文件和已有结果会保留。" xml:space="preserve">可同时处理多个任务，源文件和已有结果会保留。</sys:String>
+  <sys:String x:Key="可在 PowerShell 中运行 Get-FileHash，后面加上下载文件的路径。" xml:space="preserve">可在 PowerShell 中运行 Get-FileHash，后面加上下载文件的路径。</sys:String>
+  <sys:String x:Key="可在解压页的输出路径框中更改保存位置。" xml:space="preserve">可在解压页的输出路径框中更改保存位置。</sys:String>
+  <sys:String x:Key="可添加 Word、Excel、PowerPoint 和 ODF 文件。支持的格式取决于本机引擎。" xml:space="preserve">可添加 Word、Excel、PowerPoint 和 ODF 文件。支持的格式取决于本机引擎。</sys:String>
+  <sys:String x:Key="可添加文件；先选中列表项目再删除，重命名时只选一个文件。" xml:space="preserve">可添加文件；先选中列表项目再删除，重命名时只选一个文件。</sys:String>
+  <sys:String x:Key="可点击「撤销本次整理」还原。关闭此窗口后不再保留撤销记录。" xml:space="preserve">可点击「撤销本次整理」还原。关闭此窗口后不再保留撤销记录。</sys:String>
+  <sys:String x:Key="可转换的文档" xml:space="preserve">可转换的文档</sys:String>
+  <sys:String x:Key="合并压缩" xml:space="preserve">合并压缩</sys:String>
+  <sys:String x:Key="合成 PDF 时按列表顺序排列页面，可以用上移 / 下移调整。" xml:space="preserve">合成 PDF 时按列表顺序排列页面，可以用上移 / 下移调整。</sys:String>
+  <sys:String x:Key="同名计划任务属于其他程序或使用了不同操作，已保留。" xml:space="preserve">同名计划任务属于其他程序或使用了不同操作，已保留。</sys:String>
+  <sys:String x:Key="同时运行的任务数" xml:space="preserve">同时运行的任务数</sys:String>
+  <sys:String x:Key="否：取消本次操作（默认，不新建目录，也不写入任何文件）" xml:space="preserve">否：取消本次操作（默认，不新建目录，也不写入任何文件）</sys:String>
+  <sys:String x:Key="否：跳过这一项（不写入）" xml:space="preserve">否：跳过这一项（不写入）</sys:String>
+  <sys:String x:Key="含 GBK 中文密码的老包也能解开。" xml:space="preserve">含 GBK 中文密码的老包也能解开。</sys:String>
+  <sys:String x:Key="含 {0} 个可转 PDF 的文档（如 {1}）：可在「文档转换」里转换，前提是本机已安装 Microsoft Office 或 LibreOffice。" xml:space="preserve">含 {0} 个可转 PDF 的文档（如 {1}）：可在「文档转换」里转换，前提是本机已安装 Microsoft Office 或 LibreOffice。</sys:String>
+  <sys:String x:Key="含 {0} 张可转换的图片（如 {1}）：可在「图片转换」里互转 PNG / JPG / BMP / GIF / TIFF，或合成 PDF。" xml:space="preserve">含 {0} 张可转换的图片（如 {1}）：可在「图片转换」里互转 PNG / JPG / BMP / GIF / TIFF，或合成 PDF。</sys:String>
+  <sys:String x:Key="启用智能解压" xml:space="preserve">启用智能解压</sys:String>
+  <sys:String x:Key="命令：FileBox.exe --archive help。" xml:space="preserve">命令：FileBox.exe --archive help。</sys:String>
+  <sys:String x:Key="固实 7z 选中部分文件时仍可能需要读取前面的数据。" xml:space="preserve">固实 7z 选中部分文件时仍可能需要读取前面的数据。</sys:String>
+  <sys:String x:Key="图片" xml:space="preserve">图片</sys:String>
+  <sys:String x:Key="图片文件" xml:space="preserve">图片文件</sys:String>
+  <sys:String x:Key="图片格式互转与合成 PDF" xml:space="preserve">图片格式互转与合成 PDF</sys:String>
+  <sys:String x:Key="图片格式转换" xml:space="preserve">图片格式转换</sys:String>
+  <sys:String x:Key="图片目标格式" xml:space="preserve">图片目标格式</sys:String>
+  <sys:String x:Key="图片目标格式不受支持。" xml:space="preserve">图片目标格式不受支持。</sys:String>
+  <sys:String x:Key="图片转 JPG（{0}）" xml:space="preserve">图片转 JPG（{0}）</sys:String>
+  <sys:String x:Key="图片转换" xml:space="preserve">图片转换</sys:String>
+  <sys:String x:Key="图片转换暂不支持此图片格式。" xml:space="preserve">图片转换暂不支持此图片格式。</sys:String>
+  <sys:String x:Key="图片转换模式" xml:space="preserve">图片转换模式</sys:String>
+  <sys:String x:Key="图片输出目录" xml:space="preserve">图片输出目录</sys:String>
+  <sys:String x:Key="在「压缩」页添加文件，勾选「自解压文件（EXE）」。" xml:space="preserve">在「压缩」页添加文件，勾选「自解压文件（EXE）」。</sys:String>
+  <sys:String x:Key="在「解压」页点「浏览」选择压缩包，或直接把文件拖进窗口。" xml:space="preserve">在「解压」页点「浏览」选择压缩包，或直接把文件拖进窗口。</sys:String>
+  <sys:String x:Key="在任务调度中管理多个本地任务。" xml:space="preserve">在任务调度中管理多个本地任务。</sys:String>
+  <sys:String x:Key="在压缩页设置「分卷大小」。" xml:space="preserve">在压缩页设置「分卷大小」。</sys:String>
+  <sys:String x:Key="在压缩页面加入来源，点“设置密码”。" xml:space="preserve">在压缩页面加入来源，点“设置密码”。</sys:String>
+  <sys:String x:Key="在右键菜单中显示 文件盒子" xml:space="preserve">在右键菜单中显示 文件盒子</sys:String>
+  <sys:String x:Key="在资源管理器中打开本次解压的目录" xml:space="preserve">在资源管理器中打开本次解压的目录</sys:String>
+  <sys:String x:Key="处理同一输出目录的任务会排队等待，避免并发写入。" xml:space="preserve">处理同一输出目录的任务会排队等待，避免并发写入。</sys:String>
+  <sys:String x:Key="处理步骤" xml:space="preserve">处理步骤</sys:String>
+  <sys:String x:Key="处理记录" xml:space="preserve">处理记录</sys:String>
+  <sys:String x:Key="复制" xml:space="preserve">复制</sys:String>
+  <sys:String x:Key="外层用 AES-256 加密，内层是普通 ZIP。" xml:space="preserve">外层用 AES-256 加密，内层是普通 ZIP。</sys:String>
+  <sys:String x:Key="外观" xml:space="preserve">外观</sys:String>
+  <sys:String x:Key="多次拖入压缩包可追加队列，每行可填写自己的输出目录。" xml:space="preserve">多次拖入压缩包可追加队列，每行可填写自己的输出目录。</sys:String>
+  <sys:String x:Key="大小" xml:space="preserve">大小</sys:String>
+  <sys:String x:Key="失败 {0} 个：" xml:space="preserve">失败 {0} 个：</sys:String>
+  <sys:String x:Key="失败 {0} 张：" xml:space="preserve">失败 {0} 张：</sys:String>
+  <sys:String x:Key="字体" xml:space="preserve">字体</sys:String>
+  <sys:String x:Key="完全离线，不需要联网" xml:space="preserve">完全离线，不需要联网</sys:String>
+  <sys:String x:Key="完成后可以直接用文件盒子打开和解压，命令行可用 --format 7z。" xml:space="preserve">完成后可以直接用文件盒子打开和解压，命令行可用 --format 7z。</sys:String>
+  <sys:String x:Key="定时刷新" xml:space="preserve">定时刷新</sys:String>
+  <sys:String x:Key="宽" xml:space="preserve">宽</sys:String>
+  <sys:String x:Key="密码" xml:space="preserve">密码</sys:String>
+  <sys:String x:Key="密码、压缩级别与分卷选项取决于所选格式。" xml:space="preserve">密码、压缩级别与分卷选项取决于所选格式。</sys:String>
+  <sys:String x:Key="密码不保存，忘记后无法恢复。ZIP 内文件名仍可见。" xml:space="preserve">密码不保存，忘记后无法恢复。ZIP 内文件名仍可见。</sys:String>
+  <sys:String x:Key="密码通过 --password-env 环境变量名传入，避免出现在命令行；自动化创建和解压不覆盖已有目标。" xml:space="preserve">密码通过 --password-env 环境变量名传入，避免出现在命令行；自动化创建和解压不覆盖已有目标。</sys:String>
+  <sys:String x:Key="富文本（.rtf）" xml:space="preserve">富文本（.rtf）</sys:String>
+  <sys:String x:Key="对照发布页的 SHA256SUMS.txt 核验下载文件的 SHA-256。" xml:space="preserve">对照发布页的 SHA256SUMS.txt 核验下载文件的 SHA-256。</sys:String>
+  <sys:String x:Key="导出为纯文本，只保留一张工作表。" xml:space="preserve">导出为纯文本，只保留一张工作表。</sys:String>
+  <sys:String x:Key="导出当前文档" xml:space="preserve">导出当前文档</sys:String>
+  <sys:String x:Key="将可校验文件另存到新目录。" xml:space="preserve">将可校验文件另存到新目录。</sys:String>
+  <sys:String x:Key="将替换整组 {0} 个旧分卷。多出的旧卷会被移除。" xml:space="preserve">将替换整组 {0} 个旧分卷。多出的旧卷会被移除。</sys:String>
+  <sys:String x:Key="将转换为 {0}（{1}）" xml:space="preserve">将转换为 {0}（{1}）</sys:String>
+  <sys:String x:Key="将还原本次整理移动的文件。文件已改变或原位置已有文件时会停止，不会覆盖。" xml:space="preserve">将还原本次整理移动的文件。文件已改变或原位置已有文件时会停止，不会覆盖。</sys:String>
+  <sys:String x:Key="小提示" xml:space="preserve">小提示</sys:String>
+  <sys:String x:Key="尝试恢复 ZIP…" xml:space="preserve">尝试恢复 ZIP…</sys:String>
+  <sys:String x:Key="尝试恢复损坏 ZIP" xml:space="preserve">尝试恢复损坏 ZIP</sys:String>
+  <sys:String x:Key="就绪" xml:space="preserve">就绪</sys:String>
+  <sys:String x:Key="展开 / 收起工具" xml:space="preserve">展开 / 收起工具</sys:String>
+  <sys:String x:Key="展开后可选择常用工具。拖入文件，确认后开始。" xml:space="preserve">展开后可选择常用工具。拖入文件，确认后开始。</sys:String>
+  <sys:String x:Key="展开工具" xml:space="preserve">展开工具</sys:String>
+  <sys:String x:Key="展开或收起检查详情" xml:space="preserve">展开或收起检查详情</sys:String>
+  <sys:String x:Key="工作台" xml:space="preserve">工作台</sys:String>
+  <sys:String x:Key="工作流" xml:space="preserve">工作流</sys:String>
+  <sys:String x:Key="工作流处理记录中存在无效条目。" xml:space="preserve">工作流处理记录中存在无效条目。</sys:String>
+  <sys:String x:Key="工作流已取消" xml:space="preserve">工作流已取消</sys:String>
+  <sys:String x:Key="工作流已在步骤边界暂停" xml:space="preserve">工作流已在步骤边界暂停</sys:String>
+  <sys:String x:Key="工作流已完成，但处理记录保存失败。" xml:space="preserve">工作流已完成，但处理记录保存失败。</sys:String>
+  <sys:String x:Key="工作流必须包含解压，重试次数为 0–5，稳定等待为 1–600 秒，安全上限必须大于零。" xml:space="preserve">工作流必须包含解压，重试次数为 0–5，稳定等待为 1–600 秒，安全上限必须大于零。</sys:String>
+  <sys:String x:Key="工作流执行完成" xml:space="preserve">工作流执行完成</sys:String>
+  <sys:String x:Key="工作流源文件与监控记录不一致。" xml:space="preserve">工作流源文件与监控记录不一致。</sys:String>
+  <sys:String x:Key="工作流规则" xml:space="preserve">工作流规则</sys:String>
+  <sys:String x:Key="工作流规则已保存。" xml:space="preserve">工作流规则已保存。</sys:String>
+  <sys:String x:Key="工具" xml:space="preserve">工具</sys:String>
+  <sys:String x:Key="已保存智能解压目录。" xml:space="preserve">已保存智能解压目录。</sys:String>
+  <sys:String x:Key="已关闭" xml:space="preserve">已关闭</sys:String>
+  <sys:String x:Key="已取消" xml:space="preserve">已取消</sys:String>
+  <sys:String x:Key="已取消压缩：目标文件已存在，未写入「{0}」。" xml:space="preserve">已取消压缩：目标文件已存在，未写入「{0}」。</sys:String>
+  <sys:String x:Key="已取消解压：输出目录已有内容，未写入「{0}」。" xml:space="preserve">已取消解压：输出目录已有内容，未写入「{0}」。</sys:String>
+  <sys:String x:Key="已取消转换：已处理 {0} 项，其余未处理。" xml:space="preserve">已取消转换：已处理 {0} 项，其余未处理。</sys:String>
+  <sys:String x:Key="已取消转换：已处理 {0}/{1} 个文件，其余未处理。" xml:space="preserve">已取消转换：已处理 {0}/{1} 个文件，其余未处理。</sys:String>
+  <sys:String x:Key="已取消重试「{0}」（需要密码）。" xml:space="preserve">已取消重试「{0}」（需要密码）。</sys:String>
+  <sys:String x:Key="已取消：完成 {0} 个，跳过 {1} 个，{2} 个失败。" xml:space="preserve">已取消：完成 {0} 个，跳过 {1} 个，{2} 个失败。</sys:String>
+  <sys:String x:Key="已启用智能解压。" xml:space="preserve">已启用智能解压。</sys:String>
+  <sys:String x:Key="已启用智能解压，下次运行 {0}。" xml:space="preserve">已启用智能解压，下次运行 {0}。</sys:String>
+  <sys:String x:Key="已在文件边界暂停。" xml:space="preserve">已在文件边界暂停。</sys:String>
+  <sys:String x:Key="已在步骤边界暂停" xml:space="preserve">已在步骤边界暂停</sys:String>
+  <sys:String x:Key="已在步骤边界暂停。" xml:space="preserve">已在步骤边界暂停。</sys:String>
+  <sys:String x:Key="已完成" xml:space="preserve">已完成</sys:String>
+  <sys:String x:Key="已完成的结果丢失或内容已改变，请检查后重新运行：" xml:space="preserve">已完成的结果丢失或内容已改变，请检查后重新运行：</sys:String>
+  <sys:String x:Key="已就绪：{0} 个压缩包（{1}）" xml:space="preserve">已就绪：{0} 个压缩包（{1}）</sys:String>
+  <sys:String x:Key="已就绪：{0} 个可解压，{1} 个有问题（见列表标注）" xml:space="preserve">已就绪：{0} 个可解压，{1} 个有问题（见列表标注）</sys:String>
+  <sys:String x:Key="已就绪：{0}（共 {1} 个文件）" xml:space="preserve">已就绪：{0}（共 {1} 个文件）</sys:String>
+  <sys:String x:Key="已就绪：{0}（共 {1} 个文件，合计 {2}）" xml:space="preserve">已就绪：{0}（共 {1} 个文件，合计 {2}）</sys:String>
+  <sys:String x:Key="已扫描 {0} 个压缩包，本轮待处理 {1} 个。" xml:space="preserve">已扫描 {0} 个压缩包，本轮待处理 {1} 个。</sys:String>
+  <sys:String x:Key="已把 {0} 个文件移动到分类文件夹。" xml:space="preserve">已把 {0} 个文件移动到分类文件夹。</sys:String>
+  <sys:String x:Key="已把「{0}」{1}；只调整队列顺序，不影响已完成的项。" xml:space="preserve">已把「{0}」{1}；只调整队列顺序，不影响已完成的项。</sys:String>
+  <sys:String x:Key="已把「{0}」移出列表，队列已空；原压缩包保留在磁盘原位置，未删除。" xml:space="preserve">已把「{0}」移出列表，队列已空；原压缩包保留在磁盘原位置，未删除。</sys:String>
+  <sys:String x:Key="已把「{0}」移出列表；原压缩包保留在磁盘原位置，未删除。" xml:space="preserve">已把「{0}」移出列表；原压缩包保留在磁盘原位置，未删除。</sys:String>
+  <sys:String x:Key="已暂停，尚未开始。" xml:space="preserve">已暂停，尚未开始。</sys:String>
+  <sys:String x:Key="已有其他位置或不完整的菜单记录。勾选后将使用当前程序。" xml:space="preserve">已有其他位置或不完整的菜单记录。勾选后将使用当前程序。</sys:String>
+  <sys:String x:Key="已移动 {0} 个文件。" xml:space="preserve">已移动 {0} 个文件。</sys:String>
+  <sys:String x:Key="已经是 PDF，无需转换" xml:space="preserve">已经是 PDF，无需转换</sys:String>
+  <sys:String x:Key="已解压 {0}，但处理记录保存失败，本轮已停止。" xml:space="preserve">已解压 {0}，但处理记录保存失败，本轮已停止。</sys:String>
+  <sys:String x:Key="已解压选中的 {0} 个文件 → {1}" xml:space="preserve">已解压选中的 {0} 个文件 → {1}</sys:String>
+  <sys:String x:Key="已设置密码" xml:space="preserve">已设置密码</sys:String>
+  <sys:String x:Key="已跳过" xml:space="preserve">已跳过</sys:String>
+  <sys:String x:Key="已跳过压缩：目标文件已存在，未覆盖「{0}」。" xml:space="preserve">已跳过压缩：目标文件已存在，未覆盖「{0}」。</sys:String>
+  <sys:String x:Key="已跳过解压：输出目录已有内容，未覆盖「{0}」。" xml:space="preserve">已跳过解压：输出目录已有内容，未覆盖「{0}」。</sys:String>
+  <sys:String x:Key="已跳过：{0}（输出目录已有内容，未覆盖）" xml:space="preserve">已跳过：{0}（输出目录已有内容，未覆盖）</sys:String>
+  <sys:String x:Key="已转换 {0} 个文件为 {1}" xml:space="preserve">已转换 {0} 个文件为 {1}</sys:String>
+  <sys:String x:Key="已转换 {0} 张图片为 {1}。" xml:space="preserve">已转换 {0} 张图片为 {1}。</sys:String>
+  <sys:String x:Key="已达到本任务重试次数上限。" xml:space="preserve">已达到本任务重试次数上限。</sys:String>
+  <sys:String x:Key="已达到重试上限（{0} 次）。" xml:space="preserve">已达到重试上限（{0} 次）。</sys:String>
+  <sys:String x:Key="已还原 {0} 个文件，剩余 {1} 个待还原。" xml:space="preserve">已还原 {0} 个文件，剩余 {1} 个待还原。</sys:String>
+  <sys:String x:Key="已追加 {0} 个压缩包，正在读取内容…" xml:space="preserve">已追加 {0} 个压缩包，正在读取内容…</sys:String>
+  <sys:String x:Key="已选择 {0} 个压缩包，正在读取内容…" xml:space="preserve">已选择 {0} 个压缩包，正在读取内容…</sys:String>
+  <sys:String x:Key="已重新检测：转换引擎 {0} 可用。" xml:space="preserve">已重新检测：转换引擎 {0} 可用。</sys:String>
+  <sys:String x:Key="已重置处理记录。" xml:space="preserve">已重置处理记录。</sys:String>
+  <sys:String x:Key="帮助" xml:space="preserve">帮助</sys:String>
+  <sys:String x:Key="帮助中心" xml:space="preserve">帮助中心</sys:String>
+  <sys:String x:Key="帮助中心 文件盒子" xml:space="preserve">帮助中心 文件盒子</sys:String>
+  <sys:String x:Key="帮助内容保存在本机。" xml:space="preserve">帮助内容保存在本机。</sys:String>
+  <sys:String x:Key="帮助分类" xml:space="preserve">帮助分类</sys:String>
+  <sys:String x:Key="常用入口" xml:space="preserve">常用入口</sys:String>
+  <sys:String x:Key="常见问题" xml:space="preserve">常见问题</sys:String>
+  <sys:String x:Key="应用主题" xml:space="preserve">应用主题</sys:String>
+  <sys:String x:Key="建议" xml:space="preserve">建议</sys:String>
+  <sys:String x:Key="建议位置" xml:space="preserve">建议位置</sys:String>
+  <sys:String x:Key="开始前用“上移/下移”调序；运行时点“暂停”，当前包会先完成。" xml:space="preserve">开始前用“上移/下移”调序；运行时点“暂停”，当前包会先完成。</sys:String>
+  <sys:String x:Key="开始压缩" xml:space="preserve">开始压缩</sys:String>
+  <sys:String x:Key="开始检查" xml:space="preserve">开始检查</sys:String>
+  <sys:String x:Key="开始检查  ›" xml:space="preserve">开始检查  ›</sys:String>
+  <sys:String x:Key="开始监控" xml:space="preserve">开始监控</sys:String>
+  <sys:String x:Key="开始解压" xml:space="preserve">开始解压</sys:String>
+  <sys:String x:Key="开始转换" xml:space="preserve">开始转换</sys:String>
+  <sys:String x:Key="开始转换图片" xml:space="preserve">开始转换图片</sys:String>
+  <sys:String x:Key="开源许可" xml:space="preserve">开源许可</sys:String>
+  <sys:String x:Key="开源许可证" xml:space="preserve">开源许可证</sys:String>
+  <sys:String x:Key="强调配色" xml:space="preserve">强调配色</sys:String>
+  <sys:String x:Key="当前不可用" xml:space="preserve">当前不可用</sys:String>
+  <sys:String x:Key="当前使用" xml:space="preserve">当前使用</sys:String>
+  <sys:String x:Key="当前压缩包的密码只缓存在内存中。移出列表、清空选择或彻底退出可清除缓存。" xml:space="preserve">当前压缩包的密码只缓存在内存中。移出列表、清空选择或彻底退出可清除缓存。</sys:String>
+  <sys:String x:Key="当前引擎不支持此{0}格式，请检查 LibreOffice 是否可用。" xml:space="preserve">当前引擎不支持此{0}格式，请检查 LibreOffice 是否可用。</sys:String>
+  <sys:String x:Key="当前状态：已启用。在压缩包上点右键即可看到。" xml:space="preserve">当前状态：已启用。在压缩包上点右键即可看到。</sys:String>
+  <sys:String x:Key="当前状态：未启用。" xml:space="preserve">当前状态：未启用。</sys:String>
+  <sys:String x:Key="当前环境未注册图片转换引擎。" xml:space="preserve">当前环境未注册图片转换引擎。</sys:String>
+  <sys:String x:Key="当前预览版未做代码签名。" xml:space="preserve">当前预览版未做代码签名。</sys:String>
+  <sys:String x:Key="当文件列表没有子目录、分类明确、没有同名冲突，且目录是本次解压新建的，才可确认整理。" xml:space="preserve">当文件列表没有子目录、分类明确、没有同名冲突，且目录是本次解压新建的，才可确认整理。</sys:String>
+  <sys:String x:Key="待解压的压缩包" xml:space="preserve">待解压的压缩包</sys:String>
+  <sys:String x:Key="待转换图片" xml:space="preserve">待转换图片</sys:String>
+  <sys:String x:Key="待转换文件" xml:space="preserve">待转换文件</sys:String>
+  <sys:String x:Key="快速（体积较大）" xml:space="preserve">快速（体积较大）</sys:String>
+  <sys:String x:Key="恒星" xml:space="preserve">恒星</sys:String>
+  <sys:String x:Key="恢复结果" xml:space="preserve">恢复结果</sys:String>
+  <sys:String x:Key="想彻底退出：右键托盘图标选「退出」，或双击托盘图标恢复窗口后选「退出程序」。" xml:space="preserve">想彻底退出：右键托盘图标选「退出」，或双击托盘图标恢复窗口后选「退出程序」。</sys:String>
+  <sys:String x:Key="成功 {0} · 失败 {1} · 跳过 {2}" xml:space="preserve">成功 {0} · 失败 {1} · 跳过 {2}</sys:String>
+  <sys:String x:Key="成功 {0} 个。" xml:space="preserve">成功 {0} 个。</sys:String>
+  <sys:String x:Key="成功 {0} 张。" xml:space="preserve">成功 {0} 张。</sys:String>
+  <sys:String x:Key="或点击选择文件" xml:space="preserve">或点击选择文件</sys:String>
+  <sys:String x:Key="所有文件" xml:space="preserve">所有文件</sys:String>
+  <sys:String x:Key="所有程序" xml:space="preserve">所有程序</sys:String>
+  <sys:String x:Key="打开" xml:space="preserve">打开</sys:String>
+  <sys:String x:Key="打开上方路径的压缩包（Enter 亦可）" xml:space="preserve">打开上方路径的压缩包（Enter 亦可）</sys:String>
+  <sys:String x:Key="打开加密包时会弹出密码输入框，输入后回车。" xml:space="preserve">打开加密包时会弹出密码输入框，输入后回车。</sys:String>
+  <sys:String x:Key="打开压缩包" xml:space="preserve">打开压缩包</sys:String>
+  <sys:String x:Key="打开压缩包后点「检查压缩包」。" xml:space="preserve">打开压缩包后点「检查压缩包」。</sys:String>
+  <sys:String x:Key="打开压缩包后，点「查看分类建议」。" xml:space="preserve">打开压缩包后，点「查看分类建议」。</sys:String>
+  <sys:String x:Key="打开压缩包，使用“全部文件”下拉框选择目录；“上一级”返回父目录。" xml:space="preserve">打开压缩包，使用“全部文件”下拉框选择目录；“上一级”返回父目录。</sys:String>
+  <sys:String x:Key="打开失败：{0}" xml:space="preserve">打开失败：{0}</sys:String>
+  <sys:String x:Key="打开文件夹" xml:space="preserve">打开文件夹</sys:String>
+  <sys:String x:Key="打开普通 ZIP，点“编辑 ZIP”。" xml:space="preserve">打开普通 ZIP，点“编辑 ZIP”。</sys:String>
+  <sys:String x:Key="打开目录" xml:space="preserve">打开目录</sys:String>
+  <sys:String x:Key="打开这一项真正解压到的目录" xml:space="preserve">打开这一项真正解压到的目录</sys:String>
+  <sys:String x:Key="托盘图标创建失败时窗口保持打开，可到设置里选择「直接退出程序」。" xml:space="preserve">托盘图标创建失败时窗口保持打开，可到设置里选择「直接退出程序」。</sys:String>
+  <sys:String x:Key="执行失败" xml:space="preserve">执行失败</sys:String>
+  <sys:String x:Key="执行失败。" xml:space="preserve">执行失败。</sys:String>
+  <sys:String x:Key="扩展名" xml:space="preserve">扩展名</sys:String>
+  <sys:String x:Key="扫描压缩包，检查文件完整性" xml:space="preserve">扫描压缩包，检查文件完整性</sys:String>
+  <sys:String x:Key="扫描文件失败。" xml:space="preserve">扫描文件失败。</sys:String>
+  <sys:String x:Key="扫描目录失败。" xml:space="preserve">扫描目录失败。</sys:String>
+  <sys:String x:Key="批量解压完成：{0} 个压缩包全部成功。" xml:space="preserve">批量解压完成：{0} 个压缩包全部成功。</sys:String>
+  <sys:String x:Key="批量解压时，在「浏览」窗口按住 Ctrl 或 Shift 多选压缩包，文件会进入队列逐个处理。" xml:space="preserve">批量解压时，在「浏览」窗口按住 Ctrl 或 Shift 多选压缩包，文件会进入队列逐个处理。</sys:String>
+  <sys:String x:Key="批量解压时，每个包会各自询问一次。" xml:space="preserve">批量解压时，每个包会各自询问一次。</sys:String>
+  <sys:String x:Key="批量解压结束：成功 {0} 个，跳过 {1} 个，失败 {2} 个（见列表标注）。" xml:space="preserve">批量解压结束：成功 {0} 个，跳过 {1} 个，失败 {2} 个（见列表标注）。</sys:String>
+  <sys:String x:Key="找到 LibreOffice 的 soffice.exe" xml:space="preserve">找到 LibreOffice 的 soffice.exe</sys:String>
+  <sys:String x:Key="把 Word / Excel / PPT 转成 PDF" xml:space="preserve">把 Word / Excel / PPT 转成 PDF</sys:String>
+  <sys:String x:Key="把一个大包切成多个固定大小的卷。" xml:space="preserve">把一个大包切成多个固定大小的卷。</sys:String>
+  <sys:String x:Key="把压缩包放进来，让文件更有序" xml:space="preserve">把压缩包放进来，让文件更有序</sys:String>
+  <sys:String x:Key="把文件拖到对应入口，再确认开始" xml:space="preserve">把文件拖到对应入口，再确认开始</sys:String>
+  <sys:String x:Key="把每张图片转成一页 PDF；多张图片会按列表顺序合成一个文件。" xml:space="preserve">把每张图片转成一页 PDF；多张图片会按列表顺序合成一个文件。</sys:String>
+  <sys:String x:Key="把这一项往上挪一位（只改队列顺序，不会删除或移动任何文件）" xml:space="preserve">把这一项往上挪一位（只改队列顺序，不会删除或移动任何文件）</sys:String>
+  <sys:String x:Key="把这一项往下挪一位（只改队列顺序，不会删除或移动任何文件）" xml:space="preserve">把这一项往下挪一位（只改队列顺序，不会删除或移动任何文件）</sys:String>
+  <sys:String x:Key="把选中项往上挪一位（只改队列顺序，不会删除或移动任何文件）" xml:space="preserve">把选中项往上挪一位（只改队列顺序，不会删除或移动任何文件）</sys:String>
+  <sys:String x:Key="把选中项往下挪一位（只改队列顺序，不会删除或移动任何文件）" xml:space="preserve">把选中项往下挪一位（只改队列顺序，不会删除或移动任何文件）</sys:String>
+  <sys:String x:Key="拖入压缩包" xml:space="preserve">拖入压缩包</sys:String>
+  <sys:String x:Key="拖入压缩包，开始解压" xml:space="preserve">拖入压缩包，开始解压</sys:String>
+  <sys:String x:Key="拖入压缩包，或点击选择" xml:space="preserve">拖入压缩包，或点击选择</sys:String>
+  <sys:String x:Key="拖入压缩包，或点击选择文件" xml:space="preserve">拖入压缩包，或点击选择文件</sys:String>
+  <sys:String x:Key="拖入多个同组字节分卷会合并为一个任务；中间缺卷会提示缺失卷名。编号连续仍不代表数据完整。" xml:space="preserve">拖入多个同组字节分卷会合并为一个任务；中间缺卷会提示缺失卷名。编号连续仍不代表数据完整。</sys:String>
+  <sys:String x:Key="拖动空白处移动悬浮窗；右键可隐藏或退出" xml:space="preserve">拖动空白处移动悬浮窗；右键可隐藏或退出</sys:String>
+  <sys:String x:Key="指定引擎位置" xml:space="preserve">指定引擎位置</sys:String>
+  <sys:String x:Key="按计划检查指定文件夹，自动解压新压缩包。" xml:space="preserve">按计划检查指定文件夹，自动解压新压缩包。</sys:String>
+  <sys:String x:Key="按需整理文件" xml:space="preserve">按需整理文件</sys:String>
+  <sys:String x:Key="排队中" xml:space="preserve">排队中</sys:String>
+  <sys:String x:Key="排队中。" xml:space="preserve">排队中。</sys:String>
+  <sys:String x:Key="接收者双击 EXE，选择空目录，必要时输入密码，再开始解压。" xml:space="preserve">接收者双击 EXE，选择空目录，必要时输入密码，再开始解压。</sys:String>
+  <sys:String x:Key="提取指定文件" xml:space="preserve">提取指定文件</sys:String>
+  <sys:String x:Key="提示「Windows 已保护你的电脑」" xml:space="preserve">提示「Windows 已保护你的电脑」</sys:String>
+  <sys:String x:Key="提示压缩包损坏或格式不支持：先确认文件下载完整，再从原来源重新下载；分卷包需要把所有分卷放在同一目录。" xml:space="preserve">提示压缩包损坏或格式不支持：先确认文件下载完整，再从原来源重新下载；分卷包需要把所有分卷放在同一目录。</sys:String>
+  <sys:String x:Key="提示密码错误或需要密码：请确认密码区分大小写并注意输入法；压缩包密码由创建者设置，本程序不提供破解，请联系文件来源。" xml:space="preserve">提示密码错误或需要密码：请确认密码区分大小写并注意输入法；压缩包密码由创建者设置，本程序不提供破解，请联系文件来源。</sys:String>
+  <sys:String x:Key="提示文件被占用或拒绝访问：先关闭正在打开这些文件的程序（看图、Office、播放器）再试；仍失败时换一个输出目录，「桌面」和「文档」一般不需要管理员权限。" xml:space="preserve">提示文件被占用或拒绝访问：先关闭正在打开这些文件的程序（看图、Office、播放器）再试；仍失败时换一个输出目录，「桌面」和「文档」一般不需要管理员权限。</sys:String>
+  <sys:String x:Key="提示磁盘空间不足：换一个剩余空间更大的输出目录，或先清理空间；建议里会给出预计占用。" xml:space="preserve">提示磁盘空间不足：换一个剩余空间更大的输出目录，或先清理空间；建议里会给出预计占用。</sys:String>
+  <sys:String x:Key="提醒只在程序运行时有效。" xml:space="preserve">提醒只在程序运行时有效。</sys:String>
+  <sys:String x:Key="搜索帮助内容" xml:space="preserve">搜索帮助内容</sys:String>
+  <sys:String x:Key="搜索帮助内容，例如：密码、分卷、覆盖" xml:space="preserve">搜索帮助内容，例如：密码、分卷、覆盖</sys:String>
+  <sys:String x:Key="搜索文件名" xml:space="preserve">搜索文件名</sys:String>
+  <sys:String x:Key="搜索文件名…" xml:space="preserve">搜索文件名…</sys:String>
+  <sys:String x:Key="搜索框搜索当前目录及子目录；点击文件名、大小、修改时间表头排序。" xml:space="preserve">搜索框搜索当前目录及子目录；点击文件名、大小、修改时间表头排序。</sys:String>
+  <sys:String x:Key="撤销只对本次窗口内的整理有效：关掉窗口后无法再回退。" xml:space="preserve">撤销只对本次窗口内的整理有效：关掉窗口后无法再回退。</sys:String>
+  <sys:String x:Key="撤销本次整理" xml:space="preserve">撤销本次整理</sys:String>
+  <sys:String x:Key="操作" xml:space="preserve">操作</sys:String>
+  <sys:String x:Key="操作失败。" xml:space="preserve">操作失败。</sys:String>
+  <sys:String x:Key="支持 PNG、JPG、BMP、GIF、TIFF 互转和合成 PDF。动图或多页图片只取第一帧，请保留原文件。" xml:space="preserve">支持 PNG、JPG、BMP、GIF、TIFF 互转和合成 PDF。动图或多页图片只取第一帧，请保留原文件。</sys:String>
+  <sys:String x:Key="支持 ZIP / RAR / 7Z / 其它常见格式" xml:space="preserve">支持 ZIP / RAR / 7Z / 其它常见格式</sys:String>
+  <sys:String x:Key="支持 ZIP / RAR / 7Z 等常见格式" xml:space="preserve">支持 ZIP / RAR / 7Z 等常见格式</sys:String>
+  <sys:String x:Key="支持 zip / rar / 7z / tar 系列（含 tar.gz、tar.bz2、tar.xz）。" xml:space="preserve">支持 zip / rar / 7z / tar 系列（含 tar.gz、tar.bz2、tar.xz）。</sys:String>
+  <sys:String x:Key="支持多文件与文件夹，会自动递归包含子目录。" xml:space="preserve">支持多文件与文件夹，会自动递归包含子目录。</sys:String>
+  <sys:String x:Key="支持格式" xml:space="preserve">支持格式</sys:String>
+  <sys:String x:Key="收件人需要 .NET 10 桌面运行时（x64），无需安装文件盒子。" xml:space="preserve">收件人需要 .NET 10 桌面运行时（x64），无需安装文件盒子。</sys:String>
+  <sys:String x:Key="收起" xml:space="preserve">收起</sys:String>
+  <sys:String x:Key="放入压缩包" xml:space="preserve">放入压缩包</sys:String>
+  <sys:String x:Key="数据校验用于检查意外损坏，不能证明文件来源可信。" xml:space="preserve">数据校验用于检查意外损坏，不能证明文件来源可信。</sys:String>
+  <sys:String x:Key="整理前检查未通过，请检查同名文件、目录权限及源文件是否有变动。" xml:space="preserve">整理前检查未通过，请检查同名文件、目录权限及源文件是否有变动。</sys:String>
+  <sys:String x:Key="整理后会出现同名文件，只做预览（本程序不会覆盖已有文件）。" xml:space="preserve">整理后会出现同名文件，只做预览（本程序不会覆盖已有文件）。</sys:String>
+  <sys:String x:Key="整理文件" xml:space="preserve">整理文件</sys:String>
+  <sys:String x:Key="整理未完成，部分文件无法安全还原，请检查分类目录。" xml:space="preserve">整理未完成，部分文件无法安全还原，请检查分类目录。</sys:String>
+  <sys:String x:Key="文件保持井然有序" xml:space="preserve">文件保持井然有序</sys:String>
+  <sys:String x:Key="文件停止写入 {0} 秒后才会处理，仍在写入的文件留到下一轮。" xml:space="preserve">文件停止写入 {0} 秒后才会处理，仍在写入的文件留到下一轮。</sys:String>
+  <sys:String x:Key="文件助手" xml:space="preserve">文件助手</sys:String>
+  <sys:String x:Key="文件助手已读取「{0}」（共 {1} 个文件）" xml:space="preserve">文件助手已读取「{0}」（共 {1} 个文件）</sys:String>
+  <sys:String x:Key="文件助手正在读取「{0}」…" xml:space="preserve">文件助手正在读取「{0}」…</sys:String>
+  <sys:String x:Key="文件名" xml:space="preserve">文件名</sys:String>
+  <sys:String x:Key="文件处理" xml:space="preserve">文件处理</sys:String>
+  <sys:String x:Key="文件检查" xml:space="preserve">文件检查</sys:String>
+  <sys:String x:Key="文件检查结果" xml:space="preserve">文件检查结果</sys:String>
+  <sys:String x:Key="文件盒子" xml:space="preserve">文件盒子</sys:String>
+  <sys:String x:Key="文件盒子 · 快捷工具" xml:space="preserve">文件盒子 · 快捷工具</sys:String>
+  <sys:String x:Key="文件盒子使用托管 LZMA 编码写入 7z。" xml:space="preserve">文件盒子使用托管 LZMA 编码写入 7z。</sys:String>
+  <sys:String x:Key="文件盒子悬浮窗" xml:space="preserve">文件盒子悬浮窗</sys:String>
+  <sys:String x:Key="文件盒子无法找回遗忘的压缩包密码。" xml:space="preserve">文件盒子无法找回遗忘的压缩包密码。</sys:String>
+  <sys:String x:Key="文件盒子社区版" xml:space="preserve">文件盒子社区版</sys:String>
+  <sys:String x:Key="文件资源管理器右键菜单" xml:space="preserve">文件资源管理器右键菜单</sys:String>
+  <sys:String x:Key="文字文档" xml:space="preserve">文字文档</sys:String>
+  <sys:String x:Key="文本预览最多 2 MB，图片文件最多 20 MB、4000 万像素；程序、脚本及其他类型不会自动运行。" xml:space="preserve">文本预览最多 2 MB，图片文件最多 20 MB、4000 万像素；程序、脚本及其他类型不会自动运行。</sys:String>
+  <sys:String x:Key="文档" xml:space="preserve">文档</sys:String>
+  <sys:String x:Key="文档与图片转换" xml:space="preserve">文档与图片转换</sys:String>
+  <sys:String x:Key="文档文件" xml:space="preserve">文档文件</sys:String>
+  <sys:String x:Key="文档转 PDF" xml:space="preserve">文档转 PDF</sys:String>
+  <sys:String x:Key="文档转 PDF（{0}）" xml:space="preserve">文档转 PDF（{0}）</sys:String>
+  <sys:String x:Key="文档转换" xml:space="preserve">文档转换</sys:String>
+  <sys:String x:Key="文档转换不可用：" xml:space="preserve">文档转换不可用：</sys:String>
+  <sys:String x:Key="文档转换模式" xml:space="preserve">文档转换模式</sys:String>
+  <sys:String x:Key="文档转换需要本机安装 Microsoft Office 或 LibreOffice。" xml:space="preserve">文档转换需要本机安装 Microsoft Office 或 LibreOffice。</sys:String>
+  <sys:String x:Key="文档转换需要本机安装 Office 或 LibreOffice。" xml:space="preserve">文档转换需要本机安装 Office 或 LibreOffice。</sys:String>
+  <sys:String x:Key="新的包内路径（可包含子目录）" xml:space="preserve">新的包内路径（可包含子目录）</sys:String>
+  <sys:String x:Key="无人值守解压失败：压缩包包含加密条目，工作流未配置密码且无人值守模式不弹出交互提示。" xml:space="preserve">无人值守解压失败：压缩包包含加密条目，工作流未配置密码且无人值守模式不弹出交互提示。</sys:String>
+  <sys:String x:Key="无人值守解压失败：压缩包受密码保护，工作流未配置密码且无人值守模式不弹出交互提示。" xml:space="preserve">无人值守解压失败：压缩包受密码保护，工作流未配置密码且无人值守模式不弹出交互提示。</sys:String>
+  <sys:String x:Key="无执行步骤" xml:space="preserve">无执行步骤</sys:String>
+  <sys:String x:Key="无法保存工作流处理记录。" xml:space="preserve">无法保存工作流处理记录。</sys:String>
+  <sys:String x:Key="无法保存智能解压设置。" xml:space="preserve">无法保存智能解压设置。</sys:String>
+  <sys:String x:Key="无法创建输出目录：{0}" xml:space="preserve">无法创建输出目录：{0}</sys:String>
+  <sys:String x:Key="无法判断" xml:space="preserve">无法判断</sys:String>
+  <sys:String x:Key="无法加载工作流规则。" xml:space="preserve">无法加载工作流规则。</sys:String>
+  <sys:String x:Key="无法加载智能解压设置。" xml:space="preserve">无法加载智能解压设置。</sys:String>
+  <sys:String x:Key="无法启动 schtasks.exe。" xml:space="preserve">无法启动 schtasks.exe。</sys:String>
+  <sys:String x:Key="无法打开文件夹：{0}" xml:space="preserve">无法打开文件夹：{0}</sys:String>
+  <sys:String x:Key="无法打开文件夹：{0}&#xA;&#xA;{1}" xml:space="preserve">无法打开文件夹：{0}&#xA;&#xA;{1}</sys:String>
+  <sys:String x:Key="无法打开日志。" xml:space="preserve">无法打开日志。</sys:String>
+  <sys:String x:Key="无法打开目录：{0}" xml:space="preserve">无法打开目录：{0}</sys:String>
+  <sys:String x:Key="无法撤销：文件已改变、原位置已被占用或路径无法确认。本次没有移动文件。" xml:space="preserve">无法撤销：文件已改变、原位置已被占用或路径无法确认。本次没有移动文件。</sys:String>
+  <sys:String x:Key="无法显示关闭选项。要彻底退出文件盒子吗？" xml:space="preserve">无法显示关闭选项。要彻底退出文件盒子吗？</sys:String>
+  <sys:String x:Key="无法替换 {0}，请检查文件权限和占用情况。" xml:space="preserve">无法替换 {0}，请检查文件权限和占用情况。</sys:String>
+  <sys:String x:Key="无法核实计划任务。" xml:space="preserve">无法核实计划任务。</sys:String>
+  <sys:String x:Key="无法添加工作流。" xml:space="preserve">无法添加工作流。</sys:String>
+  <sys:String x:Key="无法确定当前程序路径。" xml:space="preserve">无法确定当前程序路径。</sys:String>
+  <sys:String x:Key="无法确认计划任务状态。" xml:space="preserve">无法确认计划任务状态。</sys:String>
+  <sys:String x:Key="无法确认计划任务状态，请刷新后再试。" xml:space="preserve">无法确认计划任务状态，请刷新后再试。</sys:String>
+  <sys:String x:Key="无法确认该文件来自本次解压" xml:space="preserve">无法确认该文件来自本次解压</sys:String>
+  <sys:String x:Key="无法自动解压加密或尺寸无效的压缩包。" xml:space="preserve">无法自动解压加密或尺寸无效的压缩包。</sys:String>
+  <sys:String x:Key="无法识别「{0}」是什么类型的文档" xml:space="preserve">无法识别「{0}」是什么类型的文档</sys:String>
+  <sys:String x:Key="无法识别计划任务的操作。" xml:space="preserve">无法识别计划任务的操作。</sys:String>
+  <sys:String x:Key="无法读取 {0}，请检查文件内容。" xml:space="preserve">无法读取 {0}，请检查文件内容。</sys:String>
+  <sys:String x:Key="无法读取右键菜单设置，请检查注册表权限。" xml:space="preserve">无法读取右键菜单设置，请检查注册表权限。</sys:String>
+  <sys:String x:Key="无法读取工作流处理记录，已暂停派发。" xml:space="preserve">无法读取工作流处理记录，已暂停派发。</sys:String>
+  <sys:String x:Key="无法运行智能解压。" xml:space="preserve">无法运行智能解压。</sys:String>
+  <sys:String x:Key="无窗口检查、压缩、解压、恢复。" xml:space="preserve">无窗口检查、压缩、解压、恢复。</sys:String>
+  <sys:String x:Key="旧版 Excel 格式。" xml:space="preserve">旧版 Excel 格式。</sys:String>
+  <sys:String x:Key="旧版 PowerPoint 格式。" xml:space="preserve">旧版 PowerPoint 格式。</sys:String>
+  <sys:String x:Key="旧版 Word 格式，供老版本 Office 打开。" xml:space="preserve">旧版 Word 格式，供老版本 Office 打开。</sys:String>
+  <sys:String x:Key="明亮黄" xml:space="preserve">明亮黄</sys:String>
+  <sys:String x:Key="星河" xml:space="preserve">星河</sys:String>
+  <sys:String x:Key="是否新建该文件夹并继续{0}？" xml:space="preserve">是否新建该文件夹并继续{0}？</sys:String>
+  <sys:String x:Key="是：替换同名文件并继续" xml:space="preserve">是：替换同名文件并继续</sys:String>
+  <sys:String x:Key="显示密码" xml:space="preserve">显示密码</sys:String>
+  <sys:String x:Key="显示悬浮窗" xml:space="preserve">显示悬浮窗</sys:String>
+  <sys:String x:Key="晴空蓝" xml:space="preserve">晴空蓝</sys:String>
+  <sys:String x:Key="智能分类整理" xml:space="preserve">智能分类整理</sys:String>
+  <sys:String x:Key="智能分类文件" xml:space="preserve">智能分类文件</sys:String>
+  <sys:String x:Key="智能整理部分文件失败：" xml:space="preserve">智能整理部分文件失败：</sys:String>
+  <sys:String x:Key="智能解压" xml:space="preserve">智能解压</sys:String>
+  <sys:String x:Key="智能解压处理记录无效，请检查或重置记录。" xml:space="preserve">智能解压处理记录无效，请检查或重置记录。</sys:String>
+  <sys:String x:Key="智能解压已关闭。" xml:space="preserve">智能解压已关闭。</sys:String>
+  <sys:String x:Key="智能解压日志" xml:space="preserve">智能解压日志</sys:String>
+  <sys:String x:Key="暂停" xml:space="preserve">暂停</sys:String>
+  <sys:String x:Key="暂停与重试" xml:space="preserve">暂停与重试</sys:String>
+  <sys:String x:Key="暂停会等当前文件或步骤完成。取消后，请等任务停止再重试。" xml:space="preserve">暂停会等当前文件或步骤完成。取消后，请等任务停止再重试。</sys:String>
+  <sys:String x:Key="暂停后不再开始新的压缩包；正在解压的那一个会先解完（只停在这两个包之间）" xml:space="preserve">暂停后不再开始新的压缩包；正在解压的那一个会先解完（只停在这两个包之间）</sys:String>
+  <sys:String x:Key="暂停和调整批量队列" xml:space="preserve">暂停和调整批量队列</sys:String>
+  <sys:String x:Key="暂停在两个包之间生效。" xml:space="preserve">暂停在两个包之间生效。</sys:String>
+  <sys:String x:Key="暂停生效后可调整等待项顺序，再点“继续”；也可以直接取消。" xml:space="preserve">暂停生效后可调整等待项顺序，再点“继续”；也可以直接取消。</sys:String>
+  <sys:String x:Key="暂停选定任务" xml:space="preserve">暂停选定任务</sys:String>
+  <sys:String x:Key="暂时无法处理 {0}。" xml:space="preserve">暂时无法处理 {0}。</sys:String>
+  <sys:String x:Key="更换界面配色与明暗模式" xml:space="preserve">更换界面配色与明暗模式</sys:String>
+  <sys:String x:Key="更换输出目录会重新处理。源文件和已有结果会保留。" xml:space="preserve">更换输出目录会重新处理。源文件和已有结果会保留。</sys:String>
+  <sys:String x:Key="最大化或还原" xml:space="preserve">最大化或还原</sys:String>
+  <sys:String x:Key="最大宽度" xml:space="preserve">最大宽度</sys:String>
+  <sys:String x:Key="最大高度" xml:space="preserve">最大高度</sys:String>
+  <sys:String x:Key="最大（耗时较长）" xml:space="preserve">最大（耗时较长）</sys:String>
+  <sys:String x:Key="最小化" xml:space="preserve">最小化</sys:String>
+  <sys:String x:Key="有 {0} 个文件无法判断类型，只做预览。" xml:space="preserve">有 {0} 个文件无法判断类型，只做预览。</sys:String>
+  <sys:String x:Key="有 {0} 个文件移动失败：" xml:space="preserve">有 {0} 个文件移动失败：</sys:String>
+  <sys:String x:Key="有损压缩，质量越低文件越小；照片类图片建议 80-90。" xml:space="preserve">有损压缩，质量越低文件越小；照片类图片建议 80-90。</sys:String>
+  <sys:String x:Key="未安装 LibreOffice 或 Microsoft Office。" xml:space="preserve">未安装 LibreOffice 或 Microsoft Office。</sys:String>
+  <sys:String x:Key="未安装文档转换引擎。" xml:space="preserve">未安装文档转换引擎。</sys:String>
+  <sys:String x:Key="未找到对应文件夹" xml:space="preserve">未找到对应文件夹</sys:String>
+  <sys:String x:Key="未找到对应文件夹：" xml:space="preserve">未找到对应文件夹：</sys:String>
+  <sys:String x:Key="未找到对应文件夹：{0}" xml:space="preserve">未找到对应文件夹：{0}</sys:String>
+  <sys:String x:Key="未找到对应文件夹：{0}（已取消，未写入任何文件）。" xml:space="preserve">未找到对应文件夹：{0}（已取消，未写入任何文件）。</sys:String>
+  <sys:String x:Key="未检测到可用的转换引擎" xml:space="preserve">未检测到可用的转换引擎</sys:String>
+  <sys:String x:Key="未知的运行频率。" xml:space="preserve">未知的运行频率。</sys:String>
+  <sys:String x:Key="未知类型" xml:space="preserve">未知类型</sys:String>
+  <sys:String x:Key="未能完成右键菜单操作。请检查注册表权限后重试。" xml:space="preserve">未能完成右键菜单操作。请检查注册表权限后重试。</sys:String>
+  <sys:String x:Key="未选择任务" xml:space="preserve">未选择任务</sys:String>
+  <sys:String x:Key="本地处理，自由使用。文档转换需安装 Office 或 LibreOffice。" xml:space="preserve">本地处理，自由使用。文档转换需安装 Office 或 LibreOffice。</sys:String>
+  <sys:String x:Key="本地数据与网络说明" xml:space="preserve">文件盒子在本机处理文件，不上传文件，不收集使用数据，也不在后台检查更新。&#xA;&#xA;设置、按需启用的自动解压规则和本地记录保存在 %LOCALAPPDATA%\FileBox.Community 下。日志和导出的报告可能含文件名与路径，分享前请先检查。预览临时文件和解压结果可能包含未加密的内容。&#xA;&#xA;点击 GitHub 链接或检查更新时，文件盒子会打开默认浏览器。Office、LibreOffice、外部查看器和同步网盘各自遵循其网络与隐私设置。建议选择本地文件夹，只打开来源可信的文件。</sys:String>
+  <sys:String x:Key="本机 {0} 核，建议 {1}，可选 {2}–{3}" xml:space="preserve">本机 {0} 核，建议 {1}，可选 {2}–{3}</sys:String>
+  <sys:String x:Key="本软件不会为了“猜对”去改写包内文件。" xml:space="preserve">本软件不会为了“猜对”去改写包内文件。</sys:String>
+  <sys:String x:Key="本软件会自动在 GBK 与 UTF-8 之间判断，大多数包不会乱码。" xml:space="preserve">本软件会自动在 GBK 与 UTF-8 之间判断，大多数包不会乱码。</sys:String>
+  <sys:String x:Key="松手即可载入。" xml:space="preserve">松手即可载入。</sys:String>
+  <sys:String x:Key="查看 recovery-report.json，了解保存、跳过和停止原因。" xml:space="preserve">查看 recovery-report.json，了解保存、跳过和停止原因。</sys:String>
+  <sys:String x:Key="查看分类建议" xml:space="preserve">查看分类建议</sys:String>
+  <sys:String x:Key="查看分类建议  ›" xml:space="preserve">查看分类建议  ›</sys:String>
+  <sys:String x:Key="查看日志" xml:space="preserve">查看日志</sys:String>
+  <sys:String x:Key="查看本次运行的处理记录；失败项可仅重试失败" xml:space="preserve">查看本次运行的处理记录；失败项可仅重试失败</sys:String>
+  <sys:String x:Key="查询或更新计划任务超时，无法确认进程状态。" xml:space="preserve">查询或更新计划任务超时，无法确认进程状态。</sys:String>
+  <sys:String x:Key="查询或更新计划任务超时，请刷新状态后再试。" xml:space="preserve">查询或更新计划任务超时，请刷新状态后再试。</sys:String>
+  <sys:String x:Key="查询计划任务失败。" xml:space="preserve">查询计划任务失败。</sys:String>
+  <sys:String x:Key="标准（推荐）" xml:space="preserve">标准（推荐）</sys:String>
+  <sys:String x:Key="格式" xml:space="preserve">格式</sys:String>
+  <sys:String x:Key="桌面悬浮窗" xml:space="preserve">桌面悬浮窗</sys:String>
+  <sys:String x:Key="桌面文件场景" xml:space="preserve">桌面文件场景</sys:String>
+  <sys:String x:Key="检查不是修复，也不能找回缺失分卷。" xml:space="preserve">检查不是修复，也不能找回缺失分卷。</sys:String>
+  <sys:String x:Key="检查压缩包" xml:space="preserve">检查压缩包</sys:String>
+  <sys:String x:Key="检查压缩包是否完整" xml:space="preserve">检查压缩包是否完整</sys:String>
+  <sys:String x:Key="检查压缩包结构" xml:space="preserve">检查压缩包结构</sys:String>
+  <sys:String x:Key="检查更新" xml:space="preserve">检查更新</sys:String>
+  <sys:String x:Key="检查转换和分类规则，然后启动目录监控。" xml:space="preserve">检查转换和分类规则，然后启动目录监控。</sys:String>
+  <sys:String x:Key="检查输出目录和可用空间后再重试失败的项目。" xml:space="preserve">检查输出目录和可用空间后再重试失败的项目。</sys:String>
+  <sys:String x:Key="检查输出目录失败" xml:space="preserve">检查输出目录失败</sys:String>
+  <sys:String x:Key="检测文件完整性" xml:space="preserve">检测文件完整性</sys:String>
+  <sys:String x:Key="正在取消。已完成的结果会保留。" xml:space="preserve">正在取消。已完成的结果会保留。</sys:String>
+  <sys:String x:Key="正在取消，等待当前操作收尾。" xml:space="preserve">正在取消，等待当前操作收尾。</sys:String>
+  <sys:String x:Key="正在处理及本批已完成项目不能调序；暂停不会中断当前包。" xml:space="preserve">正在处理及本批已完成项目不能调序；暂停不会中断当前包。</sys:String>
+  <sys:String x:Key="正在处理文件，请等待完成后再切换工具。" xml:space="preserve">正在处理文件，请等待完成后再切换工具。</sys:String>
+  <sys:String x:Key="正在执行..." xml:space="preserve">正在执行...</sys:String>
+  <sys:String x:Key="正在执行。" xml:space="preserve">正在执行。</sys:String>
+  <sys:String x:Key="正在执行工作流..." xml:space="preserve">正在执行工作流...</sys:String>
+  <sys:String x:Key="正在执行：" xml:space="preserve">正在执行：</sys:String>
+  <sys:String x:Key="正在扫描并解压…" xml:space="preserve">正在扫描并解压…</sys:String>
+  <sys:String x:Key="正在把 {0} 张图片合成 PDF…" xml:space="preserve">正在把 {0} 张图片合成 PDF…</sys:String>
+  <sys:String x:Key="正在暂停，等待当前步骤结束。" xml:space="preserve">正在暂停，等待当前步骤结束。</sys:String>
+  <sys:String x:Key="正在确认计划任务状态…" xml:space="preserve">正在确认计划任务状态…</sys:String>
+  <sys:String x:Key="正在解压选中项（{0:F0}%）…" xml:space="preserve">正在解压选中项（{0:F0}%）…</sys:String>
+  <sys:String x:Key="正在解压（{0}/{1}）：{2}" xml:space="preserve">正在解压（{0}/{1}）：{2}</sys:String>
+  <sys:String x:Key="正在读取或解压，暂时不能{0}。" xml:space="preserve">正在读取或解压，暂时不能{0}。</sys:String>
+  <sys:String x:Key="正在转换（{0}/{1}）：{2}" xml:space="preserve">正在转换（{0}/{1}）：{2}</sys:String>
+  <sys:String x:Key="正在重试「{0}」：重新读取内容…" xml:space="preserve">正在重试「{0}」：重新读取内容…</sys:String>
+  <sys:String x:Key="步骤失败：" xml:space="preserve">步骤失败：</sys:String>
+  <sys:String x:Key="每 6 小时" xml:space="preserve">每 6 小时</sys:String>
+  <sys:String x:Key="每个包最多解压 {0}。失败或取消后可在任务列表重试。" xml:space="preserve">每个包最多解压 {0}。失败或取消后可在任务列表重试。</sys:String>
+  <sys:String x:Key="每个包解到各自旁边的文件夹" xml:space="preserve">每个包解到各自旁边的文件夹</sys:String>
+  <sys:String x:Key="每卷最大 {0}。把全部卷放在同一个文件夹里，双击 .001 那一卷即可正常解压。" xml:space="preserve">每卷最大 {0}。把全部卷放在同一个文件夹里，双击 .001 那一卷即可正常解压。</sys:String>
+  <sys:String x:Key="每天 {0:D2}:00" xml:space="preserve">每天 {0:D2}:00</sys:String>
+  <sys:String x:Key="每小时" xml:space="preserve">每小时</sys:String>
+  <sys:String x:Key="每次登录后" xml:space="preserve">每次登录后</sys:String>
+  <sys:String x:Key="每次询问（默认）" xml:space="preserve">每次询问（默认）</sys:String>
+  <sys:String x:Key="没有匹配的帮助条目。换个关键词，或点左侧的「全部」。" xml:space="preserve">没有匹配的帮助条目。换个关键词，或点左侧的「全部」。</sys:String>
+  <sys:String x:Key="没有可整理的条目" xml:space="preserve">没有可整理的条目</sys:String>
+  <sys:String x:Key="没有移动任何文件。" xml:space="preserve">没有移动任何文件。</sys:String>
+  <sys:String x:Key="没有额外建议：上面的分类都按内置规则给出，可直接在下方核对。" xml:space="preserve">没有额外建议：上面的分类都按内置规则给出，可直接在下方核对。</sys:String>
+  <sys:String x:Key="没能读出「{0}」的内容，暂时无法生成整理建议。" xml:space="preserve">没能读出「{0}」的内容，暂时无法生成整理建议。</sys:String>
+  <sys:String x:Key="注册计划任务失败。" xml:space="preserve">注册计划任务失败。</sys:String>
+  <sys:String x:Key="浅色" xml:space="preserve">浅色</sys:String>
+  <sys:String x:Key="浏览" xml:space="preserve">浏览</sys:String>
+  <sys:String x:Key="浏览压缩包" xml:space="preserve">浏览压缩包</sys:String>
+  <sys:String x:Key="浏览器未能打开，请手动访问" xml:space="preserve">浏览器未能打开，请手动访问</sys:String>
+  <sys:String x:Key="浏览文件夹…" xml:space="preserve">浏览文件夹…</sys:String>
+  <sys:String x:Key="浏览监控文件夹" xml:space="preserve">浏览监控文件夹</sys:String>
+  <sys:String x:Key="浏览解压目录" xml:space="preserve">浏览解压目录</sys:String>
+  <sys:String x:Key="浏览输出文件夹" xml:space="preserve">浏览输出文件夹</sys:String>
+  <sys:String x:Key="深色" xml:space="preserve">深色</sys:String>
+  <sys:String x:Key="添加、删除、重命名。" xml:space="preserve">添加、删除、重命名。</sys:String>
+  <sys:String x:Key="添加任务" xml:space="preserve">添加任务</sys:String>
+  <sys:String x:Key="添加到 ZIP（同名文件会提示冲突）" xml:space="preserve">添加到 ZIP（同名文件会提示冲突）</sys:String>
+  <sys:String x:Key="添加图片" xml:space="preserve">添加图片</sys:String>
+  <sys:String x:Key="添加待转换文件" xml:space="preserve">添加待转换文件</sys:String>
+  <sys:String x:Key="添加文件" xml:space="preserve">添加文件</sys:String>
+  <sys:String x:Key="添加文件…" xml:space="preserve">添加文件…</sys:String>
+  <sys:String x:Key="添加文件夹" xml:space="preserve">添加文件夹</sys:String>
+  <sys:String x:Key="添加文件并选择 ZIP，点击「设置密码」。" xml:space="preserve">添加文件并选择 ZIP，点击「设置密码」。</sys:String>
+  <sys:String x:Key="添加文件，开始处理" xml:space="preserve">添加文件，开始处理</sys:String>
+  <sys:String x:Key="清空" xml:space="preserve">清空</sys:String>
+  <sys:String x:Key="清空全部" xml:space="preserve">清空全部</sys:String>
+  <sys:String x:Key="清空列表" xml:space="preserve">清空列表</sys:String>
+  <sys:String x:Key="清空图片列表" xml:space="preserve">清空图片列表</sys:String>
+  <sys:String x:Key="清空当前压缩包" xml:space="preserve">清空当前压缩包</sys:String>
+  <sys:String x:Key="清空路径与列表选择；不会删除任何文件" xml:space="preserve">清空路径与列表选择；不会删除任何文件</sys:String>
+  <sys:String x:Key="清空转换列表" xml:space="preserve">清空转换列表</sys:String>
+  <sys:String x:Key="清空选择" xml:space="preserve">清空选择</sys:String>
+  <sys:String x:Key="清简" xml:space="preserve">清简</sys:String>
+  <sys:String x:Key="源压缩包" xml:space="preserve">源压缩包</sys:String>
+  <sys:String x:Key="源压缩包不存在：" xml:space="preserve">源压缩包不存在：</sys:String>
+  <sys:String x:Key="源文件在扫描后发生变化，请重新扫描。" xml:space="preserve">源文件在扫描后发生变化，请重新扫描。</sys:String>
+  <sys:String x:Key="演示文稿" xml:space="preserve">演示文稿</sys:String>
+  <sys:String x:Key="点「开始」；同名目标文件会先询问。" xml:space="preserve">点「开始」；同名目标文件会先询问。</sys:String>
+  <sys:String x:Key="点「开始转换」。动图和多页图片只导出首帧，请另存并保留原件。" xml:space="preserve">点「开始转换」。动图和多页图片只导出首帧，请另存并保留原件。</sys:String>
+  <sys:String x:Key="点「添加图片」选择要转换的图片；支持 PNG / JPG / BMP / GIF / TIFF，无需安装任何额外软件。" xml:space="preserve">点「添加图片」选择要转换的图片；支持 PNG / JPG / BMP / GIF / TIFF，无需安装任何额外软件。</sys:String>
+  <sys:String x:Key="点「添加文件 / 添加文件夹」选择要压缩的内容，或直接把文件拖到窗口里。" xml:space="preserve">点「添加文件 / 添加文件夹」选择要压缩的内容，或直接把文件拖到窗口里。</sys:String>
+  <sys:String x:Key="点「添加文件」选择文档，再选择目标格式。" xml:space="preserve">点「添加文件」选择文档，再选择目标格式。</sys:String>
+  <sys:String x:Key="点「添加文件」选择要转换的文档；支持 Word / Excel / PPT / ODF / 图片，目标格式见下方。" xml:space="preserve">点「添加文件」选择要转换的文档；支持 Word / Excel / PPT / ODF / 图片，目标格式见下方。</sys:String>
+  <sys:String x:Key="点「解压」开始；完成后可以点提示里的「打开文件夹」。" xml:space="preserve">点「解压」开始；完成后可以点提示里的「打开文件夹」。</sys:String>
+  <sys:String x:Key="点上方「添加图片」，或直接把图片拖到窗口里" xml:space="preserve">点上方「添加图片」，或直接把图片拖到窗口里</sys:String>
+  <sys:String x:Key="点上方「添加文件 / 添加文件夹」，或直接把文件拖到窗口里" xml:space="preserve">点上方「添加文件 / 添加文件夹」，或直接把文件拖到窗口里</sys:String>
+  <sys:String x:Key="点击“主题”，预览外观并选择强调配色。" xml:space="preserve">点击“主题”，预览外观并选择强调配色。</sys:String>
+  <sys:String x:Key="点击“设置”，选择浅色、深色或跟随系统。" xml:space="preserve">点击“设置”，选择浅色、深色或跟随系统。</sys:String>
+  <sys:String x:Key="点击左侧导航切换解压、压缩、文档转换或图片转换。" xml:space="preserve">点击左侧导航切换解压、压缩、文档转换或图片转换。</sys:String>
+  <sys:String x:Key="状态" xml:space="preserve">状态</sys:String>
+  <sys:String x:Key="珊瑚橙" xml:space="preserve">珊瑚橙</sys:String>
+  <sys:String x:Key="用 AES-256 加密的外层 ZIP 隐藏文件名。内层是普通 ZIP，不支持分卷或自解压。" xml:space="preserve">用 AES-256 加密的外层 ZIP 隐藏文件名。内层是普通 ZIP，不支持分卷或自解压。</sys:String>
+  <sys:String x:Key="用文件助手整理解压结果" xml:space="preserve">用文件助手整理解压结果</sys:String>
+  <sys:String x:Key="用文件盒子打开时输入密码，直接看到内层文件；其他支持 AES ZIP 的工具先解开外层 contents.zip 再解开内层。" xml:space="preserve">用文件盒子打开时输入密码，直接看到内层文件；其他支持 AES ZIP 的工具先解开外层 contents.zip 再解开内层。</sys:String>
+  <sys:String x:Key="电子表格" xml:space="preserve">电子表格</sys:String>
+  <sys:String x:Key="界面语言" xml:space="preserve">界面语言</sys:String>
+  <sys:String x:Key="留空则输出到每个文件所在目录" xml:space="preserve">留空则输出到每个文件所在目录</sys:String>
+  <sys:String x:Key="留空则输出到每张图片所在目录" xml:space="preserve">留空则输出到每张图片所在目录</sys:String>
+  <sys:String x:Key="留空时，在压缩包旁边创建同名解压目录。" xml:space="preserve">留空时，在压缩包旁边创建同名解压目录。</sys:String>
+  <sys:String x:Key="监控文件夹" xml:space="preserve">监控文件夹</sys:String>
+  <sys:String x:Key="监控文件夹和输出目录不能相同，也不能互相包含。" xml:space="preserve">监控文件夹和输出目录不能相同，也不能互相包含。</sys:String>
+  <sys:String x:Key="监控目录不存在。" xml:space="preserve">监控目录不存在。</sys:String>
+  <sys:String x:Key="监控目录与输出目录不能相同。" xml:space="preserve">监控目录与输出目录不能相同。</sys:String>
+  <sys:String x:Key="监控目录和输出目录需要完整路径。" xml:space="preserve">监控目录和输出目录需要完整路径。</sys:String>
+  <sys:String x:Key="目录、编辑与压缩包操作" xml:space="preserve">目录、编辑与压缩包操作</sys:String>
+  <sys:String x:Key="目录与编辑工具" xml:space="preserve">目录与编辑工具</sys:String>
+  <sys:String x:Key="目录或安全设置无效。" xml:space="preserve">目录或安全设置无效。</sys:String>
+  <sys:String x:Key="目录扫描失败。" xml:space="preserve">目录扫描失败。</sys:String>
+  <sys:String x:Key="目录格式无效。" xml:space="preserve">目录格式无效。</sys:String>
+  <sys:String x:Key="目录浏览与安全预览" xml:space="preserve">目录浏览与安全预览</sys:String>
+  <sys:String x:Key="目录监控操作失败。" xml:space="preserve">目录监控操作失败。</sys:String>
+  <sys:String x:Key="目录错误 {0} · 扫描错误 {1} · 设置或记录错误 {2}" xml:space="preserve">目录错误 {0} · 扫描错误 {1} · 设置或记录错误 {2}</sys:String>
+  <sys:String x:Key="目标位置不安全" xml:space="preserve">目标位置不安全</sys:String>
+  <sys:String x:Key="目标位置已有同名文件（不会覆盖）" xml:space="preserve">目标位置已有同名文件（不会覆盖）</sys:String>
+  <sys:String x:Key="目标图片格式" xml:space="preserve">目标图片格式</sys:String>
+  <sys:String x:Key="目标文件已存在时默认不覆盖。" xml:space="preserve">目标文件已存在时默认不覆盖。</sys:String>
+  <sys:String x:Key="目标格式" xml:space="preserve">目标格式</sys:String>
+  <sys:String x:Key="直接退出程序" xml:space="preserve">直接退出程序</sys:String>
+  <sys:String x:Key="确定" xml:space="preserve">确定</sys:String>
+  <sys:String x:Key="确定要整理吗？将把 {0} 个文件移动到分类文件夹。只要有任何一项不安全（例如目标已有同名文件），整份计划都不会执行。" xml:space="preserve">确定要整理吗？将把 {0} 个文件移动到分类文件夹。只要有任何一项不安全（例如目标已有同名文件），整份计划都不会执行。</sys:String>
+  <sys:String x:Key="确认「解压到」目录，默认在压缩包旁边。" xml:space="preserve">确认「解压到」目录，默认在压缩包旁边。</sys:String>
+  <sys:String x:Key="确认后执行；执行结果会如实报告，不覆盖任何已有文件。" xml:space="preserve">确认后执行；执行结果会如实报告，不覆盖任何已有文件。</sys:String>
+  <sys:String x:Key="确认整理" xml:space="preserve">确认整理</sys:String>
+  <sys:String x:Key="移出列表" xml:space="preserve">移出列表</sys:String>
+  <sys:String x:Key="移除" xml:space="preserve">移除</sys:String>
+  <sys:String x:Key="程序" xml:space="preserve">程序</sys:String>
+  <sys:String x:Key="程序路径包含计划任务无法安全处理的字符。" xml:space="preserve">程序路径包含计划任务无法安全处理的字符。</sys:String>
+  <sys:String x:Key="空间工作台" xml:space="preserve">空间工作台</sys:String>
+  <sys:String x:Key="立即运行一次" xml:space="preserve">立即运行一次</sys:String>
+  <sys:String x:Key="第三方组件保留各自许可。完整声明见发行包中的 THIRD_PARTY_NOTICES 和 licenses 目录。" xml:space="preserve">第三方组件保留各自许可。完整声明见发行包中的 THIRD_PARTY_NOTICES 和 licenses 目录。</sys:String>
+  <sys:String x:Key="等待写入完成（秒）" xml:space="preserve">等待写入完成（秒）</sys:String>
+  <sys:String x:Key="等待执行" xml:space="preserve">等待执行</sys:String>
+  <sys:String x:Key="等待时间应为 1 到 600 秒。" xml:space="preserve">等待时间应为 1 到 600 秒。</sys:String>
+  <sys:String x:Key="等待输出目录锁。" xml:space="preserve">等待输出目录锁。</sys:String>
+  <sys:String x:Key="等比缩放，只缩小不放大。" xml:space="preserve">等比缩放，只缩小不放大。</sys:String>
+  <sys:String x:Key="筛选出 {0} / 共 {1} 项" xml:space="preserve">筛选出 {0} / 共 {1} 项</sys:String>
+  <sys:String x:Key="简体中文" xml:space="preserve">简体中文</sys:String>
+  <sys:String x:Key="类型" xml:space="preserve">类型</sys:String>
+  <sys:String x:Key="系统或传输工具可能提示 EXE 未签名。请确认来源，只运行自己信任的程序。" xml:space="preserve">系统或传输工具可能提示 EXE 未签名。请确认来源，只运行自己信任的程序。</sys:String>
+  <sys:String x:Key="紫电信号" xml:space="preserve">紫电信号</sys:String>
+  <sys:String x:Key="紫色" xml:space="preserve">紫色</sys:String>
+  <sys:String x:Key="繁體中文" xml:space="preserve">繁體中文</sys:String>
+  <sys:String x:Key="纯文本（.txt）" xml:space="preserve">纯文本（.txt）</sys:String>
+  <sys:String x:Key="纸张工作室" xml:space="preserve">纸张工作室</sys:String>
+  <sys:String x:Key="结果会说明已进行的校验与未验证的部分。" xml:space="preserve">结果会说明已进行的校验与未验证的部分。</sys:String>
+  <sys:String x:Key="绝不能覆盖输出目录里已有的文件；有同名冲突时整批停手。" xml:space="preserve">绝不能覆盖输出目录里已有的文件；有同名冲突时整批停手。</sys:String>
+  <sys:String x:Key="继续" xml:space="preserve">继续</sys:String>
+  <sys:String x:Key="继续选定任务" xml:space="preserve">继续选定任务</sys:String>
+  <sys:String x:Key="编码会自动识别，但极老的包仍可能识别不出。" xml:space="preserve">编码会自动识别，但极老的包仍可能识别不出。</sys:String>
+  <sys:String x:Key="编辑 ZIP ▾" xml:space="preserve">编辑 ZIP ▾</sys:String>
+  <sys:String x:Key="编辑 ZIP 内的文件" xml:space="preserve">编辑 ZIP 内的文件</sys:String>
+  <sys:String x:Key="编辑会重新制作压缩包，完成后刷新列表；可使用取消按钮中止。" xml:space="preserve">编辑会重新制作压缩包，完成后刷新列表；可使用取消按钮中止。</sys:String>
+  <sys:String x:Key="编辑未完成：" xml:space="preserve">编辑未完成：</sys:String>
+  <sys:String x:Key="网页（.html）" xml:space="preserve">网页（.html）</sys:String>
+  <sys:String x:Key="脚本和命令行自动化" xml:space="preserve">脚本和命令行自动化</sys:String>
+  <sys:String x:Key="自动化" xml:space="preserve">自动化</sys:String>
+  <sys:String x:Key="自动化工作流" xml:space="preserve">自动化工作流</sys:String>
+  <sys:String x:Key="自动处理新压缩包，每个包使用独立文件夹，源文件会保留。" xml:space="preserve">自动处理新压缩包，每个包使用独立文件夹，源文件会保留。</sys:String>
+  <sys:String x:Key="自动找不到时，手动指出 soffice.exe 的位置（便携版 / 非标准路径常用）" xml:space="preserve">自动找不到时，手动指出 soffice.exe 的位置（便携版 / 非标准路径常用）</sys:String>
+  <sys:String x:Key="自解压 EXE（需 .NET 10 桌面运行时）" xml:space="preserve">自解压 EXE（需 .NET 10 桌面运行时）</sys:String>
+  <sys:String x:Key="行星" xml:space="preserve">行星</sys:String>
+  <sys:String x:Key="装完转换引擎后点这里立即生效，无需重启" xml:space="preserve">装完转换引擎后点这里立即生效，无需重启</sys:String>
+  <sys:String x:Key="要压缩的文件与文件夹" xml:space="preserve">要压缩的文件与文件夹</sys:String>
+  <sys:String x:Key="视频" xml:space="preserve">视频</sys:String>
+  <sys:String x:Key="解压" xml:space="preserve">解压</sys:String>
+  <sys:String x:Key="解压 {0} 失败。" xml:space="preserve">解压 {0} 失败。</sys:String>
+  <sys:String x:Key="解压一个压缩包" xml:space="preserve">解压一个压缩包</sys:String>
+  <sys:String x:Key="解压一个文件，何必注册一个账号？" xml:space="preserve">解压一个文件，何必注册一个账号？</sys:String>
+  <sys:String x:Key="解压内容超过本次操作设定的 {0} 字节安全上限，已停止。" xml:space="preserve">解压内容超过本次操作设定的 {0} 字节安全上限，已停止。</sys:String>
+  <sys:String x:Key="解压到" xml:space="preserve">解压到</sys:String>
+  <sys:String x:Key="解压到 桌面\压缩包名_解压后" xml:space="preserve">解压到 桌面\压缩包名_解压后</sys:String>
+  <sys:String x:Key="解压到左侧指定的目录" xml:space="preserve">解压到左侧指定的目录</sys:String>
+  <sys:String x:Key="解压到桌面" xml:space="preserve">解压到桌面</sys:String>
+  <sys:String x:Key="解压到此处" xml:space="preserve">解压到此处</sys:String>
+  <sys:String x:Key="解压压缩包" xml:space="preserve">解压压缩包</sys:String>
+  <sys:String x:Key="解压后中文文件名乱码" xml:space="preserve">解压后中文文件名乱码</sys:String>
+  <sys:String x:Key="解压后的文件管理与整理" xml:space="preserve">解压后的文件管理与整理</sys:String>
+  <sys:String x:Key="解压后预计需要约 {0}，目标磁盘可用 {1}，空间充足。" xml:space="preserve">解压后预计需要约 {0}，目标磁盘可用 {1}，空间充足。</sys:String>
+  <sys:String x:Key="解压后预计需要约 {0}，目标磁盘可用 {1}：空间可能不够，请先清理或换一个目录。" xml:space="preserve">解压后预计需要约 {0}，目标磁盘可用 {1}：空间可能不够，请先清理或换一个目录。</sys:String>
+  <sys:String x:Key="解压失败：{0}" xml:space="preserve">解压失败：{0}</sys:String>
+  <sys:String x:Key="解压完成！输出目录：{0}" xml:space="preserve">解压完成！输出目录：{0}</sys:String>
+  <sys:String x:Key="解压完成：{0}" xml:space="preserve">解压完成：{0}</sys:String>
+  <sys:String x:Key="解压工作台" xml:space="preserve">解压工作台</sys:String>
+  <sys:String x:Key="解压文件" xml:space="preserve">解压文件</sys:String>
+  <sys:String x:Key="解压是必选步骤，已自动恢复。" xml:space="preserve">解压是必选步骤，已自动恢复。</sys:String>
+  <sys:String x:Key="解压模式" xml:space="preserve">解压模式</sys:String>
+  <sys:String x:Key="解压目录" xml:space="preserve">解压目录</sys:String>
+  <sys:String x:Key="解压目录不可用" xml:space="preserve">解压目录不可用</sys:String>
+  <sys:String x:Key="解压目录留空时，默认在压缩包旁创建带“_解压后”后缀的文件夹。" xml:space="preserve">解压目录留空时，默认在压缩包旁创建带“_解压后”后缀的文件夹。</sys:String>
+  <sys:String x:Key="解压目录还不存在，暂时无法打开。" xml:space="preserve">解压目录还不存在，暂时无法打开。</sys:String>
+  <sys:String x:Key="解压结果已改变，请重新运行工作流。" xml:space="preserve">解压结果已改变，请重新运行工作流。</sys:String>
+  <sys:String x:Key="记住我的选择，下次不再询问" xml:space="preserve">记住我的选择，下次不再询问</sys:String>
+  <sys:String x:Key="设置" xml:space="preserve">设置</sys:String>
+  <sys:String x:Key="设置 / 关于" xml:space="preserve">设置 / 关于</sys:String>
+  <sys:String x:Key="设置与通知" xml:space="preserve">设置与通知</sys:String>
+  <sys:String x:Key="设置密码" xml:space="preserve">设置密码</sys:String>
+  <sys:String x:Key="设置并发度失败。" xml:space="preserve">设置并发度失败。</sys:String>
+  <sys:String x:Key="识别潜在风险" xml:space="preserve">识别潜在风险</sys:String>
+  <sys:String x:Key="该格式为无损压缩，没有质量参数。" xml:space="preserve">该格式为无损压缩，没有质量参数。</sys:String>
+  <sys:String x:Key="该格式只能压缩单个文件；多个文件或文件夹请选 ZIP 或 tar.gz。" xml:space="preserve">该格式只能压缩单个文件；多个文件或文件夹请选 ZIP 或 tar.gz。</sys:String>
+  <sys:String x:Key="详情" xml:space="preserve">详情</sys:String>
+  <sys:String x:Key="说明" xml:space="preserve">说明</sys:String>
+  <sys:String x:Key="请从文件盒子社区版的 GitHub 发布页下载。" xml:space="preserve">请从文件盒子社区版的 GitHub 发布页下载。</sys:String>
+  <sys:String x:Key="请使用「图片转换」，也可以将多张图片合成 PDF。" xml:space="preserve">请使用「图片转换」，也可以将多张图片合成 PDF。</sys:String>
+  <sys:String x:Key="请先在列表里选中一个压缩包，再打开文件助手。" xml:space="preserve">请先在列表里选中一个压缩包，再打开文件助手。</sys:String>
+  <sys:String x:Key="请先等它读取完成，或换一个待解压的压缩包。" xml:space="preserve">请先等它读取完成，或换一个待解压的压缩包。</sys:String>
+  <sys:String x:Key="请先选择 ZIP 格式，再设置密码。" xml:space="preserve">请先选择 ZIP 格式，再设置密码。</sys:String>
+  <sys:String x:Key="请先选择任务。" xml:space="preserve">请先选择任务。</sys:String>
+  <sys:String x:Key="请先选择要从包内删除的文件。" xml:space="preserve">请先选择要从包内删除的文件。</sys:String>
+  <sys:String x:Key="请填写监控目录和输出目录。" xml:space="preserve">请填写监控目录和输出目录。</sys:String>
+  <sys:String x:Key="请安装 Microsoft Office 桌面版或 LibreOffice，也可手动指定 soffice.exe。" xml:space="preserve">请安装 Microsoft Office 桌面版或 LibreOffice，也可手动指定 soffice.exe。</sys:String>
+  <sys:String x:Key="请查看日志了解详情。" xml:space="preserve">请查看日志了解详情。</sys:String>
+  <sys:String x:Key="请确认目标磁盘有足够的空间，切勿运行来源不明的文件。" xml:space="preserve">请确认目标磁盘有足够的空间，切勿运行来源不明的文件。</sys:String>
+  <sys:String x:Key="请等待进程完成并检查退出码，详细示例见项目文档。" xml:space="preserve">请等待进程完成并检查退出码，详细示例见项目文档。</sys:String>
+  <sys:String x:Key="请设置监控目录（或源目录）。" xml:space="preserve">请设置监控目录（或源目录）。</sys:String>
+  <sys:String x:Key="请设置输出目标目录。" xml:space="preserve">请设置输出目标目录。</sys:String>
+  <sys:String x:Key="请选择一个文件进行重命名。" xml:space="preserve">请选择一个文件进行重命名。</sys:String>
+  <sys:String x:Key="请选择两个目录后启用智能解压。" xml:space="preserve">请选择两个目录后启用智能解压。</sys:String>
+  <sys:String x:Key="请选择压缩包的第一卷。" xml:space="preserve">请选择压缩包的第一卷。</sys:String>
+  <sys:String x:Key="请选择有效的新目录。" xml:space="preserve">请选择有效的新目录。</sys:String>
+  <sys:String x:Key="请选择本地目录。" xml:space="preserve">请选择本地目录。</sys:String>
+  <sys:String x:Key="读取「{0}」失败：{1}" xml:space="preserve">读取「{0}」失败：{1}</sys:String>
+  <sys:String x:Key="读取全部数据，不会解压到磁盘或修改压缩包。" xml:space="preserve">读取全部数据，不会解压到磁盘或修改压缩包。</sys:String>
+  <sys:String x:Key="读取数据并校验完整性" xml:space="preserve">读取数据并校验完整性</sys:String>
+  <sys:String x:Key="调度任务列表" xml:space="preserve">调度任务列表</sys:String>
+  <sys:String x:Key="质量" xml:space="preserve">质量</sys:String>
+  <sys:String x:Key="质量 {0}" xml:space="preserve">质量 {0}</sys:String>
+  <sys:String x:Key="质量越低文件越小；照片建议 80-90" xml:space="preserve">质量越低文件越小；照片建议 80-90</sys:String>
+  <sys:String x:Key="跟随系统" xml:space="preserve">跟随系统</sys:String>
+  <sys:String x:Key="跳过 {0} 个（输出文件已存在，未覆盖）：" xml:space="preserve">跳过 {0} 个（输出文件已存在，未覆盖）：</sys:String>
+  <sys:String x:Key="跳过 {0} 张（输出文件已存在，未覆盖）：" xml:space="preserve">跳过 {0} 张（输出文件已存在，未覆盖）：</sys:String>
+  <sys:String x:Key="跳过 {0}。" xml:space="preserve">跳过 {0}。</sys:String>
+  <sys:String x:Key="转为 Excel 格式。" xml:space="preserve">转为 Excel 格式。</sys:String>
+  <sys:String x:Key="转为 PowerPoint 格式。" xml:space="preserve">转为 PowerPoint 格式。</sys:String>
+  <sys:String x:Key="转为 Word 格式，便于继续编辑。" xml:space="preserve">转为 Word 格式，便于继续编辑。</sys:String>
+  <sys:String x:Key="转换" xml:space="preserve">转换</sys:String>
+  <sys:String x:Key="转换为" xml:space="preserve">转换为</sys:String>
+  <sys:String x:Key="转换完成（成功 {0}，失败 {1}）。" xml:space="preserve">转换完成（成功 {0}，失败 {1}）。</sys:String>
+  <sys:String x:Key="转换完成（成功 {0}，跳过 {1}）。" xml:space="preserve">转换完成（成功 {0}，跳过 {1}）。</sys:String>
+  <sys:String x:Key="转换引擎已就绪：{0}。添加文档后可查看支持的格式。图片请用「图片转换」。" xml:space="preserve">转换引擎已就绪：{0}。添加文档后可查看支持的格式。图片请用「图片转换」。</sys:String>
+  <sys:String x:Key="转换成功" xml:space="preserve">转换成功</sys:String>
+  <sys:String x:Key="转换输出目录" xml:space="preserve">转换输出目录</sys:String>
+  <sys:String x:Key="软件信息" xml:space="preserve">软件信息</sys:String>
+  <sys:String x:Key="软件更新" xml:space="preserve">软件更新</sys:String>
+  <sys:String x:Key="输入并确认密码，再开始压缩；结束后密码会清空。" xml:space="preserve">输入并确认密码，再开始压缩；结束后密码会清空。</sys:String>
+  <sys:String x:Key="输入或拖入压缩包路径…" xml:space="preserve">输入或拖入压缩包路径…</sys:String>
+  <sys:String x:Key="输出位置" xml:space="preserve">输出位置</sys:String>
+  <sys:String x:Key="输出位置已有同名文件，继续会覆盖它：" xml:space="preserve">输出位置已有同名文件，继续会覆盖它：</sys:String>
+  <sys:String x:Key="输出到" xml:space="preserve">输出到</sys:String>
+  <sys:String x:Key="输出子目录" xml:space="preserve">输出子目录</sys:String>
+  <sys:String x:Key="输出已存在时拒绝覆盖；加密需求请使用 ZIP。" xml:space="preserve">输出已存在时拒绝覆盖；加密需求请使用 ZIP。</sys:String>
+  <sys:String x:Key="输出已存在，任务不会覆盖已有结果：" xml:space="preserve">输出已存在，任务不会覆盖已有结果：</sys:String>
+  <sys:String x:Key="输出文件已存在时默认跳过，不覆盖。" xml:space="preserve">输出文件已存在时默认跳过，不覆盖。</sys:String>
+  <sys:String x:Key="输出目录" xml:space="preserve">输出目录</sys:String>
+  <sys:String x:Key="输出目录已有内容，继续会替换其中的同名文件：" xml:space="preserve">输出目录已有内容，继续会替换其中的同名文件：</sys:String>
+  <sys:String x:Key="输出目录里已有同名文件时会先询问，默认不覆盖。" xml:space="preserve">输出目录里已有同名文件时会先询问，默认不覆盖。</sys:String>
+  <sys:String x:Key="输出目标" xml:space="preserve">输出目标</sys:String>
+  <sys:String x:Key="输出路径" xml:space="preserve">输出路径</sys:String>
+  <sys:String x:Key="运行中 {0} · 共 {1} 项" xml:space="preserve">运行中 {0} · 共 {1} 项</sys:String>
+  <sys:String x:Key="运行失败。" xml:space="preserve">运行失败。</sys:String>
+  <sys:String x:Key="运行已取消。源文件和已完成的结果会保留。" xml:space="preserve">运行已取消。源文件和已完成的结果会保留。</sys:String>
+  <sys:String x:Key="运行记录" xml:space="preserve">运行记录</sys:String>
+  <sys:String x:Key="运行频率" xml:space="preserve">运行频率</sys:String>
+  <sys:String x:Key="返回主界面" xml:space="preserve">返回主界面</sys:String>
+  <sys:String x:Key="返回工作区" xml:space="preserve">返回工作区</sys:String>
+  <sys:String x:Key="还没有打开压缩包" xml:space="preserve">还没有打开压缩包</sys:String>
+  <sys:String x:Key="还没有本次解压新建的目录：请先解压到一个新目录再整理；预览不受影响。" xml:space="preserve">还没有本次解压新建的目录：请先解压到一个新目录再整理；预览不受影响。</sys:String>
+  <sys:String x:Key="还没有由本次解压新建出来的目录：只能预览，不能移动。" xml:space="preserve">还没有由本次解压新建出来的目录：只能预览，不能移动。</sys:String>
+  <sys:String x:Key="还没有选择要压缩的内容" xml:space="preserve">还没有选择要压缩的内容</sys:String>
+  <sys:String x:Key="还没有选择要转换的图片" xml:space="preserve">还没有选择要转换的图片</sys:String>
+  <sys:String x:Key="还没有选择要转换的文档" xml:space="preserve">还没有选择要转换的文档</sys:String>
+  <sys:String x:Key="这一项的目标目录已不存在：" xml:space="preserve">这一项的目标目录已不存在：</sys:String>
+  <sys:String x:Key="这个位置看起来不是 LibreOffice 的 program 目录（同目录下没有 soffice.bin）。仍然要用它吗？" xml:space="preserve">这个位置看起来不是 LibreOffice 的 program 目录（同目录下没有 soffice.bin）。仍然要用它吗？</sys:String>
+  <sys:String x:Key="这个压缩包已加密" xml:space="preserve">这个压缩包已加密</sys:String>
+  <sys:String x:Key="这个压缩包看起来是一个项目（含工程/依赖标志文件），只做预览。" xml:space="preserve">这个压缩包看起来是一个项目（含工程/依赖标志文件），只做预览。</sys:String>
+  <sys:String x:Key="这个压缩包里有子目录，保持原样只做预览。" xml:space="preserve">这个压缩包里有子目录，保持原样只做预览。</sys:String>
+  <sys:String x:Key="这份计划不允许移动" xml:space="preserve">这份计划不允许移动</sys:String>
+  <sys:String x:Key="这是「保留在后台」，不是没关掉。" xml:space="preserve">这是「保留在后台」，不是没关掉。</sys:String>
+  <sys:String x:Key="这类提示与签名和信誉检查有关；文件哈希一致也不能单独证明文件安全。" xml:space="preserve">这类提示与签名和信誉检查有关；文件哈希一致也不能单独证明文件安全。</sys:String>
+  <sys:String x:Key="进入“压缩”，在格式下拉框选“7z（.7z）”。" xml:space="preserve">进入“压缩”，在格式下拉框选“7z（.7z）”。</sys:String>
+  <sys:String x:Key="进度" xml:space="preserve">进度</sys:String>
+  <sys:String x:Key="退出码 {0}" xml:space="preserve">退出码 {0}</sys:String>
+  <sys:String x:Key="退出程序" xml:space="preserve">退出程序</sys:String>
+  <sys:String x:Key="选 PDF 且有多张图时会按列表顺序合成一个文件；个别图片失败不影响其余。" xml:space="preserve">选 PDF 且有多张图时会按列表顺序合成一个文件；个别图片失败不影响其余。</sys:String>
+  <sys:String x:Key="选择一个压缩包；按住 Ctrl / Shift 可多选，多个包会进入批量解压" xml:space="preserve">选择一个压缩包；按住 Ctrl / Shift 可多选，多个包会进入批量解压</sys:String>
+  <sys:String x:Key="选择任务后暂停、继续或取消。" xml:space="preserve">选择任务后暂停、继续或取消。</sys:String>
+  <sys:String x:Key="选择保存位置" xml:space="preserve">选择保存位置</sys:String>
+  <sys:String x:Key="选择保存恢复结果的父目录（结果另建新文件夹）" xml:space="preserve">选择保存恢复结果的父目录（结果另建新文件夹）</sys:String>
+  <sys:String x:Key="选择保存结果的父目录；软件自动创建新的恢复目录。" xml:space="preserve">选择保存结果的父目录；软件自动创建新的恢复目录。</sys:String>
+  <sys:String x:Key="选择保留在后台后，可通过托盘图标重新打开主窗口。" xml:space="preserve">选择保留在后台后，可通过托盘图标重新打开主窗口。</sys:String>
+  <sys:String x:Key="选择压缩包" xml:space="preserve">选择压缩包</sys:String>
+  <sys:String x:Key="选择压缩包运行…" xml:space="preserve">选择压缩包运行…</sys:String>
+  <sys:String x:Key="选择压缩包（可多选批量解压）" xml:space="preserve">选择压缩包（可多选批量解压）</sys:String>
+  <sys:String x:Key="选择图片输出目录" xml:space="preserve">选择图片输出目录</sys:String>
+  <sys:String x:Key="选择工作流目录" xml:space="preserve">选择工作流目录</sys:String>
+  <sys:String x:Key="选择待解压的文件" xml:space="preserve">选择待解压的文件</sys:String>
+  <sys:String x:Key="选择文件" xml:space="preserve">选择文件</sys:String>
+  <sys:String x:Key="选择浅色、深色或跟随系统。更换主题请使用左侧「主题」入口，切换后立即生效。" xml:space="preserve">选择浅色、深色或跟随系统。更换主题请使用左侧「主题」入口，切换后立即生效。</sys:String>
+  <sys:String x:Key="选择界面语言。切换后立即生效，不需要重启。" xml:space="preserve">选择界面语言。切换后立即生效，不需要重启。</sys:String>
+  <sys:String x:Key="选择目录失败。" xml:space="preserve">选择目录失败。</sys:String>
+  <sys:String x:Key="选择目标格式与输出目录，点「开始转换」。" xml:space="preserve">选择目标格式与输出目录，点「开始转换」。</sys:String>
+  <sys:String x:Key="选择目标格式（或选 PDF 合成），指定输出目录。" xml:space="preserve">选择目标格式（或选 PDF 合成），指定输出目录。</sys:String>
+  <sys:String x:Key="选择要压缩的文件" xml:space="preserve">选择要压缩的文件</sys:String>
+  <sys:String x:Key="选择要压缩的文件夹" xml:space="preserve">选择要压缩的文件夹</sys:String>
+  <sys:String x:Key="选择要处理的压缩包" xml:space="preserve">选择要处理的压缩包</sys:String>
+  <sys:String x:Key="选择要监控的文件夹" xml:space="preserve">选择要监控的文件夹</sys:String>
+  <sys:String x:Key="选择要转为 PDF 的文档" xml:space="preserve">选择要转为 PDF 的文档</sys:String>
+  <sys:String x:Key="选择要转换的图片" xml:space="preserve">选择要转换的图片</sys:String>
+  <sys:String x:Key="选择要转换的文档" xml:space="preserve">选择要转换的文档</sys:String>
+  <sys:String x:Key="选择解压目录" xml:space="preserve">选择解压目录</sys:String>
+  <sys:String x:Key="选择解压输出文件夹" xml:space="preserve">选择解压输出文件夹</sys:String>
+  <sys:String x:Key="选择转换后的输出目录" xml:space="preserve">选择转换后的输出目录</sys:String>
+  <sys:String x:Key="选择输入与输出目录，保留解压步骤。" xml:space="preserve">选择输入与输出目录，保留解压步骤。</sys:String>
+  <sys:String x:Key="选择输出位置" xml:space="preserve">选择输出位置</sys:String>
+  <sys:String x:Key="选择输出格式、压缩级别与输出位置。" xml:space="preserve">选择输出格式、压缩级别与输出位置。</sys:String>
+  <sys:String x:Key="选择输出目录" xml:space="preserve">选择输出目录</sys:String>
+  <sys:String x:Key="逐个转换；个别文件失败不影响其余文件，最后会汇总结果。" xml:space="preserve">逐个转换；个别文件失败不影响其余文件，最后会汇总结果。</sys:String>
+  <sys:String x:Key="逗号分隔值（.csv）" xml:space="preserve">逗号分隔值（.csv）</sys:String>
+  <sys:String x:Key="通用" xml:space="preserve">通用</sys:String>
+  <sys:String x:Key="遇到问题？查看排错步骤" xml:space="preserve">遇到问题？查看排错步骤</sys:String>
+  <sys:String x:Key="邮局柜台" xml:space="preserve">邮局柜台</sys:String>
+  <sys:String x:Key="部分菜单指向当前程序。取消勾选后重新勾选即可修复。" xml:space="preserve">部分菜单指向当前程序。取消勾选后重新勾选即可修复。</sys:String>
+  <sys:String x:Key="部分还原失败，请关闭占用文件的程序后重试。" xml:space="preserve">部分还原失败，请关闭占用文件的程序后重试。</sys:String>
+  <sys:String x:Key="配置不合法" xml:space="preserve">配置不合法</sys:String>
+  <sys:String x:Key="配置或处理记录为空。" xml:space="preserve">配置或处理记录为空。</sys:String>
+  <sys:String x:Key="配置文件需要完整路径。" xml:space="preserve">配置文件需要完整路径。</sys:String>
+  <sys:String x:Key="配置错误" xml:space="preserve">配置错误</sys:String>
+  <sys:String x:Key="配置错误：监控目录与输出目录不能相同，也不能互为子目录，以防循环触发。" xml:space="preserve">配置错误：监控目录与输出目录不能相同，也不能互为子目录，以防循环触发。</sys:String>
+  <sys:String x:Key="配色" xml:space="preserve">配色</sys:String>
+  <sys:String x:Key="重命名包内文件" xml:space="preserve">重命名包内文件</sys:String>
+  <sys:String x:Key="重命名选中的一个文件…" xml:space="preserve">重命名选中的一个文件…</sys:String>
+  <sys:String x:Key="重新检测" xml:space="preserve">重新检测</sys:String>
+  <sys:String x:Key="重新检测引擎" xml:space="preserve">重新检测引擎</sys:String>
+  <sys:String x:Key="重新预览" xml:space="preserve">重新预览</sys:String>
+  <sys:String x:Key="重置后将重新检查所有压缩包。源文件和已有结果会保留，同名目录不会被覆盖。" xml:space="preserve">重置后将重新检查所有压缩包。源文件和已有结果会保留，同名目录不会被覆盖。</sys:String>
+  <sys:String x:Key="重置处理记录" xml:space="preserve">重置处理记录</sys:String>
+  <sys:String x:Key="重置失败。" xml:space="preserve">重置失败。</sys:String>
+  <sys:String x:Key="重试" xml:space="preserve">重试</sys:String>
+  <sys:String x:Key="重试上限" xml:space="preserve">重试上限</sys:String>
+  <sys:String x:Key="重试失败。" xml:space="preserve">重试失败。</sys:String>
+  <sys:String x:Key="重试失败：{0}" xml:space="preserve">重试失败：{0}</sys:String>
+  <sys:String x:Key="重试排队中。" xml:space="preserve">重试排队中。</sys:String>
+  <sys:String x:Key="重试次数" xml:space="preserve">重试次数</sys:String>
+  <sys:String x:Key="重试这一项" xml:space="preserve">重试这一项</sys:String>
+  <sys:String x:Key="重试选定任务" xml:space="preserve">重试选定任务</sys:String>
+  <sys:String x:Key="银幕视窗" xml:space="preserve">银幕视窗</sys:String>
+  <sys:String x:Key="错误" xml:space="preserve">错误</sys:String>
+  <sys:String x:Key="问题反馈" xml:space="preserve">问题反馈</sys:String>
+  <sys:String x:Key="队列设置" xml:space="preserve">队列设置</sys:String>
+  <sys:String x:Key="限制最大尺寸" xml:space="preserve">限制最大尺寸</sys:String>
+  <sys:String x:Key="隐私" xml:space="preserve">隐私</sys:String>
+  <sys:String x:Key="隐私政策" xml:space="preserve">隐私政策</sys:String>
+  <sys:String x:Key="隐藏到托盘会保持会话。文件名保护包处理期间可能生成未加密的临时 ZIP，正常完成后会清理。" xml:space="preserve">隐藏到托盘会保持会话。文件名保护包处理期间可能生成未加密的临时 ZIP，正常完成后会清理。</sys:String>
+  <sys:String x:Key="需要加密时点「设置密码」，选择 EXE 保存位置，再点「开始压缩」。" xml:space="preserve">需要加密时点「设置密码」，选择 EXE 保存位置，再点「开始压缩」。</sys:String>
+  <sys:String x:Key="需要密码" xml:space="preserve">需要密码</sys:String>
+  <sys:String x:Key="需要支持 AES 的解压工具；其他格式不支持密码。" xml:space="preserve">需要支持 AES 的解压工具；其他格式不支持密码。</sys:String>
+  <sys:String x:Key="需要本机已安装 Microsoft Office 或 LibreOffice。" xml:space="preserve">需要本机已安装 Microsoft Office 或 LibreOffice。</sys:String>
+  <sys:String x:Key="需要确认" xml:space="preserve">需要确认</sys:String>
+  <sys:String x:Key="青绿" xml:space="preserve">青绿</sys:String>
+  <sys:String x:Key="音频" xml:space="preserve">音频</sys:String>
+  <sys:String x:Key="预览" xml:space="preserve">预览</sys:String>
+  <sys:String x:Key="预览分类建议，按需整理" xml:space="preserve">预览分类建议，按需整理</sys:String>
+  <sys:String x:Key="预览失败：" xml:space="preserve">预览失败：</sys:String>
+  <sys:String x:Key="预览失败：{0}" xml:space="preserve">预览失败：{0}</sys:String>
+  <sys:String x:Key="预览整理建议，确认后才会移动文件" xml:space="preserve">预览整理建议，确认后才会移动文件</sys:String>
+  <sys:String x:Key="首次运行后才会生成日志。" xml:space="preserve">首次运行后才会生成日志。</sys:String>
+  <sys:String x:Key="首版固定标准档，最多 10000 个文件及目录；暂不支持密码、文件名保护、固实压缩、分卷或 7z 自解压。" xml:space="preserve">首版固定标准档，最多 10000 个文件及目录；暂不支持密码、文件名保护、固实压缩、分卷或 7z 自解压。</sys:String>
+  <sys:String x:Key="高" xml:space="preserve">高</sys:String>
+  <sys:String x:Key="默认只预览，不会自动改动文件。" xml:space="preserve">默认只预览，不会自动改动文件。</sys:String>
+  <sys:String x:Key="默认：压缩包同目录下自动创建子文件夹" xml:space="preserve">默认：压缩包同目录下自动创建子文件夹</sys:String>
+  <sys:String x:Key="）…" xml:space="preserve">）…</sys:String>
+</ResourceDictionary>

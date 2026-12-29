@@ -1,0 +1,35 @@
+<Application x:Class="UnZipTool.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.modernwpf.com/2019">
+    <!--
+        刻意不使用 StartupUri：
+        无界面命令由 Program.Main 提前执行，不创建 Application。
+        GUI 由 App.OnStartup 完成主题与语言初始化后创建主窗口。
+    -->
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+
+                <!-- ModernWpf 主题资源（浅色/深色/高对比度自动跟随系统） -->
+                <ui:ThemeResources />
+
+                <!-- ModernWpf 控件默认样式：Button / TextBox / DataGrid / ProgressBar 等 -->
+                <ui:XamlControlsResources />
+
+            </ResourceDictionary.MergedDictionaries>
+
+            <!--
+                注：应用固定浅色主题（白底黑字），品牌强调色与自定义语义画刷
+                （HeroBackgroundBrush / DragDashBrush / AltRowBrush / RowHoverBrush /
+                AccentTintBrush 等）由 App.xaml.cs 在 OnStartup 中编程注入
+                （直接挂在 Application.Resources 上，优先级高于上面合并进来的
+                ModernWpf 主题字典）。
+                不用 ui:ThemeResources.ThemeDictionaries 的原因：
+                0.9.6 的 ThemeDictionaries 是 Dictionary<object, ResourceDictionary>，
+                在编译型 XAML（BAML）中 x:Key 无法作为字典键被识别，运行时会抛
+                “ResourceDictionary 对象上缺少键值” 的 XamlParseException。
+            -->
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>UnZipTool.App.Program</StartupObject>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>FileBox</AssemblyName>
+    <RootNamespace>UnZipTool.App</RootNamespace>
+    <AssemblyTitle>文件盒子 FileBox Community Edition</AssemblyTitle>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>zh-Hans;zh-Hant;en</SatelliteResourceLanguages>
+    <PublishTrimmed>false</PublishTrimmed>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <AppHostDotNetSearch>AppRelative;EnvironmentVariable;Global</AppHostDotNetSearch>
+    <AppHostRelativeDotNet>runtime</AppHostRelativeDotNet>
+    <SfxProject>$(MSBuildThisFileDirectory)..\UnZipTool.Sfx\UnZipTool.Sfx.csproj</SfxProject>
+    <SfxTemplate>$(MSBuildThisFileDirectory)..\UnZipTool.Sfx\bin\$(Configuration)\net10.0-windows\win-x64\publish\FileBoxSfx.exe</SfxTemplate>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="ModernWpfUI" Version="0.9.6" />
+    <ProjectReference Include="..\UnZipTool.Core\UnZipTool.Core.csproj" />
+    <InternalsVisibleTo Include="UnZipTool.Tests" />
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="FileBox.License" />
+    <EmbeddedResource Include="Assets\BoxDot\filebox-icons.svg" />
+    <Resource Include="Assets\app.ico" />
+    <ProjectReference Include="$(SfxProject)" ReferenceOutputAssembly="false" Private="false" />
+    <EmbeddedResource Include="$(SfxTemplate)" LogicalName="FileBox.SfxTemplate" Condition="'$(DesignTimeBuild)' != 'true'" />
+  </ItemGroup>
+  <!-- Make the SFX from source. No binary stub or extra packaging step is required. -->
+  <Target Name="PublishSfx" BeforeTargets="PrepareResources" DependsOnTargets="ResolveProjectReferences"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(MSBuildProjectName)' == 'UnZipTool.App'">
+    <MSBuild Projects="$(SfxProject)" Targets="Publish" Properties="Configuration=$(Configuration)"
+             RemoveProperties="RuntimeIdentifier;SelfContained;PublishDir;PublishSingleFile;PublishProfile;OutputPath;TargetFramework;PublishReadyToRun;NoBuild" />
+    <Error Condition="!Exists('$(SfxTemplate)')" Text="Could not build the self-extracting archive template." />
+  </Target>
+</Project>

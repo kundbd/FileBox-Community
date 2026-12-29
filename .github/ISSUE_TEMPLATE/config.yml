@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 安全问题 · Security issue
+    url: https://github.com/kundbd/FileBox-Community/security/policy
+    about: 请先阅读私下报告指引。Read the private reporting instructions.

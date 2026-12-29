@@ -1,0 +1,169 @@
+<UserControl x:Class="UnZipTool.App.Help.HelpCenterView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.modernwpf.com/2019"
+             xmlns:controls="clr-namespace:UnZipTool.App.Controls"
+             FontFamily="Microsoft YaHei UI" FontSize="13"
+             UseLayoutRounding="True"
+             TextOptions.TextFormattingMode="Ideal"
+             Background="{DynamicResource ThemeSurfaceBrush}">
+
+    <!--
+        帮助中心视图：离线内容 + 搜索 + 分类 + 设置与通知。
+        提取自原 HelpCenterWindow，支持主窗口独立页面或弹窗复用。
+    -->
+
+    <UserControl.Resources>
+        <!-- 独立帮助窗口也可在系统主题尚未加载时显示。 -->
+        <Style TargetType="{x:Type ScrollBar}" />
+    </UserControl.Resources>
+
+    <Grid Margin="20,16,20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />   <!-- 标题 + 提示 -->
+            <RowDefinition Height="Auto" />   <!-- 标签 -->
+            <RowDefinition Height="*" />      <!-- 内容 -->
+            <RowDefinition Height="Auto" />   <!-- 操作 -->
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="2,0,0,10">
+            <StackPanel Orientation="Horizontal">
+                <Border Width="38" Height="38" CornerRadius="10"
+                        Background="{DynamicResource AccentSolidBrush}">
+                    <TextBlock Text="&#xE897;" Style="{StaticResource GlyphWithLabel}"
+                               FontSize="19" Foreground="{DynamicResource TextOnAccentBrush}" />
+                </Border>
+                <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="HeaderText" FontSize="17" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                    <TextBlock x:Name="HeaderSubText" FontSize="12" Margin="0,1,0,0"
+                               Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock x:Name="HintText" TextWrapping="Wrap" Margin="2,10,2,0"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <RadioButton x:Name="HelpTab" GroupName="HelpCenterTab" IsChecked="True"
+                         Style="{StaticResource SegmentTab}"
+                         Checked="HelpTab_Checked"
+                         AutomationProperties.Name="{DynamicResource 使用帮助}">
+                <TextBlock x:Name="HelpTabText" />
+            </RadioButton>
+            <RadioButton x:Name="SettingsTab" GroupName="HelpCenterTab"
+                         Style="{StaticResource SegmentTab}" Margin="18,0,0,0"
+                         Checked="SettingsTab_Checked"
+                         AutomationProperties.Name="{DynamicResource 设置与通知}">
+                <TextBlock x:Name="SettingsTabText" />
+            </RadioButton>
+        </StackPanel>
+
+        <!-- ════════════ 使用帮助 ════════════ -->
+        <Grid x:Name="HelpPane" Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" MinWidth="112" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource CardStyle}" Padding="0" Margin="0,0,12,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                              Focusable="False">
+                    <ListBox x:Name="CategoryList"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             Padding="6"
+                             SelectionChanged="Category_SelectionChanged"
+                             AutomationProperties.Name="{DynamicResource 帮助分类}" />
+                </ScrollViewer>
+            </Border>
+
+            <DockPanel Grid.Column="1" LastChildFill="True">
+                <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+                    <TextBox x:Name="SearchBox"
+                             Height="{StaticResource ControlHeight}"
+                             VerticalContentAlignment="Center"
+                             TextChanged="Search_TextChanged"
+                             AutomationProperties.Name="{DynamicResource 搜索帮助内容}" />
+                    <TextBlock x:Name="SearchPlaceholder"
+                               IsHitTestVisible="False"
+                               Margin="10,0,0,0"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                               Text="{DynamicResource 搜索帮助内容，例如：密码、分卷、覆盖}" />
+                </Grid>
+
+                <TextBlock x:Name="EmptyHint" DockPanel.Dock="Top"
+                           TextWrapping="Wrap" Margin="2,0,2,8"
+                           Visibility="Collapsed"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                           Text="{DynamicResource 没有匹配的帮助条目。换个关键词，或点左侧的「全部」。}" />
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                              Focusable="False">
+                    <ItemsControl x:Name="ArticleList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource CardStyle}" Padding="14,12" Margin="0,0,0,10">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}" TextWrapping="Wrap"
+                                                   FontSize="14" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                                        <TextBlock Text="{Binding CategoryTitle}" TextWrapping="Wrap"
+                                                   Margin="0,3,0,0" FontSize="12"
+                                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                                        <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" Margin="0,8,0,0"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+                                        <ItemsControl ItemsSource="{Binding StepLines}" Margin="0,8,0,0">
+                                             <ItemsControl.ItemTemplate>
+                                                 <DataTemplate>
+                                                     <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,3,0,0"
+                                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                                 </DataTemplate>
+                                             </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+
+                                        <ItemsControl ItemsSource="{Binding LimitationLines}" Margin="0,8,0,0">
+                                             <ItemsControl.ItemTemplate>
+                                                 <DataTemplate>
+                                                     <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,3,0,0"
+                                                                Foreground="{DynamicResource WarningBrush}" />
+                                                 </DataTemplate>
+                                             </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </Grid>
+
+        <!-- ════════════ 设置与通知 ════════════ -->
+        <ScrollViewer x:Name="SettingsPane" Grid.Row="2"
+                      Visibility="Collapsed"
+                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      Focusable="False">
+            <Border Style="{StaticResource CardStyle}" Padding="16,14">
+                <controls:BackgroundSettingsPanel x:Name="BackgroundSettings" />
+            </Border>
+        </ScrollViewer>
+
+        <DockPanel Grid.Row="3" Margin="0,16,0,0" LastChildFill="False">
+            <Button x:Name="CloseButton" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}"
+                    MinWidth="96"
+                    Click="Close_Click"
+                    AutomationProperties.Name="{DynamicResource 关闭}">
+                <TextBlock x:Name="CloseButtonText" Text="{DynamicResource 关闭}" Style="{StaticResource LabelWithGlyph}" />
+            </Button>
+
+            <TextBlock x:Name="FooterHintText" DockPanel.Dock="Left"
+                       VerticalAlignment="Center"
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+        </DockPanel>
+    </Grid>
+</UserControl>

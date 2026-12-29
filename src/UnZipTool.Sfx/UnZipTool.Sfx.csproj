@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <!-- The desktop app embeds the published executable as data, never as an assembly. -->
+    <ShouldBeValidatedAsExecutableReference>false</ShouldBeValidatedAsExecutableReference>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <AssemblyName>FileBoxSfx</AssemblyName>
+    <ApplicationIcon>..\UnZipTool.App\Assets\app.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>zh-Hans;zh-Hant;en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\THIRD_PARTY_NOTICES" LogicalName="FileBox.Licenses.THIRD_PARTY_NOTICES" />
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="FileBox.Licenses.LICENSE" />
+    <EmbeddedResource Include="..\..\licenses\*.txt" LogicalName="FileBox.Licenses.%(Filename)%(Extension)" />
+    <ProjectReference Include="..\UnZipTool.Core\UnZipTool.Core.csproj" />
+  </ItemGroup>
+</Project>

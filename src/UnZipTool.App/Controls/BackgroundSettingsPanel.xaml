@@ -1,0 +1,57 @@
+<UserControl x:Class="UnZipTool.App.Controls.BackgroundSettingsPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="Microsoft YaHei UI" FontSize="13"
+             UseLayoutRounding="True"
+             TextOptions.TextFormattingMode="Ideal">
+
+    <!--
+        后台运行与悬浮窗设置。
+
+        被两处宿主复用（关于 → 设置、帮助中心 → 设置与通知），
+        所以持久化逻辑只在这里写一份：两处永远读同一份 settings.json，
+        不会出现"A 里改了、B 里还显示旧值"的分叉。
+
+        通知两个勾选框**互相独立**：只想要气泡、或只想要声音都成立，
+        所以是两个 CheckBox，而不是一个"是否提醒"总开关。
+    -->
+
+    <StackPanel>
+        <TextBlock Text="{DynamicResource 桌面悬浮窗}" FontWeight="SemiBold"
+                   Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+        <CheckBox x:Name="FloatingWidgetCheck" Margin="0,10,0,0"
+                  Checked="FloatingWidget_Changed" Unchecked="FloatingWidget_Changed"
+                  AutomationProperties.Name="{DynamicResource 显示悬浮窗}">
+            <TextBlock Text="{DynamicResource 显示悬浮窗}" TextWrapping="Wrap" />
+        </CheckBox>
+        <TextBlock Text="{DynamicResource 展开后可选择常用工具。拖入文件，确认后开始。}"
+                   TextWrapping="Wrap" Margin="0,6,0,20"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        <TextBlock Text="{DynamicResource 关闭主窗口时}"
+                   FontSize="13" FontWeight="SemiBold"
+                   Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+
+        <TextBlock TextWrapping="Wrap" Margin="0,6,0,0"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                   Text="{DynamicResource 选择保留在后台后，可通过托盘图标重新打开主窗口。}" />
+
+        <RadioButton x:Name="CloseAskRadio" GroupName="CloseBehavior" Margin="0,10,0,0"
+                     Checked="CloseBehavior_Changed"
+                     AutomationProperties.Name="{DynamicResource 每次询问（默认）}">
+            <TextBlock Text="{DynamicResource 每次询问（默认）}" TextWrapping="Wrap" />
+        </RadioButton>
+
+        <RadioButton x:Name="CloseBackgroundRadio" GroupName="CloseBehavior" Margin="0,6,0,0"
+                     Checked="CloseBehavior_Changed"
+                     AutomationProperties.Name="{DynamicResource 保留在后台运行}">
+            <TextBlock Text="{DynamicResource 保留在后台运行}" TextWrapping="Wrap" />
+        </RadioButton>
+
+        <RadioButton x:Name="CloseExitRadio" GroupName="CloseBehavior" Margin="0,6,0,0"
+                     Checked="CloseBehavior_Changed"
+                     AutomationProperties.Name="{DynamicResource 直接退出程序}">
+            <TextBlock Text="{DynamicResource 直接退出程序}" TextWrapping="Wrap" />
+        </RadioButton>
+
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,1522 @@
+<?xml version="1.0" encoding="utf-8"?><Window x:Class="UnZipTool.App.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="http://schemas.modernwpf.com/2019" xmlns:conv="clr-namespace:UnZipTool.App.Converters" xmlns:ctrl="clr-namespace:UnZipTool.App.Controls" xmlns:local="clr-namespace:UnZipTool.App" xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework" Title="{DynamicResource 文件盒子}" Width="1220" Height="850" MinWidth="820" MinHeight="640" WindowStartupLocation="CenterScreen" FontFamily="Microsoft YaHei UI" FontSize="13" UseLayoutRounding="True" TextOptions.TextFormattingMode="Ideal" Icon="pack://application:,,,/FileBox;component/Assets/app.ico" ui:WindowHelper.UseModernWindowStyle="False" Background="{DynamicResource ThemeSurfaceBrush}" AllowDrop="True" PreviewDragOver="Window_PreviewDragOver" PreviewDrop="Window_PreviewDrop" WindowStyle="None" Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+
+  <Window.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Themes/EditorialGraphics.xaml" />
+        <ResourceDictionary Source="Themes/ScreenGraphics.xaml" />
+        <ResourceDictionary Source="Themes/PurpleGraphics.xaml" />
+        <ResourceDictionary Source="Themes/SpaceGraphics.xaml" />
+        <ResourceDictionary Source="Themes/OrbitalGraphics.xaml" />
+        <ResourceDictionary Source="Themes/BrandGraphics.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Style x:Key="WorkspaceToolHeading" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Style.Triggers>
+          <DataTrigger Binding="{Binding IsWideWorkspace, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+            <Setter Property="FontSize" Value="14" />
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+      <conv:CountToVisibilityConverter x:Key="CountToVisibility" />
+      <conv:BoolToVisibilityConverter x:Key="BoolToVisibility" />
+      <conv:EmptyToVisibilityConverter x:Key="EmptyToVisibility" />
+      <conv:FileGlyphConverter x:Key="FileGlyph" />
+      <conv:FileGlyphBrushConverter x:Key="FileGlyphBrush" />
+      <conv:FormatNameConverter x:Key="FormatName" />
+      <conv:LevelNameConverter x:Key="LevelName" />
+      <conv:ImageFormatNameConverter x:Key="ImageFormatName" />
+      <conv:DocumentTargetNameConverter x:Key="DocTargetName" />
+
+      <Style x:Key="GridHeaderStyle" TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="MinHeight" Value="38" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="DataGridColumnHeader">
+              <Border Background="{TemplateBinding Background}" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" BorderThickness="0,0,0,1" SnapsToDevicePixels="True">
+                <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <ControlTemplate x:Key="SlimScrollBarTemplate" TargetType="ScrollBar">
+        <Grid Background="Transparent">
+          <Track x:Name="PART_Track" IsDirectionReversed="True">
+            <Track.DecreaseRepeatButton>
+              <RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" />
+            </Track.DecreaseRepeatButton>
+            <Track.Thumb>
+              <Thumb>
+                <Thumb.Template>
+                  <ControlTemplate TargetType="Thumb">
+                    <Border x:Name="Bar" Width="6" CornerRadius="3" Background="{DynamicResource CardStrokeColorDefaultBrush}" SnapsToDevicePixels="True" />
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="Bar" Property="Background" Value="{DynamicResource SecondaryButtonBorderHover}" />
+                      </Trigger>
+                      <Trigger Property="IsDragging" Value="True">
+                        <Setter TargetName="Bar" Property="Background" Value="{DynamicResource SecondaryButtonBorderHover}" />
+                      </Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </Thumb.Template>
+              </Thumb>
+            </Track.Thumb>
+            <Track.IncreaseRepeatButton>
+              <RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" />
+            </Track.IncreaseRepeatButton>
+          </Track>
+        </Grid>
+      </ControlTemplate>
+
+      <Style x:Key="GridRowStyle" TargetType="DataGridRow" BasedOn="{StaticResource DefaultDataGridRowStyle}">
+        <Setter Property="Background" Value="Transparent" />
+        <Style.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Setter Property="Background" Value="{DynamicResource RowHoverBrush}" />
+          </Trigger>
+          <Trigger Property="IsSelected" Value="True">
+            <Setter Property="Background" Value="{DynamicResource RowSelectedBrush}" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="GridCellStyle" TargetType="DataGridCell" BasedOn="{StaticResource DefaultDataGridCellStyle}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Style.Triggers>
+          <Trigger Property="IsSelected" Value="True">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+
+      <Style x:Key="NumericCell" TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      </Style>
+
+      <Style x:Key="RowActionButton" TargetType="Button">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Background" Value="{DynamicResource SecondaryButtonBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SecondaryButtonBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{DynamicResource SecondaryButtonForeground}" />
+
+      <Setter Property="Template" Value="{StaticResource GlassSecondaryTemplate}" /></Style>
+
+      <DataTemplate x:Key="FileNameCell">
+        <StackPanel Orientation="Horizontal" Margin="12,0,8,0" VerticalAlignment="Center">
+          <TextBlock Text="{Binding FileName, Converter={StaticResource FileGlyph}}" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" Margin="0,0,9,0">
+            <TextBlock.Style>
+              <Style TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding FileName, Converter={StaticResource FileGlyphBrush}}" Value="AccentSolidBrush">
+                    <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+                  </DataTrigger>
+                  <DataTrigger Binding="{Binding FileName, Converter={StaticResource FileGlyphBrush}}" Value="DangerBrush">
+                    <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                  </DataTrigger>
+                  <DataTrigger Binding="{Binding FileName, Converter={StaticResource FileGlyphBrush}}" Value="SuccessBrush">
+                    <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+                  </DataTrigger>
+                  <DataTrigger Binding="{Binding FileName, Converter={StaticResource FileGlyphBrush}}" Value="WarningBrush">
+                    <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </TextBlock.Style>
+          </TextBlock>
+          <TextBlock Text="{Binding FileName}" FontSize="13" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextTrimming="CharacterEllipsis" ToolTip="{Binding FileName}" />
+        </StackPanel>
+      </DataTemplate>
+
+      <conv:ArchiveDisplayNameConverter x:Key="ArchiveDisplayName" />
+      <Style x:Key="EditorialCaptionButton" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource WorkspaceCaptionInkBrush}" />
+        <Setter Property="Width" Value="44" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border Background="{TemplateBinding Background}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter Property="Background" Value="{DynamicResource GlassCaptionHoverBrush}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="Background" Value="{DynamicResource GlassCaptionPressedBrush}" />
+                </Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                  <Setter Property="Background" Value="{DynamicResource GlassCaptionHoverBrush}" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style x:Key="EditorialCaptionCloseButton" TargetType="Button" BasedOn="{StaticResource EditorialCaptionButton}">
+        <Style.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Setter Property="Background" Value="{DynamicResource GlassCaptionCloseBrush}" />
+            <Setter Property="Foreground" Value="White" />
+          </Trigger>
+          <Trigger Property="IsPressed" Value="True">
+            <Setter Property="Background" Value="{DynamicResource DangerButtonForeground}" />
+            <Setter Property="Foreground" Value="White" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+    </ResourceDictionary>
+  </Window.Resources>
+  <shell:WindowChrome.WindowChrome>
+    <shell:WindowChrome CaptionHeight="38" ResizeBorderThickness="6" CornerRadius="0" GlassFrameThickness="0" UseAeroCaptionButtons="False" />
+  </shell:WindowChrome.WindowChrome>
+  <Grid x:Name="EditorialShell">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="38" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="78" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Border Grid.ColumnSpan="2" Background="{DynamicResource WorkspaceCaptionBrush}">
+      <DockPanel x:Name="EditorialCaptionDock" Margin="16,0,4,0">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+          <Button Content="—" Width="44" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource WorkspaceCaptionInkBrush}" Click="EditorialMinimize_Click" AutomationProperties.Name="{DynamicResource 最小化}" Style="{StaticResource EditorialCaptionButton}" />
+          <Button Content="□" Width="44" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource WorkspaceCaptionInkBrush}" Click="EditorialMaximize_Click" AutomationProperties.Name="{DynamicResource 最大化或还原}" Style="{StaticResource EditorialCaptionButton}" />
+          <Button Content="×" FontSize="20" Width="44" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource WorkspaceCaptionInkBrush}" Click="EditorialClose_Click" AutomationProperties.Name="{DynamicResource 关闭}" Style="{StaticResource EditorialCaptionCloseButton}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Image x:Name="CaptionBrand" Source="{StaticResource BrandSpace}" Width="24" Height="24" Margin="0,0,10,0" />
+          <TextBlock Text="{DynamicResource 文件盒子}" Foreground="{DynamicResource WorkspaceCaptionInkBrush}" FontSize="12" VerticalAlignment="Center" />
+          <TextBlock x:Name="CommunityEditionLabel" Text="FileBox Community Edition" Foreground="{DynamicResource WorkspaceCaptionInkBrush}" Opacity="0.65" FontSize="10" VerticalAlignment="Center" Margin="8,0,0,0" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Border Grid.Row="1" Background="{DynamicResource WorkspaceRailBrush}" BorderBrush="{DynamicResource EditorialInkBrush}" BorderThickness="0,0,1,0" x:Name="EditorialRail">
+      <DockPanel x:Name="EditorialRailDock">
+        <StackPanel x:Name="EditorialRailBottom" DockPanel.Dock="Bottom" Margin="0,0,0,12">
+
+          <Button Style="{StaticResource SecondaryButton}" MinWidth="0" Height="58" Padding="2,4" Margin="7,4" Click="AccentPicker_Click" ToolTip="{DynamicResource 主题}" x:Name="AppearanceButton" AutomationProperties.Name="{DynamicResource 主题}">
+            <StackPanel>
+              <ctrl:TechIcon Kind="Appearance" Width="22" Height="22" HorizontalAlignment="Center" ShowSurface="True" />
+              <TextBlock x:Name="AppearanceButtonLabel" Text="{DynamicResource 主题}" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" TextWrapping="Wrap" TextAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <TextBlock Text="FILEBOX" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource WorkspaceRailInkBrush}" HorizontalAlignment="Center" Margin="0,10,0,4" />
+          <Button x:Name="SettingsAboutButton" Style="{StaticResource SecondaryButton}" MinWidth="0" Height="58" Padding="2,4" Margin="7,4" Click="About_Click" AutomationProperties.Name="{DynamicResource 关于}" ToolTip="{DynamicResource 设置 / 关于}">
+            <StackPanel>
+              <ctrl:TechIcon Kind="Settings" Width="22" Height="22" HorizontalAlignment="Center" ShowSurface="True" />
+              <TextBlock Text="{DynamicResource 设置 / 关于}" FontSize="10" HorizontalAlignment="Center" Margin="0,6,0,0" TextWrapping="Wrap" TextAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+        <StackPanel x:Name="EditorialRailModes" Margin="0,10,0,0">
+          <RadioButton x:Name="ExtractModeTab" GroupName="WorkMode" IsChecked="True" Style="{StaticResource GlassNavStyle}" Checked="ExtractMode_Checked" AutomationProperties.Name="{DynamicResource 解压模式}" Margin="7,4">
+            <StackPanel>
+              <ctrl:TechIcon Kind="Extract" Width="22" Height="22" HorizontalAlignment="Center" ShowSurface="True" />
+              <TextBlock Text="{DynamicResource 解压}" FontSize="10" HorizontalAlignment="Center" Margin="0,6,0,0" TextWrapping="Wrap" TextAlignment="Center" />
+            </StackPanel>
+          </RadioButton>
+          <RadioButton x:Name="CreateModeTab" GroupName="WorkMode" Style="{StaticResource GlassNavStyle}" Margin="7,4" Checked="CreateMode_Checked" AutomationProperties.Name="{DynamicResource 压缩模式}">
+            <StackPanel>
+              <ctrl:TechIcon Kind="Create" Width="22" Height="22" HorizontalAlignment="Center" ShowSurface="True" />
+              <TextBlock Text="{DynamicResource 压缩}" FontSize="10" HorizontalAlignment="Center" Margin="0,6,0,0" TextWrapping="Wrap" TextAlignment="Center" />
+            </StackPanel>
+          </RadioButton>
+          <RadioButton x:Name="ConvertModeTab" GroupName="WorkMode" Style="{StaticResource GlassNavStyle}" Margin="7,4" Checked="ConvertMode_Checked" AutomationProperties.Name="{DynamicResource 文档转换模式}">
+            <StackPanel>
+              <ctrl:TechIcon Kind="Document" Width="22" Height="22" HorizontalAlignment="Center" ShowSurface="True" />
+              <TextBlock Text="{DynamicResource 文档转换}" FontSize="10" HorizontalAlignment="Center" Margin="0,6,0,0" TextWrapping="Wrap" TextAlignment="Center" />
+            </StackPanel>
+          </RadioButton>
+          <RadioButton x:Name="ImageModeTab" GroupName="WorkMode" Style="{StaticResource GlassNavStyle}" Margin="7,4" Checked="ImageMode_Checked" AutomationProperties.Name="{DynamicResource 图片转换模式}">
+            <StackPanel>
+              <ctrl:TechIcon Kind="Image" Width="22" Height="22" HorizontalAlignment="Center" ShowSurface="True" />
+              <TextBlock Text="{DynamicResource 图片转换}" FontSize="10" HorizontalAlignment="Center" Margin="0,6,0,0" TextWrapping="Wrap" TextAlignment="Center" />
+            </StackPanel>
+          </RadioButton>
+          <Button x:Name="ProcessingRecordsButton" HorizontalAlignment="Stretch" VerticalAlignment="Center" Style="{StaticResource SecondaryButton}" MinWidth="0" Height="58" Padding="2,4" Margin="7,4" Click="ProcessingRecords_Click" AutomationProperties.Name="{DynamicResource 处理记录}" ToolTip="{DynamicResource 查看本次运行的处理记录；失败项可仅重试失败}">
+            <StackPanel>
+              <ctrl:TechIcon Kind="Records" Width="22" Height="22" HorizontalAlignment="Center" ShowSurface="True" />
+              <TextBlock Text="{DynamicResource 处理记录}" FontSize="10" HorizontalAlignment="Center" Margin="0,6,0,0" TextWrapping="Wrap" TextAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Grid x:Name="MainGrid" Margin="18,14,18,10" Grid.Column="1" Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition>
+          <ColumnDefinition.Style>
+            <Style TargetType="ColumnDefinition">
+              <Setter Property="Width" Value="0" />
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding IsWideWorkspace, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                  <Setter Property="Width" Value="250" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsExtractMode}" Value="False">
+                  <Setter Property="Width" Value="0" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </ColumnDefinition.Style>
+        </ColumnDefinition>
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+
+        <RowDefinition Height="Auto" />
+
+        <RowDefinition Height="Auto" />
+
+        <RowDefinition Height="Auto" />
+
+        <RowDefinition x:Name="ContentRow" Height="*" MinHeight="110" />
+
+        <RowDefinition Height="Auto" />
+
+        <!-- Keep the active list scrollable and the primary action within the window. -->
+        <RowDefinition>
+          <RowDefinition.Style>
+            <Style TargetType="RowDefinition">
+              <Setter Property="Height" Value="0" />
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding IsCreateMode}" Value="True">
+                  <Setter Property="Height" Value="*" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </RowDefinition.Style>
+        </RowDefinition>
+        <RowDefinition>
+          <RowDefinition.Style>
+            <Style TargetType="RowDefinition">
+              <Setter Property="Height" Value="0" />
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding IsConvertMode}" Value="True">
+                  <Setter Property="Height" Value="*" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </RowDefinition.Style>
+        </RowDefinition>
+        <RowDefinition>
+          <RowDefinition.Style>
+            <Style TargetType="RowDefinition">
+              <Setter Property="Height" Value="0" />
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding IsImageMode}" Value="True">
+                  <Setter Property="Height" Value="*" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </RowDefinition.Style>
+        </RowDefinition>
+        <RowDefinition Height="0" />
+
+        <RowDefinition Height="Auto" />
+
+        <RowDefinition Height="Auto" />
+
+      </Grid.RowDefinitions>
+
+      <DockPanel x:Name="EditorialHeader" Grid.Row="1" Margin="0,0,0,14" LastChildFill="False" Grid.ColumnSpan="2">
+        <StackPanel DockPanel.Dock="Left" Margin="0" VerticalAlignment="Center">
+          <TextBlock Text="FILEBOX / WORKSPACE" FontSize="9" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+          <TextBlock x:Name="EditorialWorkspaceTitle" FontSize="27" FontWeight="Bold" Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+            <TextBlock.Style>
+              <Style TargetType="TextBlock">
+                <Setter Property="Text" Value="{DynamicResource 解压工作台}" />
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Space}">
+                    <Setter Property="Text" Value="{DynamicResource 空间工作台}" />
+                  </DataTrigger>
+                  <DataTrigger Binding="{Binding IsCreateMode}" Value="True">
+                    <Setter Property="Text" Value="{DynamicResource 压缩工作台}" />
+                  </DataTrigger>
+                  <DataTrigger Binding="{Binding IsConvertMode}" Value="True">
+                    <Setter Property="Text" Value="{DynamicResource 文档转换}" />
+                  </DataTrigger>
+                  <DataTrigger Binding="{Binding IsImageMode}" Value="True">
+                    <Setter Property="Text" Value="{DynamicResource 图片转换}" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </TextBlock.Style>
+          </TextBlock>
+        </StackPanel>
+        <StackPanel x:Name="EditorialHeaderActions" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+
+          <Button x:Name="HelpButton" Style="{StaticResource NeutralChipButton}" Margin="0,0,8,0" Click="Help_Click" AutomationProperties.Name="{DynamicResource 帮助}" ToolTip="{DynamicResource 使用帮助与常见问题（F1）}">
+            <StackPanel Orientation="Horizontal">
+              <ctrl:TechIcon Kind="Help" Width="16" Height="16" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="{DynamicResource 帮助}" Margin="6,0,0,0" Style="{StaticResource LabelWithGlyph}" />
+            </StackPanel>
+          </Button>
+          <Button x:Name="WorkspaceToolsButton" Style="{StaticResource NeutralChipButton}"
+                  Click="WorkspaceTools_Click" AutomationProperties.Name="{DynamicResource 工具}"
+                  ToolTip="{DynamicResource 工具}">
+            <StackPanel Orientation="Horizontal">
+              <ctrl:TechIcon Kind="workflow" BoxDot="True" Width="16" Height="16"
+                             Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="{DynamicResource 工具}" Margin="6,0,0,0" Style="{StaticResource LabelWithGlyph}" />
+              <TextBlock Text="⌄" Margin="5,-4,0,0" FontSize="14" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </DockPanel>
+
+      <Grid x:Name="EditorialHero" Grid.Row="2" Margin="0,0,0,10" Grid.ColumnSpan="2">
+        <Grid.Style>
+          <Style TargetType="Grid">
+            <Setter Property="Visibility" Value="{Binding IsExtractMode, Converter={StaticResource BoolToVisibility}}" />
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                <Setter Property="Visibility" Value="Collapsed" />
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </Grid.Style>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="2*" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border x:Name="EditorialArchiveCard" Background="{DynamicResource WorkspaceArchiveBrush}" BorderBrush="{DynamicResource EditorialLineBrush}" BorderThickness="1" CornerRadius="{DynamicResource WorkspaceCardRadius}" Padding="10">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition>
+                <ColumnDefinition.Style>
+                  <Style TargetType="ColumnDefinition">
+                    <Setter Property="Width" Value="0" />
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding IsWideWorkspace, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                        <Setter Property="Width" Value="132" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </ColumnDefinition.Style>
+              </ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="{DynamicResource 01 / 当前压缩包}" Foreground="{DynamicResource WorkspaceArchiveInkBrush}" FontSize="10" FontWeight="SemiBold" />
+            <TextBlock Grid.Row="1" Text="{Binding ArchiveFilePath, Converter={StaticResource ArchiveDisplayName}}" FontSize="19" FontWeight="Bold" Foreground="{DynamicResource WorkspaceArchiveInkBrush}" Margin="0,4,0,4" TextTrimming="CharacterEllipsis">
+              <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsCompactWindow, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                      <Setter Property="Visibility" Value="Collapsed" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </TextBlock.Style>
+            </TextBlock>
+            <WrapPanel x:Name="EditorialArchiveActions" Grid.Row="3" Margin="0,6,0,0" Grid.ColumnSpan="2">
+              <Button Style="{StaticResource SecondaryButton}" MinWidth="0" Margin="0,0,6,0" Command="{Binding OpenCommand}" AutomationProperties.Name="{DynamicResource 打开压缩包}" ToolTip="{DynamicResource 打开上方路径的压缩包（Enter 亦可）}" Padding="7,0" Height="30" FontSize="11">
+                <StackPanel Orientation="Horizontal">
+                  <ctrl:TechIcon Kind="Open" Width="18" Height="18" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  <TextBlock Text="{DynamicResource 打开}" Margin="7,0,0,0" Style="{StaticResource LabelWithGlyph}" />
+                </StackPanel>
+              </Button>
+              <Button Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" Click="BrowseArchiveButton_Click" AutomationProperties.Name="{DynamicResource 浏览压缩包}" ToolTip="{DynamicResource 选择一个压缩包；按住 Ctrl / Shift 可多选，多个包会进入批量解压}" MinWidth="0" Padding="7,0" Height="30" FontSize="11">
+                <StackPanel Orientation="Horizontal">
+                  <ctrl:TechIcon Kind="Browse" Width="18" Height="18" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  <TextBlock Text="{DynamicResource 浏览}" Margin="7,0,0,0" Style="{StaticResource LabelWithGlyph}" />
+                </StackPanel>
+              </Button>
+              <Button Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" MinWidth="0" Command="{Binding ClearArchivesCommand}" AutomationProperties.Name="{DynamicResource 清空选择}" ToolTip="{DynamicResource 清空路径与列表选择；不会删除任何文件}" Padding="7,0" Height="30" FontSize="11">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <ctrl:TechIcon Kind="Clear" Width="18" Height="18" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  <TextBlock Margin="7,0,0,0">
+                    <TextBlock.Style>
+                      <Style TargetType="TextBlock" BasedOn="{StaticResource LabelWithGlyph}">
+                        <Setter Property="Text" Value="{DynamicResource 清空选择}" />
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding IsBatchMode}" Value="True">
+                            <Setter Property="Text" Value="{DynamicResource 清空全部}" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </TextBlock.Style>
+                  </TextBlock>
+                </StackPanel>
+              </Button>
+            </WrapPanel>
+            <Grid Grid.Row="2" Grid.ColumnSpan="2">
+              <TextBox x:Name="ArchivePathBox" Height="30" VerticalContentAlignment="Center" Padding="34,0,11,0" Text="{Binding ArchiveFilePath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{DynamicResource 压缩包路径}" ToolTip="{Binding ArchiveFilePath}" Background="{DynamicResource TextControlBackground}" Foreground="{DynamicResource TextControlForeground}">
+                <TextBox.InputBindings>
+                  <KeyBinding Key="Enter" Command="{Binding OpenCommand}" />
+                </TextBox.InputBindings>
+              </TextBox>
+
+              <TextBlock x:Name="ArchivePathPlaceholder" Text="{DynamicResource 输入或拖入压缩包路径…}" FontSize="{Binding FontSize, ElementName=ArchivePathBox}" FontFamily="{Binding FontFamily, ElementName=ArchivePathBox}" Margin="34,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis">
+                <TextBlock.Style>
+                  <Style TargetType="TextBlock">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding Text, ElementName=ArchivePathBox}" Value="">
+                        <Setter Property="Visibility" Value="Visible" />
+                      </DataTrigger>
+                      <DataTrigger Binding="{Binding Text, ElementName=ArchivePathBox}" Value="{x:Null}">
+                        <Setter Property="Visibility" Value="Visible" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </TextBlock.Style>
+              </TextBlock>
+              <ctrl:TechIcon Kind="File" Width="18" Height="18" Margin="12,0,0,0" IsHitTestVisible="False" Foreground="{DynamicResource TextFillColorSecondaryBrush}" HorizontalAlignment="Left" />
+            </Grid>
+            <Image Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" Stretch="Uniform" IsHitTestVisible="False" Visibility="{Binding IsWideWorkspace, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVisibility}}" x:Name="ArchiveThemeGraphic">
+              <Image.Style>
+                <Style TargetType="Image">
+                  <Setter Property="Source" Value="{StaticResource ArchiveEditorialGraphic}" />
+                  <Setter Property="Width" Value="132" />
+                  <Setter Property="Height" Value="76" />
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Screen}">
+                      <Setter Property="Source" Value="{StaticResource ScreenArchiveGraphic}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Purple}">
+                      <Setter Property="Source" Value="{StaticResource PurpleArchiveGraphic}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Space}">
+                      <Setter Property="Source" Value="{StaticResource SpaceArchiveGraphic}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Satellite}">
+                      <Setter Property="Source" Value="{StaticResource SatelliteArchiveGraphic}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Planet}">
+                      <Setter Property="Source" Value="{StaticResource PlanetArchiveGraphic}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Star}">
+                      <Setter Property="Source" Value="{StaticResource StarArchiveGraphic}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Galaxy}">
+                      <Setter Property="Source" Value="{StaticResource GalaxyArchiveGraphic}" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </Image.Style>
+            </Image>
+          </Grid>
+        </Border>
+        <Border Grid.Column="1" Margin="8,0" Style="{StaticResource CardStyle}" Padding="12,10" x:Name="EditorialCheckCard" Background="{DynamicResource WorkspaceCheckBrush}" CornerRadius="{DynamicResource WorkspaceCardRadius}">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition>
+                <ColumnDefinition.Style>
+                  <Style TargetType="ColumnDefinition">
+                    <Setter Property="Width" Value="0" />
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding IsWideWorkspace, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                        <Setter Property="Width" Value="90" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </ColumnDefinition.Style>
+              </ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel Orientation="Horizontal" Grid.ColumnSpan="2">
+              <ctrl:TechIcon Kind="Check" Width="24" Height="24" Margin="0,0,7,0" Foreground="{DynamicResource WorkspaceCheckInkBrush}" />
+              <TextBlock Text="{DynamicResource 文件检查}" Style="{StaticResource WorkspaceToolHeading}" Foreground="{DynamicResource WorkspaceCheckInkBrush}" />
+            </StackPanel>
+            <TextBlock Grid.Row="1" Text="{DynamicResource 读取数据并校验完整性}" TextWrapping="Wrap" FontSize="11" Margin="0,6" Foreground="{DynamicResource WorkspaceCheckInkBrush}" />
+            <StackPanel x:Name="EditorialCheckResultPanel" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,4,0,4" AutomationProperties.Name="{DynamicResource 文件检查结果}" Visibility="{Binding HasArchiveCheckResult, Converter={StaticResource BoolToVisibility}}">
+              <ScrollViewer x:Name="EditorialCheckResultScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ScrollViewer.Style>
+                  <Style TargetType="ScrollViewer">
+                    <Setter Property="MaxHeight" Value="28" />
+                    <Style.Triggers><DataTrigger Binding="{Binding ArchiveCheckDetailsExpanded}" Value="True"><Setter Property="MaxHeight" Value="70" /></DataTrigger></Style.Triggers>
+                  </Style>
+                </ScrollViewer.Style>
+                <TextBlock x:Name="EditorialCheckResultText" Text="{Binding ArchiveCheckResultText}" FontSize="11" TextTrimming="CharacterEllipsis" ToolTip="{Binding ArchiveCheckResultText}">
+                  <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                      <Setter Property="TextWrapping" Value="NoWrap" />
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding ArchiveCheckFailed}" Value="True"><Setter Property="Foreground" Value="#E57950" /></DataTrigger>
+                        <DataTrigger Binding="{Binding ArchiveCheckDetailsExpanded}" Value="True"><Setter Property="TextWrapping" Value="Wrap" /></DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </TextBlock.Style>
+                </TextBlock>
+              </ScrollViewer>
+              <Button x:Name="EditorialCheckDetailsButton" HorizontalAlignment="Left" FontSize="11" Padding="0" Margin="0,2,0,0" Command="{Binding ToggleArchiveCheckDetailsCommand}" AutomationProperties.Name="{DynamicResource 展开或收起检查详情}">
+                <Button.Style>
+                  <Style TargetType="Button" BasedOn="{StaticResource LinkButton}">
+                    <Setter Property="Content" Value="详情" />
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding ArchiveCheckDetailsExpanded}" Value="True">
+                        <Setter Property="Content" Value="收起" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </Button.Style>
+              </Button>
+            </StackPanel>
+            <Button x:Name="EditorialCheckButton" Grid.Row="3" Content="{DynamicResource 检查压缩包}" Command="{Binding CheckArchiveCommand}" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" MinWidth="0" Padding="8,0" FontSize="11" Grid.ColumnSpan="2" />
+            <Image Grid.Column="1" Grid.Row="1" Grid.RowSpan="1" Stretch="Uniform" IsHitTestVisible="False" Visibility="{Binding IsWideWorkspace, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVisibility}}" x:Name="CheckThemeGraphic">
+              <Image.Style>
+                <Style TargetType="Image">
+                  <Setter Property="Source" Value="{StaticResource CheckEditorialGraphic}" />
+                  <Setter Property="Width" Value="90" />
+                  <Setter Property="Height" Value="76" />
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Screen}">
+                      <Setter Property="Source" Value="{StaticResource ScreenCheckGraphic}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Purple}">
+                      <Setter Property="Source" Value="{StaticResource PurpleCheckGraphic}" />
+                      <Setter Property="Width" Value="48" />
+                      <Setter Property="Height" Value="30" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Space}">
+                      <Setter Property="Source" Value="{StaticResource SpaceCheckGraphic}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Satellite}">
+                      <Setter Property="Source" Value="{StaticResource SatelliteCheckGraphic}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Planet}">
+                      <Setter Property="Source" Value="{StaticResource PlanetCheckGraphic}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Star}">
+                      <Setter Property="Source" Value="{StaticResource StarCheckGraphic}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Galaxy}">
+                      <Setter Property="Source" Value="{StaticResource GalaxyCheckGraphic}" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </Image.Style>
+            </Image>
+          </Grid>
+        </Border>
+        <Border Grid.Column="2" Background="{DynamicResource WorkspaceAssistantBrush}" CornerRadius="{DynamicResource WorkspaceCardRadius}" BorderBrush="{DynamicResource EditorialLineBrush}" BorderThickness="1" Padding="12,10" x:Name="EditorialAssistantCard">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition>
+                <ColumnDefinition.Style>
+                  <Style TargetType="ColumnDefinition">
+                    <Setter Property="Width" Value="0" />
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding IsWideWorkspace, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                        <Setter Property="Width" Value="90" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </ColumnDefinition.Style>
+              </ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel Orientation="Horizontal" Grid.ColumnSpan="2">
+              <ctrl:TechIcon Kind="Assistant" Width="24" Height="24" Margin="0,0,7,0" Foreground="{DynamicResource WorkspaceAssistantInkBrush}" />
+              <TextBlock Text="{DynamicResource 文件助手}" Style="{StaticResource WorkspaceToolHeading}" Foreground="{DynamicResource WorkspaceAssistantInkBrush}" />
+            </StackPanel>
+            <TextBlock Grid.Row="1" Text="{DynamicResource 预览分类建议，按需整理}" Foreground="{DynamicResource WorkspaceAssistantInkBrush}" TextWrapping="Wrap" FontSize="11" Margin="0,6" />
+            <WrapPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal">
+              <Button x:Name="EditorialAssistantButton" Content="{DynamicResource 查看分类建议}" Click="SmartOrganize_Click" HorizontalAlignment="Left" MinWidth="0" Padding="8,0" FontSize="11" Margin="0,0,6,0" Style="{StaticResource SecondaryButton}" IsEnabled="{Binding CanOpenAssistant}" />
+            </WrapPanel>
+            <Image Grid.Column="1" Grid.Row="1" Grid.RowSpan="1" Stretch="Uniform" IsHitTestVisible="False" Visibility="{Binding IsWideWorkspace, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVisibility}}" x:Name="AssistantThemeGraphic">
+              <Image.Style>
+                <Style TargetType="Image">
+                  <Setter Property="Source" Value="{StaticResource AssistantEditorialGraphic}" />
+                  <Setter Property="Width" Value="90" />
+                  <Setter Property="Height" Value="76" />
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Screen}">
+                      <Setter Property="Source" Value="{StaticResource ScreenAssistantGraphic}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Purple}">
+                      <Setter Property="Source" Value="{StaticResource PurpleAssistantGraphic}" />
+                      <Setter Property="Width" Value="48" />
+                      <Setter Property="Height" Value="30" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Space}">
+                      <Setter Property="Source" Value="{StaticResource SpaceAssistantGraphic}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Satellite}">
+                      <Setter Property="Source" Value="{StaticResource SatelliteAssistantGraphic}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Planet}">
+                      <Setter Property="Source" Value="{StaticResource PlanetAssistantGraphic}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Star}">
+                      <Setter Property="Source" Value="{StaticResource StarAssistantGraphic}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding VisualTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="{x:Static local:AppVisualTheme.Galaxy}">
+                      <Setter Property="Source" Value="{StaticResource GalaxyAssistantGraphic}" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </Image.Style>
+            </Image>
+          </Grid>
+        </Border>
+      </Grid>
+
+      <Border x:Name="DragArea" Grid.Row="3" Visibility="{Binding IsExtractMode, Converter={StaticResource BoolToVisibility}}" CornerRadius="4" Background="{DynamicResource HeroBackgroundBrush}" Cursor="Hand" AllowDrop="True" DragLeave="DragArea_OnDragLeave" MouseLeftButtonUp="DragArea_OnMouseLeftButtonUp" ToolTip="{DynamicResource 拖入压缩包，或点击选择文件}" ClipToBounds="True" Grid.ColumnSpan="2">
+        <Grid>
+
+          <ctrl:DashedRoundedRectangle x:Name="DragDash" Margin="1" CornerRadius="4" Stroke="{DynamicResource DragDashBrush}" StrokeThickness="1.5" StrokeDashArray="5 3" IsHitTestVisible="False" />
+
+          <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+
+            <TextBlock Text="{DynamicResource 拖入压缩包，或点击选择文件}" FontSize="11" FontWeight="Normal" Foreground="{DynamicResource TextFillColorPrimaryBrush}" HorizontalAlignment="Center" />
+          </StackPanel>
+        </Grid>
+        <Border.Style>
+          <Style TargetType="Border">
+
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding IsCompactWindow, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                <Setter Property="Height" Value="30" />
+              </DataTrigger>
+              <MultiDataTrigger xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+                <MultiDataTrigger.Conditions>
+                  <Condition Binding="{Binding IsCompactWindow, RelativeSource={RelativeSource AncestorType=Window}}" Value="True" />
+                  <Condition Binding="{Binding IsBusy}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Height" Value="30" />
+                <Setter Property="Margin" Value="0,0,0,10" />
+              </MultiDataTrigger>
+            </Style.Triggers>
+          </Style>
+        </Border.Style>
+      </Border>
+
+      <Border x:Name="ArchiveContentCard" Grid.Row="4" Style="{StaticResource CardStyle}" Padding="0" ClipToBounds="True" Visibility="{Binding IsExtractMode, Converter={StaticResource BoolToVisibility}}">
+        <Grid>
+
+          <Grid x:Name="SingleArchivePanel" Visibility="{Binding ShowEntryTable, Converter={StaticResource BoolToVisibility}}">
+
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" Margin="18,14,18,10" x:Name="ArchiveTitleToolbar">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+                <TextBlock Text="{DynamicResource 包内文件}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+                <TextBlock Margin="0,2,0,0" Text="{Binding EntriesSummary}" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Margin="0,2,0,0" Text="{Binding EncryptionHint}" FontSize="12" VerticalAlignment="Center" Visibility="{Binding EncryptionHint, Converter={StaticResource EmptyToVisibility}}" Foreground="{DynamicResource WarningTextBrush}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding ArchiveVolumeSummary}" TextWrapping="Wrap" Margin="0,2,0,0" TextTrimming="CharacterEllipsis">
+                  <TextBlock.Style>
+                    <Style TargetType="TextBlock" BasedOn="{StaticResource HintText}">
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding ArchiveVolumeSummary}" Value="">
+                          <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </TextBlock.Style>
+                </TextBlock>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBox x:Name="ArchiveSearchBox" Width="190" Height="{StaticResource ControlHeight}" VerticalContentAlignment="Center" Margin="0,0,14,0" IsEnabled="{Binding HasEntries}" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ui:ControlHelper.PlaceholderText="{DynamicResource 搜索文件名…}" AutomationProperties.Name="{DynamicResource 搜索文件名}" />
+              </StackPanel>
+            </Grid>
+            <Grid x:Name="ArchiveBrowserToolbar" Grid.Row="1" Margin="18,0,18,10" SizeChanged="ArchiveToolbar_SizeChanged">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Button Content="{DynamicResource 上一级}" Command="{Binding BrowserUpCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" Grid.Column="0" Height="32" />
+              <ComboBox x:Name="ArchiveDirectories" ItemsSource="{Binding BrowserDirectories}" SelectedItem="{Binding BrowserDirectory}" MinHeight="32" Margin="0,0,10,0" ToolTip="{Binding BrowserLocation}" IsEnabled="{Binding HasEntries}" Grid.Column="1" Height="32" MinWidth="140" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate>
+                    <TextBlock>
+                      <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                          <Setter Property="Text" Value="{Binding}" />
+                          <Style.Triggers>
+                            <DataTrigger Binding="{Binding}" Value="">
+                              <Setter Property="Text" Value="{DynamicResource 全部文件}" />
+                            </DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </TextBlock.Style>
+                    </TextBlock>
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+              <StackPanel x:Name="ArchiveEditActions" Orientation="Horizontal" Grid.Column="2" HorizontalAlignment="Right">
+                <Button Content="{DynamicResource 编辑 ZIP ▾}" Click="EditZipMenu_Click" IsEnabled="{Binding CanEditZip}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" Height="32" />
+                <Button Content="{DynamicResource 尝试恢复 ZIP…}" Click="RecoverZip_Click" IsEnabled="{Binding CanRecoverZip}" Style="{StaticResource SecondaryButton}" Margin="0" ToolTip="{DynamicResource 另存可校验的数据，不覆盖原包；无法重建缺失的数据。}" Height="32" />
+              </StackPanel>
+            </Grid>
+            <DataGrid Grid.Row="2" x:Name="EntriesGrid" ItemsSource="{Binding EntriesView}" SelectionChanged="EntriesGrid_SelectionChanged" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserResizeRows="False" SelectionMode="Extended" SelectionUnit="FullRow" GridLinesVisibility="None" HeadersVisibility="Column" RowHeight="{StaticResource TableRowHeight}" Background="Transparent" BorderThickness="0" RowBackground="Transparent" HorizontalGridLinesBrush="Transparent" VerticalGridLinesBrush="Transparent" ColumnHeaderStyle="{StaticResource GridHeaderStyle}" RowStyle="{StaticResource GridRowStyle}" CellStyle="{StaticResource GridCellStyle}" MouseDoubleClick="EntriesGrid_MouseDoubleClick" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ToolTip="{DynamicResource 双击在软件内预览文本或常见静态图片，不会运行包内程序。}">
+              <DataGrid.Resources>
+
+                <Style TargetType="ScrollBar">
+                  <Setter Property="Width" Value="10" />
+                  <Setter Property="Background" Value="Transparent" />
+                  <Setter Property="Template" Value="{StaticResource SlimScrollBarTemplate}" />
+                </Style>
+              </DataGrid.Resources>
+              <DataGrid.Columns>
+                <DataGridTemplateColumn Header="{DynamicResource 文件名}" Width="*" SortMemberPath="FileName" CellTemplate="{StaticResource FileNameCell}" />
+                <DataGridTextColumn Header="{DynamicResource 大小}" Binding="{Binding SizeText}" SortMemberPath="Size" ElementStyle="{StaticResource NumericCell}" Width="108" />
+                <DataGridTextColumn Header="{DynamicResource 修改时间}" Binding="{Binding ModifiedTime, StringFormat='{}{0:yyyy-MM-dd HH:mm}', TargetNullValue=—}" ElementStyle="{StaticResource NumericCell}" Width="160" />
+              </DataGrid.Columns>
+            </DataGrid>
+            <StackPanel x:Name="ArchiveEmptyHint" Grid.Row="2" Margin="0,42,0,8" IsHitTestVisible="False" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="{Binding ShowEmptyState, Converter={StaticResource BoolToVisibility}}">
+              <TextBlock Text="{DynamicResource 包内文件将在这里显示}" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            </StackPanel>
+          </Grid>
+
+          <Grid Visibility="{Binding ShowBatchList, Converter={StaticResource BoolToVisibility}}">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+
+              <RowDefinition Height="Auto" />
+
+              <RowDefinition Height="*" />
+
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Margin="18,14,18,10" x:Name="BatchTitleToolbar">
+              <WrapPanel Margin="0,0,0,8">
+                <TextBlock Text="{DynamicResource 待解压的压缩包}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                <TextBlock Margin="10,0,0,0" Text="{Binding BatchSummary}" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+              </WrapPanel>
+              <WrapPanel x:Name="BatchActionsToolbar">
+
+                <Button Style="{StaticResource SecondaryButton}" MinWidth="86" Margin="0,0,10,0" Command="{Binding ResumeBatchCommand}" AutomationProperties.Name="{DynamicResource 继续}" ToolTip="{DynamicResource 从下一个压缩包接着解压；已暂停期间不会开始新的包}">
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Width="18" Height="18" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M4 2L15 9L4 16Z" />
+                    <TextBlock Text="{DynamicResource 继续}" Margin="7,0,0,0" Style="{StaticResource LabelWithGlyph}" />
+                  </StackPanel>
+                </Button>
+                <Button Style="{StaticResource SecondaryButton}" MinWidth="86" Margin="0,0,10,0" Command="{Binding PauseBatchCommand}" AutomationProperties.Name="{DynamicResource 暂停}" ToolTip="{DynamicResource 暂停后不再开始新的压缩包；正在解压的那一个会先解完（只停在这两个包之间）}">
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Width="18" Height="18" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M6 3V15M12 3V15" />
+                    <TextBlock Text="{DynamicResource 暂停}" Margin="7,0,0,0" Style="{StaticResource LabelWithGlyph}" />
+                  </StackPanel>
+                </Button>
+
+                <Button x:Name="MoveBatchDownButton" MinWidth="86" Margin="0,0,10,0" Click="MoveBatchArchiveDown_Click" AutomationProperties.Name="{DynamicResource 下移}" ToolTip="{DynamicResource 把选中项往下挪一位（只改队列顺序，不会删除或移动任何文件）}">
+                  <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsBatchEditable}" Value="False">
+                          <Setter Property="IsEnabled" Value="False" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding CanMoveSelectedBatchItemDown}" Value="False">
+                          <Setter Property="IsEnabled" Value="False" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </Button.Style>
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Width="18" Height="18" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M9 3V15M4 10L9 15L14 10" />
+                    <TextBlock Text="{DynamicResource 下移}" Margin="7,0,0,0" Style="{StaticResource LabelWithGlyph}" />
+                  </StackPanel>
+                </Button>
+                <Button x:Name="MoveBatchUpButton" MinWidth="86" Margin="0,0,10,0" Click="MoveBatchArchiveUp_Click" AutomationProperties.Name="{DynamicResource 上移}" ToolTip="{DynamicResource 把选中项往上挪一位（只改队列顺序，不会删除或移动任何文件）}">
+                  <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsBatchEditable}" Value="False">
+                          <Setter Property="IsEnabled" Value="False" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding CanMoveSelectedBatchItemUp}" Value="False">
+                          <Setter Property="IsEnabled" Value="False" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </Button.Style>
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Width="18" Height="18" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.75" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M9 15V3M4 8L9 3L14 8" />
+                    <TextBlock Text="{DynamicResource 上移}" Margin="7,0,0,0" Style="{StaticResource LabelWithGlyph}" />
+                  </StackPanel>
+                </Button>
+
+                <Button x:Name="RemoveBatchArchiveButton" MinWidth="104" Margin="0,0,10,0" Click="RemoveBatchArchive_Click" AutomationProperties.Name="{DynamicResource 移出列表}" ToolTip="{DynamicResource 仅从列表移除，不会删除原文件}">
+                  <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+                      <Style.Triggers>
+
+                        <DataTrigger Binding="{Binding CanBatchOrganize}" Value="False">
+                          <Setter Property="IsEnabled" Value="False" />
+                        </DataTrigger>
+
+                        <DataTrigger Binding="{Binding SelectedItem, ElementName=BatchEntriesGrid}" Value="{x:Null}">
+                          <Setter Property="IsEnabled" Value="False" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </Button.Style>
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <ctrl:TechIcon Kind="Clear" Width="18" Height="18" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    <TextBlock Text="{DynamicResource 移出列表}" Margin="7,0,0,0" Style="{StaticResource LabelWithGlyph}" />
+                  </StackPanel>
+                </Button>
+              </WrapPanel>
+            </StackPanel>
+            <TextBlock Grid.Row="1" Margin="18,6,18,8" Text="{DynamicResource 每个包解到各自旁边的文件夹}" FontSize="11" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorDisabledBrush}" x:Name="BatchRuleHint" />
+            <DataGrid Grid.Row="2" x:Name="BatchEntriesGrid" ItemsSource="{Binding BatchItems}" SelectedIndex="0" AutoGenerateColumns="False" CanUserAddRows="False" CanUserResizeRows="False" SelectionMode="Single" SelectionUnit="FullRow" GridLinesVisibility="None" HeadersVisibility="Column" RowHeight="{StaticResource TableRowHeight}" Background="Transparent" BorderThickness="0" RowBackground="Transparent" HorizontalGridLinesBrush="Transparent" VerticalGridLinesBrush="Transparent" ColumnHeaderStyle="{StaticResource GridHeaderStyle}" RowStyle="{StaticResource GridRowStyle}" CellStyle="{StaticResource GridCellStyle}" PreviewMouseRightButtonDown="BatchEntriesGrid_PreviewMouseRightButtonDown" PreviewKeyDown="BatchEntriesGrid_PreviewKeyDown" SelectionChanged="BatchEntriesGrid_SelectionChanged" ScrollViewer.HorizontalScrollBarVisibility="Auto">
+              <DataGrid.ContextMenu>
+
+                <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+
+                  <MenuItem Header="{DynamicResource 上移}" Click="MoveBatchArchiveUp_Click" IsEnabled="{Binding CanMoveSelectedBatchItemUp}" AutomationProperties.Name="{DynamicResource 上移}" ToolTip="{DynamicResource 把这一项往上挪一位（只改队列顺序，不会删除或移动任何文件）}" />
+                  <MenuItem Header="{DynamicResource 下移}" Click="MoveBatchArchiveDown_Click" IsEnabled="{Binding CanMoveSelectedBatchItemDown}" AutomationProperties.Name="{DynamicResource 下移}" ToolTip="{DynamicResource 把这一项往下挪一位（只改队列顺序，不会删除或移动任何文件）}" />
+                  <Separator />
+                  <MenuItem Header="{DynamicResource 重试这一项}" Click="RetryBatchArchive_Click" IsEnabled="{Binding CanBatchOrganize}" AutomationProperties.Name="{DynamicResource 重试这一项}" ToolTip="{DynamicResource 只重新读取并解压这一项，不影响其余项}" />
+                  <MenuItem Header="{DynamicResource 打开目录}" Click="OpenBatchOutputDirectory_Click" IsEnabled="{Binding CanBatchOrganize}" AutomationProperties.Name="{DynamicResource 打开目录}" ToolTip="{DynamicResource 打开这一项真正解压到的目录}" />
+                  <MenuItem Header="{DynamicResource 移出列表}" Click="RemoveBatchArchive_Click" IsEnabled="{Binding CanBatchOrganize}" AutomationProperties.Name="{DynamicResource 移出列表}" ToolTip="{DynamicResource 仅从列表移除，不会删除原文件}" />
+                </ContextMenu>
+              </DataGrid.ContextMenu>
+
+              <DataGrid.Resources>
+                <Style TargetType="ScrollBar">
+                  <Setter Property="Width" Value="10" />
+                  <Setter Property="Background" Value="Transparent" />
+                  <Setter Property="Template" Value="{StaticResource SlimScrollBarTemplate}" />
+                </Style>
+              </DataGrid.Resources>
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="{DynamicResource 压缩包}" Width="*" IsReadOnly="True" Binding="{Binding FileName}" ElementStyle="{StaticResource NumericCell}" MinWidth="150" />
+                <DataGridTextColumn Header="{DynamicResource 内容}" Width="150" IsReadOnly="True" Binding="{Binding SummaryText}" ElementStyle="{StaticResource NumericCell}" />
+
+                <DataGridTemplateColumn Header="{DynamicResource 输出目录}" Width="230">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <TextBox Margin="4,0,4,0" VerticalAlignment="Center" VerticalContentAlignment="Center" FontSize="12" Padding="4,3" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding OutputDirectory, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{DynamicResource 输出目录}" ToolTip="{Binding DefaultOutputDirectory, StringFormat=解压到此处（默认：{0}）}">
+                        <TextBox.Style>
+                          <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                            <Style.Triggers>
+
+                              <DataTrigger Binding="{Binding DataContext.IsBatchEditable, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+                                <Setter Property="IsReadOnly" Value="True" />
+                              </DataTrigger>
+
+                              <DataTrigger Binding="{Binding HasCustomOutputDirectory}" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </TextBox.Style>
+                      </TextBox>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header="{DynamicResource 状态}" Width="150">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding StateText}" Margin="12,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Detail}">
+                        <TextBlock.Style>
+                          <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+                            <Style.Triggers>
+
+                              <DataTrigger Binding="{Binding IsFailed}" Value="True">
+                                <Setter Property="Foreground" Value="#C42B1C" />
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                              </DataTrigger>
+                              <DataTrigger Binding="{Binding IsDone}" Value="True">
+                                <Setter Property="Foreground" Value="#0F7B0F" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </TextBlock.Style>
+                      </TextBlock>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header="{DynamicResource 操作}" Width="200">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <StackPanel Orientation="Horizontal" Margin="12,0" VerticalAlignment="Center" ToolTip="{Binding Detail}">
+                        <Button Click="RetryBatchArchive_Click" Content="{DynamicResource 重试}" Margin="0,0,8,0" AutomationProperties.Name="{DynamicResource 重试这一项}" ToolTip="{DynamicResource 只重新读取并解压这一项，不影响其余项}">
+                          <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource RowActionButton}">
+                              <Setter Property="Visibility" Value="Collapsed" />
+                              <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsFailed}" Value="True">
+                                  <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+
+                                <DataTrigger Binding="{Binding IsWorking}" Value="True">
+                                  <Setter Property="IsEnabled" Value="False" />
+                                </DataTrigger>
+                              </Style.Triggers>
+                            </Style>
+                          </Button.Style>
+                        </Button>
+                        <Button Click="OpenBatchOutputDirectory_Click" Content="{DynamicResource 打开目录}" Margin="0,0,8,0" AutomationProperties.Name="{DynamicResource 打开目录}" ToolTip="{DynamicResource 打开这一项真正解压到的目录}" IsEnabled="{Binding CanOpenOutputDirectory}">
+                          <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource RowActionButton}">
+                              <Setter Property="Visibility" Value="Collapsed" />
+                              <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsDone}" Value="True">
+                                  <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                              </Style.Triggers>
+                            </Style>
+                          </Button.Style>
+                        </Button>
+
+                        <Button Click="OrganizeBatchItem_Click" Content="{DynamicResource 整理文件}" AutomationProperties.Name="{DynamicResource 整理文件}" ToolTip="{DynamicResource 预览整理建议，确认后才会移动文件}">
+                          <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource RowActionButton}">
+                              <Setter Property="Visibility" Value="Collapsed" />
+                              <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsDone}" Value="True">
+                                  <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                              </Style.Triggers>
+                            </Style>
+                          </Button.Style>
+                        </Button>
+                      </StackPanel>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+              </DataGrid.Columns>
+            </DataGrid>
+          </Grid>
+        </Grid>
+      </Border>
+
+      <Border Grid.Row="5" Margin="0,12,0,0" Style="{StaticResource CardStyle}" Padding="12,10" Visibility="{Binding IsExtractMode, Converter={StaticResource BoolToVisibility}}" IsEnabled="{Binding HasWorkToDo}" CornerRadius="4" Grid.ColumnSpan="2">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Text="{DynamicResource 解压到}" Margin="2,0,9,0" VerticalAlignment="Center" Grid.Column="0">
+            <TextBlock.Style>
+              <Style TargetType="TextBlock" BasedOn="{StaticResource CaptionText}">
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding IsWideWorkspace, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </TextBlock.Style>
+          </TextBlock>
+          <TextBox x:Name="ExtractTargetPath" Height="{StaticResource ControlHeight}" Margin="0,0,8,0" VerticalContentAlignment="Center" Text="{Binding OutputDirectory, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{DynamicResource 解压目录}" ui:ControlHelper.PlaceholderText="{DynamicResource 默认：压缩包同目录下自动创建子文件夹}" ToolTip="{Binding OutputDirectory}" Grid.Column="1" MinWidth="80">
+            <TextBox.Style>
+              <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding IsWideWorkspace, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </TextBox.Style>
+          </TextBox>
+          <WrapPanel x:Name="ExtractActions" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Grid.Column="2">
+            <Button x:Name="ExtractSelectedButton" Style="{StaticResource SecondaryButton}" MinWidth="128" Margin="0,0,10,0" Click="ExtractSelected_Click" Visibility="{Binding HasSelection, Converter={StaticResource BoolToVisibility}}" AutomationProperties.Name="{DynamicResource 仅解压选中}" ToolTip="{DynamicResource 只解压列表中选中的文件（Ctrl / Shift 可多选）}">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <ctrl:TechIcon Kind="Extract" Width="18" Height="18" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="{Binding SelectionButtonText}" Margin="7,0,0,0" Style="{StaticResource LabelWithGlyph}" />
+              </StackPanel>
+            </Button>
+            <Button Style="{StaticResource IconButton}" Click="BrowseOutputButton_Click" x:Name="BrowseOutputButton" AutomationProperties.Name="{DynamicResource 浏览解压目录}" ToolTip="{DynamicResource 浏览解压目录}">
+              <ctrl:TechIcon Kind="Browse" Width="18" Height="18" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+            </Button>
+            <Button Style="{StaticResource SecondaryButton}" MinWidth="0" Margin="10,0,0,0" Command="{Binding ExtractToDesktopCommand}" x:Name="ExtractDesktopButton" AutomationProperties.Name="{DynamicResource 解压到桌面}" ToolTip="{DynamicResource 解压到 桌面\压缩包名_解压后}">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <ctrl:TechIcon Kind="Desktop" Width="18" Height="18" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="{DynamicResource 解压到桌面}" Margin="7,0,0,0">
+                  <TextBlock.Style>
+                    <Style TargetType="TextBlock" BasedOn="{StaticResource LabelWithGlyph}">
+                      <Style.Triggers>
+                        <MultiDataTrigger>
+                          <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsWideWorkspace, RelativeSource={RelativeSource AncestorType=Window}}" Value="False" />
+                            <Condition Binding="{Binding HasSelection}" Value="True" />
+                          </MultiDataTrigger.Conditions>
+                          <Setter Property="Visibility" Value="Collapsed" />
+                        </MultiDataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </TextBlock.Style>
+                </TextBlock>
+              </StackPanel>
+            </Button>
+            <Button Style="{StaticResource PrimaryButton}" MinWidth="118" Margin="10,0,0,0" Command="{Binding ExtractHereCommand}" AutomationProperties.Name="{DynamicResource 解压到此处}" ToolTip="{DynamicResource 解压到左侧指定的目录}" x:Name="ExtractStartButton">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <ctrl:TechIcon Kind="Here" Width="18" Height="18" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="{DynamicResource 解压到此处}" Margin="7,0,0,0" Style="{StaticResource LabelWithGlyph}" />
+              </StackPanel>
+            </Button>
+          </WrapPanel>
+          <TextBlock Grid.ColumnSpan="2" Text="{Binding EntriesSummary}" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Visibility="{Binding IsWideWorkspace, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVisibility}}" />
+        </Grid>
+      </Border>
+
+      <Border Grid.Row="6" Margin="0,4,0,0" Padding="14,10" Style="{StaticResource CardStyle}" Visibility="{Binding IsCreateMode, Converter={StaticResource BoolToVisibility}}" Grid.ColumnSpan="2">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+
+            <RowDefinition Height="*" />
+
+            <RowDefinition Height="Auto" />
+
+            <RowDefinition Height="Auto" />
+
+            <RowDefinition Height="Auto" />
+
+            <RowDefinition Height="Auto" />
+
+          </Grid.RowDefinitions>
+
+          <DockPanel Grid.Row="0" LastChildFill="False">
+            <TextBlock DockPanel.Dock="Left" Text="{DynamicResource 要压缩的文件与文件夹}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            <TextBlock DockPanel.Dock="Left" Margin="10,0,0,0" Text="{Binding SourceSummary}" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+              <Button Style="{StaticResource SecondaryButton}" MinWidth="88" Click="AddFiles_Click" AutomationProperties.Name="{DynamicResource 添加文件}">
+                <TextBlock Text="{DynamicResource 添加文件}" Style="{StaticResource LabelWithGlyph}" />
+              </Button>
+              <Button Style="{StaticResource SecondaryButton}" MinWidth="96" Margin="8,0,0,0" Click="AddFolder_Click" AutomationProperties.Name="{DynamicResource 添加文件夹}">
+                <TextBlock Text="{DynamicResource 添加文件夹}" Style="{StaticResource LabelWithGlyph}" />
+              </Button>
+              <Button Style="{StaticResource SecondaryButton}" MinWidth="64" Margin="8,0,0,0" Command="{Binding ClearSourcesCommand}" AutomationProperties.Name="{DynamicResource 清空列表}">
+                <TextBlock Text="{DynamicResource 清空}" Style="{StaticResource LabelWithGlyph}" />
+              </Button>
+            </StackPanel>
+          </DockPanel>
+
+          <Grid Grid.Row="1" Margin="0,8,0,0" MinHeight="50">
+
+            <Border Padding="12,4" CornerRadius="8" Background="{DynamicResource SurfaceSunkenBrush}" Visibility="{Binding HasSources, Converter={StaticResource BoolToVisibility}, ConverterParameter=Invert}">
+              <DockPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ctrl:TechIcon Kind="Create" Width="24" VerticalAlignment="Center" Margin="0,0,12,0" Height="24" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Text="{DynamicResource 还没有选择要压缩的内容}" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                  <TextBlock Text="{DynamicResource 点上方「添加文件 / 添加文件夹」，或直接把文件拖到窗口里}" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                </StackPanel>
+              </DockPanel>
+            </Border>
+            <ListBox ItemsSource="{Binding SourcePaths}" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Visibility="{Binding HasSources, Converter={StaticResource BoolToVisibility}}">
+              <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                  <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                  <Setter Property="Padding" Value="0" />
+                  <Setter Property="Margin" Value="0,0,0,4" />
+                </Style>
+              </ListBox.ItemContainerStyle>
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Border Padding="10,7" CornerRadius="8" Background="{DynamicResource SurfaceSunkenBrush}">
+                    <DockPanel LastChildFill="True">
+                      <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Width="28" Height="28" Margin="8,0,0,0" Click="RemoveSource_Click" Tag="{Binding}" AutomationProperties.Name="{DynamicResource 移除}">
+                        <ctrl:TechIcon Kind="Clear" Width="18" Height="18" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                      </Button>
+                      <TextBlock Text="{Binding}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </DockPanel>
+                  </Border>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Grid>
+
+          <DockPanel Grid.Row="2" Margin="0,12,0,0">
+            <TextBlock DockPanel.Dock="Left" Text="{DynamicResource 保存为}" Style="{StaticResource CaptionText}" Margin="2,0,9,0" />
+            <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" MinWidth="80" Margin="8,0,0,0" Click="BrowseDestination_Click" AutomationProperties.Name="{DynamicResource 选择输出位置}">
+              <TextBlock Text="{DynamicResource 浏览}" Style="{StaticResource LabelWithGlyph}" />
+            </Button>
+            <TextBox Height="{StaticResource ControlHeight}" VerticalContentAlignment="Center" Text="{Binding DestinationPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{DynamicResource 输出路径}" ui:ControlHelper.PlaceholderText="{DynamicResource 压缩包的保存位置}" ToolTip="{Binding DestinationPath}" />
+          </DockPanel>
+
+          <Grid Grid.Row="3" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="12" />
+              <ColumnDefinition Width="180" />
+              <ColumnDefinition Width="12" />
+              <ColumnDefinition Width="180" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+              <TextBlock Text="{DynamicResource 格式}" Style="{StaticResource HintText}" Margin="2,0,0,5" />
+
+              <ComboBox x:Name="FormatBox" Height="{StaticResource ControlHeight}" IsEnabled="{Binding CanChooseArchiveFormat}" ItemsSource="{Binding AvailableFormats}" SelectedItem="{Binding SelectedFormatOption, Mode=TwoWay}" DisplayMemberPath="DisplayName" AutomationProperties.Name="{DynamicResource 压缩格式}" />
+              <TextBlock Text="{Binding FormatSummary}" Style="{StaticResource HintText}" Margin="2,5,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <TextBlock Text="{DynamicResource 压缩级别}" Style="{StaticResource HintText}" Margin="2,0,0,5" />
+              <ComboBox x:Name="LevelBox" IsEnabled="{Binding CanChooseCompressionLevel}" Height="{StaticResource ControlHeight}" ItemsSource="{Binding AvailableLevels}" SelectedItem="{Binding SelectedLevelOption, Mode=TwoWay}" DisplayMemberPath="DisplayName" AutomationProperties.Name="{DynamicResource 压缩级别}" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="4">
+              <TextBlock Text="{DynamicResource 分卷大小}" Style="{StaticResource HintText}" Margin="2,0,0,5" />
+              <ComboBox x:Name="VolumeBox" Height="{StaticResource ControlHeight}" IsEnabled="{Binding CanChooseVolumeSize}" ItemsSource="{Binding AvailableVolumeSizes}" SelectedItem="{Binding SelectedVolumeSizeOption, Mode=TwoWay}" DisplayMemberPath="DisplayName" AutomationProperties.Name="{DynamicResource 分卷大小}" />
+              <TextBlock Text="{Binding VolumeSummary}" Style="{StaticResource HintText}" Margin="2,5,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+          </Grid>
+
+          <WrapPanel Grid.Row="4" Margin="0,10,0,0">
+            <Button x:Name="PasswordButton" IsEnabled="{Binding CanSetCompressionPassword}" HorizontalAlignment="Left" Style="{StaticResource SecondaryButton}" MinWidth="110" Height="36" Content="{Binding CompressionPasswordLabel}" Click="CompressionPassword_Click" AutomationProperties.Name="{DynamicResource 压缩包密码}" />
+            <CheckBox Content="{Binding SelfExtractingLabel}" IsChecked="{Binding IsSelfExtracting}" IsEnabled="{Binding CanMakeSelfExtracting}" VerticalAlignment="Center" Margin="16,0,0,0" ToolTip="{Binding SelfExtractingHint}" ToolTipService.ShowOnDisabled="True" />
+            <CheckBox Content="{DynamicResource 保护文件名（需密码）}" IsEnabled="{Binding CanProtectFileNames}" IsChecked="{Binding HideFileNames}" VerticalAlignment="Center" Margin="16,0,0,0" ToolTip="{DynamicResource 用 AES-256 加密的外层 ZIP 隐藏文件名。内层是普通 ZIP，不支持分卷或自解压。}" />
+          </WrapPanel>
+
+          <DockPanel Grid.Row="5" Margin="0,14,0,0" LastChildFill="False">
+            <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" MinWidth="130" Margin="8,0,0,0" Command="{Binding CreateArchiveCommand}" AutomationProperties.Name="{DynamicResource 开始压缩}">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <ctrl:TechIcon Kind="Create" Width="18" Height="18" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="{DynamicResource 开始压缩}" Margin="7,0,0,0" Style="{StaticResource LabelWithGlyph}" />
+              </StackPanel>
+            </Button>
+            <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" Text="{Binding CreateOutputHint}" Style="{StaticResource HintText}" TextWrapping="Wrap" />
+          </DockPanel>
+        </Grid>
+      </Border>
+
+      <Border Grid.Row="7" Margin="0,4,0,0" Padding="14,10" Style="{StaticResource CardStyle}" Visibility="{Binding IsConvertMode, Converter={StaticResource BoolToVisibility}}" Grid.ColumnSpan="2">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+
+            <RowDefinition Height="Auto" />
+
+            <RowDefinition Height="*" />
+
+            <RowDefinition Height="Auto" />
+
+            <RowDefinition Height="Auto" />
+
+            <RowDefinition Height="Auto" />
+
+          </Grid.RowDefinitions>
+
+          <Border Grid.Row="0" Padding="12,9" CornerRadius="8" Background="{DynamicResource AccentTintBrush}">
+            <DockPanel>
+
+              <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Height="26" MinWidth="88" Padding="10,0" Margin="10,0,0,0" Command="{Binding RefreshEnginesCommand}" AutomationProperties.Name="{DynamicResource 重新检测引擎}" ToolTip="{DynamicResource 装完转换引擎后点这里立即生效，无需重启}">
+                <TextBlock Text="{DynamicResource 重新检测}" Style="{StaticResource LabelWithGlyph}" />
+              </Button>
+              <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Height="26" MinWidth="96" Padding="10,0" Click="LocateEngine_Click" AutomationProperties.Name="{DynamicResource 指定引擎位置}" ToolTip="{DynamicResource 自动找不到时，手动指出 soffice.exe 的位置（便携版 / 非标准路径常用）}">
+                <TextBlock Text="{DynamicResource 指定引擎位置}" Style="{StaticResource LabelWithGlyph}" />
+              </Button>
+              <ctrl:TechIcon Kind="Document" Width="18" Height="18" Margin="0,0,9,0" Foreground="{DynamicResource AccentPressedBrush}" />
+              <TextBlock TextWrapping="Wrap" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding ConversionEngineStatusText}" Visibility="{Binding IsConversionAvailable, Converter={StaticResource BoolToVisibility}}" />
+              <TextBlock TextWrapping="Wrap" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="{DynamicResource DangerBrush}" Text="{Binding ConversionUnavailableReason}" Visibility="{Binding IsConversionAvailable, Converter={StaticResource BoolToVisibility}, ConverterParameter=Invert}" />
+            </DockPanel>
+          </Border>
+
+          <DockPanel Grid.Row="1" Margin="0,10,0,0" LastChildFill="False">
+            <TextBlock DockPanel.Dock="Left" Text="{DynamicResource 待转换文件}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            <TextBlock DockPanel.Dock="Left" Margin="10,0,0,0" Text="{Binding ConvertSummary}" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+              <Button Style="{StaticResource SecondaryButton}" MinWidth="96" Click="AddConvertFiles_Click" AutomationProperties.Name="{DynamicResource 添加待转换文件}">
+                <TextBlock Text="{DynamicResource 添加文件}" Style="{StaticResource LabelWithGlyph}" />
+              </Button>
+              <Button Style="{StaticResource SecondaryButton}" MinWidth="64" Margin="8,0,0,0" Command="{Binding ClearConvertItemsCommand}" AutomationProperties.Name="{DynamicResource 清空转换列表}">
+                <TextBlock Text="{DynamicResource 清空}" Style="{StaticResource LabelWithGlyph}" />
+              </Button>
+            </StackPanel>
+          </DockPanel>
+
+          <Grid Grid.Row="2" Margin="0,8,0,0" MinHeight="50">
+            <Border Padding="12,4" CornerRadius="8" Background="{DynamicResource SurfaceSunkenBrush}" Visibility="{Binding HasConvertItems, Converter={StaticResource BoolToVisibility}, ConverterParameter=Invert}">
+              <DockPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ctrl:TechIcon Kind="Document" Width="24" VerticalAlignment="Center" Margin="0,0,12,0" Height="24" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Text="{DynamicResource 还没有选择要转换的文档}" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                  <TextBlock Text="{DynamicResource 可添加 Word、Excel、PowerPoint 和 ODF 文件。支持的格式取决于本机引擎。}" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                </StackPanel>
+              </DockPanel>
+            </Border>
+            <ListBox ItemsSource="{Binding ConvertItems}" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Visibility="{Binding HasConvertItems, Converter={StaticResource BoolToVisibility}}">
+              <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                  <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                  <Setter Property="Padding" Value="0" />
+                  <Setter Property="Margin" Value="0,0,0,4" />
+                </Style>
+              </ListBox.ItemContainerStyle>
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Border Padding="10,7" CornerRadius="8" Background="{DynamicResource SurfaceSunkenBrush}">
+                    <DockPanel LastChildFill="True">
+                      <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Width="28" Height="28" Margin="8,0,0,0" Click="RemoveConvertFile_Click" Tag="{Binding SourcePath}" AutomationProperties.Name="{DynamicResource 移除}">
+                        <ctrl:TechIcon Kind="Clear" Width="18" Height="18" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                      </Button>
+
+                      <ctrl:TechIcon Kind="Done" Width="18" Height="18" Margin="0,0,9,0" Foreground="{DynamicResource SuccessBrush}" VerticalAlignment="Center" Visibility="{Binding CanConvert, Converter={StaticResource BoolToVisibility}}" />
+                      <ctrl:TechIcon Kind="Broken" Width="18" Height="18" Margin="0,0,9,0" Foreground="{DynamicResource DangerBrush}" VerticalAlignment="Center" Visibility="{Binding CanConvert, Converter={StaticResource BoolToVisibility}, ConverterParameter=Invert}" />
+                      <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding FileName}" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{Binding StatusText}" FontSize="11" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                      </StackPanel>
+                    </DockPanel>
+                  </Border>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Grid>
+
+          <DockPanel Grid.Row="3" Margin="0,9,0,0">
+            <TextBlock DockPanel.Dock="Left" Text="{DynamicResource 输出到}" Style="{StaticResource CaptionText}" Margin="2,0,9,0" />
+            <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" MinWidth="80" Margin="8,0,0,0" Click="BrowseConvertOutput_Click" AutomationProperties.Name="{DynamicResource 选择输出目录}">
+              <TextBlock Text="{DynamicResource 浏览}" Style="{StaticResource LabelWithGlyph}" />
+            </Button>
+            <TextBox Height="{StaticResource ControlHeight}" VerticalContentAlignment="Center" Text="{Binding ConvertOutputDirectory, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{DynamicResource 转换输出目录}" ui:ControlHelper.PlaceholderText="{DynamicResource 留空则输出到每个文件所在目录}" ToolTip="{Binding ConvertOutputDirectory}" />
+          </DockPanel>
+
+          <StackPanel Grid.Row="4" Margin="0,8,0,0">
+            <TextBlock Text="{DynamicResource 转换为}" Style="{StaticResource HintText}" Margin="2,0,0,4" />
+            <ComboBox x:Name="ConversionTargetBox" Width="320" HorizontalAlignment="Left" Height="{StaticResource ControlHeight}" ItemsSource="{Binding AvailableConvertTargets}" SelectedValuePath="Format" SelectedValue="{Binding ConvertTarget, Mode=TwoWay}" DisplayMemberPath="DisplayName" AutomationProperties.Name="{DynamicResource 目标格式}" />
+            <TextBlock Text="{Binding ConvertTargetHint}" Style="{StaticResource HintText}" Margin="2,5,0,0" TextWrapping="Wrap" MaxWidth="560" HorizontalAlignment="Left" />
+          </StackPanel>
+
+          <DockPanel Grid.Row="5" Margin="0,10,0,0" LastChildFill="False">
+            <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" MinWidth="130" Margin="8,0,0,0" Command="{Binding ConvertFilesCommand}" AutomationProperties.Name="{DynamicResource 开始转换}">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <ctrl:TechIcon Kind="Document" Width="18" Height="18" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="{DynamicResource 开始转换}" Margin="7,0,0,0" Style="{StaticResource LabelWithGlyph}" />
+              </StackPanel>
+            </Button>
+            <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" Text="{DynamicResource 逐个转换；个别文件失败不影响其余文件，最后会汇总结果。}" Style="{StaticResource HintText}" TextWrapping="Wrap" />
+          </DockPanel>
+        </Grid>
+      </Border>
+
+      <Border Grid.Row="8" Margin="0,4,0,0" Padding="14,10" Style="{StaticResource CardStyle}" Visibility="{Binding IsImageMode, Converter={StaticResource BoolToVisibility}}" Grid.ColumnSpan="2">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+
+          <Border Grid.Row="0" Padding="12,6" CornerRadius="8" Background="{DynamicResource AccentTintBrush}">
+            <DockPanel>
+              <ctrl:TechIcon Kind="Image" Width="18" Height="18" Margin="0,0,9,0" Foreground="{DynamicResource AccentPressedBrush}" />
+              <TextBlock TextWrapping="Wrap" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{DynamicResource 支持 PNG、JPG、BMP、GIF、TIFF 互转和合成 PDF。动图或多页图片只取第一帧，请保留原文件。}" />
+            </DockPanel>
+          </Border>
+
+          <DockPanel Grid.Row="1" Margin="0,12,0,0" LastChildFill="False">
+            <TextBlock DockPanel.Dock="Left" Text="{DynamicResource 待转换图片}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            <TextBlock DockPanel.Dock="Left" Margin="10,0,0,0" Text="{Binding ImageSummary}" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+              <Button Style="{StaticResource SecondaryButton}" MinWidth="88" Click="AddImageFiles_Click" AutomationProperties.Name="{DynamicResource 添加图片}">
+                <TextBlock Text="{DynamicResource 添加图片}" Style="{StaticResource LabelWithGlyph}" />
+              </Button>
+              <Button Style="{StaticResource SecondaryButton}" MinWidth="64" Margin="8,0,0,0" Command="{Binding ClearImageItemsCommand}" AutomationProperties.Name="{DynamicResource 清空图片列表}">
+                <TextBlock Text="{DynamicResource 清空}" Style="{StaticResource LabelWithGlyph}" />
+              </Button>
+            </StackPanel>
+          </DockPanel>
+
+          <Grid Grid.Row="2" Margin="0,8,0,0" MinHeight="50">
+            <Border Padding="12,4" CornerRadius="8" Background="{DynamicResource SurfaceSunkenBrush}" Visibility="{Binding HasImageItems, Converter={StaticResource BoolToVisibility}, ConverterParameter=Invert}">
+              <DockPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ctrl:TechIcon Kind="Image" Width="24" VerticalAlignment="Center" Margin="0,0,12,0" Height="24" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Text="{DynamicResource 还没有选择要转换的图片}" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                  <TextBlock Text="{DynamicResource 点上方「添加图片」，或直接把图片拖到窗口里}" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                </StackPanel>
+              </DockPanel>
+            </Border>
+            <ListBox ItemsSource="{Binding ImageItems}" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Visibility="{Binding HasImageItems, Converter={StaticResource BoolToVisibility}}">
+              <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                  <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                  <Setter Property="Padding" Value="0" />
+                  <Setter Property="Margin" Value="0,0,0,4" />
+                </Style>
+              </ListBox.ItemContainerStyle>
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Border Padding="10,7" CornerRadius="8" Background="{DynamicResource SurfaceSunkenBrush}">
+                    <DockPanel LastChildFill="True">
+                      <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Width="28" Height="28" Margin="8,0,0,0" Click="RemoveImageFile_Click" Tag="{Binding SourcePath}" AutomationProperties.Name="{DynamicResource 移除}">
+                        <ctrl:TechIcon Kind="Clear" Width="18" Height="18" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                      </Button>
+                      <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding FileName}" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{Binding DetailText}" FontSize="11" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                      </StackPanel>
+                    </DockPanel>
+                  </Border>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Grid>
+
+          <DockPanel Grid.Row="3" Margin="0,9,0,0">
+            <TextBlock DockPanel.Dock="Left" Text="{DynamicResource 输出到}" Style="{StaticResource CaptionText}" Margin="2,0,9,0" />
+            <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" MinWidth="80" Margin="8,0,0,0" Click="BrowseImageOutput_Click" AutomationProperties.Name="{DynamicResource 选择图片输出目录}">
+              <TextBlock Text="{DynamicResource 浏览}" Style="{StaticResource LabelWithGlyph}" />
+            </Button>
+            <TextBox Height="{StaticResource ControlHeight}" VerticalContentAlignment="Center" Text="{Binding ImageOutputDirectory, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{DynamicResource 图片输出目录}" ui:ControlHelper.PlaceholderText="{DynamicResource 留空则输出到每张图片所在目录}" ToolTip="{Binding ImageOutputDirectory}" />
+          </DockPanel>
+
+          <Grid Grid.Row="4" Margin="0,8,0,0">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="12" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+              <TextBlock Text="{DynamicResource 目标格式}" Style="{StaticResource HintText}" Margin="2,0,0,5" />
+              <ComboBox Height="{StaticResource ControlHeight}" ItemsSource="{Binding AvailableImageFormats}" SelectedItem="{Binding SelectedImageFormatOption, Mode=TwoWay}" DisplayMemberPath="DisplayName" AutomationProperties.Name="{DynamicResource 目标图片格式}" />
+              <TextBlock Text="{Binding ImageFormatSummary}" Style="{StaticResource HintText}" Margin="2,5,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+
+              <StackPanel Visibility="{Binding IsQualityRelevant, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="{Binding ImageQualityLabel}" Style="{StaticResource HintText}" Margin="2,0,0,5" />
+                <Slider Minimum="10" Maximum="100" Value="{Binding ImageQuality, Mode=TwoWay}" TickFrequency="10" IsSnapToTickEnabled="True" AutomationProperties.Name="{DynamicResource JPEG 质量}" ToolTip="{DynamicResource 质量越低文件越小；照片建议 80-90}" />
+              </StackPanel>
+              <StackPanel Visibility="{Binding IsQualityRelevant, Converter={StaticResource BoolToVisibility}, ConverterParameter=Invert}">
+                <TextBlock Text="{DynamicResource 质量}" Style="{StaticResource HintText}" Margin="2,0,0,5" />
+                <TextBlock Text="{DynamicResource 该格式为无损压缩，没有质量参数。}" Style="{StaticResource HintText}" Margin="2,6,0,0" TextWrapping="Wrap" />
+              </StackPanel>
+
+            </StackPanel>
+            <DockPanel Grid.Row="1" Grid.ColumnSpan="3" Margin="0,6,0,0">
+              <CheckBox VerticalAlignment="Center" Content="{DynamicResource 限制最大尺寸}" IsChecked="{Binding LimitImageSize, Mode=TwoWay}" AutomationProperties.Name="{DynamicResource 限制最大尺寸}" />
+              <StackPanel Orientation="Horizontal" Margin="12,0" IsEnabled="{Binding LimitImageSize}">
+                <TextBlock Text="{DynamicResource 宽}" Style="{StaticResource HintText}" VerticalAlignment="Center" />
+                <TextBox Width="70" Margin="5,0,0,0" Height="28" VerticalContentAlignment="Center" Text="{Binding ImageMaxWidth, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{DynamicResource 最大宽度}" />
+                <TextBlock Text="{DynamicResource 高}" Style="{StaticResource HintText}" Margin="10,0,0,0" VerticalAlignment="Center" />
+                <TextBox Width="70" Margin="5,0,0,0" Height="28" VerticalContentAlignment="Center" Text="{Binding ImageMaxHeight, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{DynamicResource 最大高度}" />
+                <TextBlock Text="{DynamicResource 像素}" Style="{StaticResource HintText}" Margin="6,0,0,0" VerticalAlignment="Center" />
+              </StackPanel>
+              <TextBlock Text="{DynamicResource 等比缩放，只缩小不放大。}" Style="{StaticResource HintText}" VerticalAlignment="Center" TextWrapping="Wrap" />
+            </DockPanel>
+          </Grid>
+
+          <DockPanel Grid.Row="5" Margin="0,10,0,0" LastChildFill="False">
+            <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" MinWidth="130" Margin="8,0,0,0" Command="{Binding ConvertImagesCommand}" AutomationProperties.Name="{DynamicResource 开始转换图片}">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <ctrl:TechIcon Kind="Image" Width="18" Height="18" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                <TextBlock Text="{DynamicResource 开始转换}" Margin="7,0,0,0" Style="{StaticResource LabelWithGlyph}" />
+              </StackPanel>
+            </Button>
+            <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" Text="{DynamicResource 选 PDF 且有多张图时会按列表顺序合成一个文件；个别图片失败不影响其余。}" Style="{StaticResource HintText}" TextWrapping="Wrap" />
+          </DockPanel>
+        </Grid>
+      </Border>
+
+      <Border Grid.Row="10" Margin="0,12,0,0" Style="{StaticResource CardStyle}" Padding="16,12" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" Grid.ColumnSpan="2">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Style="{StaticResource DangerButton}" MinWidth="82" Margin="14,0,0,0" Command="{Binding CancelCommand}" AutomationProperties.Name="{DynamicResource 取消}">
+            <StackPanel Orientation="Horizontal">
+              <ctrl:TechIcon Kind="Clear" Width="18" Height="18" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+              <TextBlock Text="{DynamicResource 取消}" Margin="6,0,0,0" Style="{StaticResource LabelWithGlyph}" />
+            </StackPanel>
+          </Button>
+          <TextBlock DockPanel.Dock="Right" Width="48" Text="{Binding ProgressText}" TextAlignment="Right" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+
+          <TextBlock DockPanel.Dock="Top" Margin="0,0,0,6" Text="{Binding ProcessingProgressText}" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+          <Grid VerticalAlignment="Center">
+            <ProgressBar Height="6" Maximum="100" Background="{DynamicResource ProgressBarTrackThemeBrush}" Foreground="{DynamicResource ProgressBarForegroundThemeBrush}" Value="{Binding ProgressValue, Mode=OneWay}" />
+          </Grid>
+        </DockPanel>
+      </Border>
+
+      <Border Grid.Row="11" Margin="0,12,0,0" Padding="4,0,2,0" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" Grid.ColumnSpan="2">
+        <DockPanel Margin="0,9,0,0" LastChildFill="False">
+          <ctrl:TechIcon Kind="File" Width="18" Height="18" Margin="6,0,8,0" Foreground="{DynamicResource TextFillColorDisabledBrush}" />
+          <TextBlock DockPanel.Dock="Left" Text="{Binding StatusText}" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+
+          <TextBlock DockPanel.Dock="Right" Text="{x:Static local:AppVersion.Display}" FontSize="11" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorDisabledBrush}" />
+        </DockPanel>
+      </Border>
+      <Border x:Name="EditorialOutputPane" Grid.Row="4" Grid.Column="1" Margin="10,0,0,0" Padding="16" IsEnabled="{Binding HasWorkToDo}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel>
+            <TextBlock x:Name="EditorialOutputNumber" Text="{DynamicResource 03 / 输出设置}" FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+            <TextBlock x:Name="EditorialOutputHeading" Text="{DynamicResource 输出位置}" FontSize="20" FontWeight="Bold" Margin="0,8,0,16" />
+            <TextBox x:Name="EditorialOutputPath" Height="32" Text="{Binding OutputDirectory, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" ToolTip="{Binding OutputDirectory}" />
+            <Button Content="{DynamicResource 浏览文件夹…}" Click="BrowseOutputButton_Click" Style="{StaticResource SecondaryButton}" Margin="0,10,0,0" HorizontalAlignment="Left" />
+            <TextBlock Text="{DynamicResource 留空时，在压缩包旁边创建同名解压目录。}" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Margin="0,16,0,0" />
+            <Border Height="1" Background="{DynamicResource DividerStrokeColorDefaultBrush}" Margin="0,18,0,18" />
+            <TextBlock Text="{DynamicResource 文件保持井然有序}" FontSize="13" FontWeight="SemiBold" />
+            <TextBlock Text="{DynamicResource 分类建议由你预览、确认后再执行。}" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Margin="0,8,0,0" />
+          </StackPanel>
+        </ScrollViewer>
+        <Border.Style>
+          <Style TargetType="Border" BasedOn="{StaticResource CardStyle}">
+            <Setter Property="Visibility" Value="{Binding IsWideWorkspace, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVisibility}}" />
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding IsExtractMode}" Value="False">
+                <Setter Property="Visibility" Value="Collapsed" />
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </Border.Style>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

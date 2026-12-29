@@ -1,0 +1,31 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DrawingImage x:Key="PurpleArchiveGraphic">
+    <DrawingImage.Drawing><DrawingGroup>
+      <GeometryDrawing Brush="Transparent" Geometry="M0,0 H160 V100 H0 Z"/>
+      <GeometryDrawing Brush="#362354" Geometry="M21,69 L79,44 L140,69 L79,96 Z"><GeometryDrawing.Pen><Pen Brush="#B2A0E6" Thickness="1"/></GeometryDrawing.Pen></GeometryDrawing>
+      <GeometryDrawing Brush="#5A3487" Geometry="M21,47 L79,22 L140,47 L79,74 Z"><GeometryDrawing.Pen><Pen Brush="#D5C1FA" Thickness="1.2"/></GeometryDrawing.Pen></GeometryDrawing>
+      <GeometryDrawing Brush="#9166CE" Geometry="M21,26 L79,2 L140,26 L79,52 Z"><GeometryDrawing.Pen><Pen Brush="#F0DEFF" Thickness="1.6"/></GeometryDrawing.Pen></GeometryDrawing>
+      <GeometryDrawing Geometry="M21,26 V69 M79,52 V96 M140,26 V69 M49,14 L111,39 M49,37 L111,62"><GeometryDrawing.Pen><Pen Brush="#E3D0FF" Thickness="0.8"/></GeometryDrawing.Pen></GeometryDrawing>
+      <GeometryDrawing Brush="#C6ED85" Geometry="M145,73 H152 V80 H145 Z"/>
+    </DrawingGroup></DrawingImage.Drawing>
+  </DrawingImage>
+  <DrawingImage x:Key="PurpleCheckGraphic">
+    <DrawingImage.Drawing><DrawingGroup>
+      <GeometryDrawing Brush="Transparent" Geometry="M0,0 H160 V100 H0 Z"/>
+      <GeometryDrawing Geometry="M27,22 V10 H40 M121,10 H134 V22 M27,79 V91 H40 M121,91 H134 V79 M80,0 V100 M10,50 H151"><GeometryDrawing.Pen><Pen Brush="#7E68A7" Thickness="1"/></GeometryDrawing.Pen></GeometryDrawing>
+      <GeometryDrawing Geometry="M115,50 A35,35 0 1 1 45,50 A35,35 0 1 1 115,50"><GeometryDrawing.Pen><Pen Brush="#B99CE8" Thickness="1.7"/></GeometryDrawing.Pen></GeometryDrawing>
+      <GeometryDrawing Geometry="M63,50 L75,63 L99,35"><GeometryDrawing.Pen><Pen Brush="#C6ED85" Thickness="3"/></GeometryDrawing.Pen></GeometryDrawing>
+      <GeometryDrawing Brush="#9A70D2" Geometry="M20,46 H28 V54 H20 Z M131,46 H139 V54 H131 Z"/>
+    </DrawingGroup></DrawingImage.Drawing>
+  </DrawingImage>
+  <DrawingImage x:Key="PurpleAssistantGraphic">
+    <DrawingImage.Drawing><DrawingGroup>
+      <GeometryDrawing Brush="Transparent" Geometry="M0,0 H160 V100 H0 Z"/>
+      <GeometryDrawing Geometry="M80,47 L27,17 M80,47 L135,22 M80,47 L119,83 M80,47 L36,84 M27,17 L36,84 M135,22 L119,83"><GeometryDrawing.Pen><Pen Brush="#AE91DA" Thickness="1.4"/></GeometryDrawing.Pen></GeometryDrawing>
+      <GeometryDrawing Brush="#7049A6" Geometry="M62,29 H98 V65 H62 Z"><GeometryDrawing.Pen><Pen Brush="#DAC7FA" Thickness="1.3"/></GeometryDrawing.Pen></GeometryDrawing>
+      <GeometryDrawing Brush="#C6ED85" Geometry="M33,17 A6,6 0 1 1 21,17 A6,6 0 1 1 33,17 M141,22 A6,6 0 1 1 129,22 A6,6 0 1 1 141,22"/>
+      <GeometryDrawing Brush="#BB92F2" Geometry="M42,84 A6,6 0 1 1 30,84 A6,6 0 1 1 42,84 M125,83 A6,6 0 1 1 113,83 A6,6 0 1 1 125,83"/>
+      <GeometryDrawing Geometry="M73,46 H88 M80,39 V54"><GeometryDrawing.Pen><Pen Brush="#F1E9FF" Thickness="1.8"/></GeometryDrawing.Pen></GeometryDrawing>
+    </DrawingGroup></DrawingImage.Drawing>
+  </DrawingImage>
+</ResourceDictionary>

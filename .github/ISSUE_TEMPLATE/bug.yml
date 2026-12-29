@@ -1,0 +1,37 @@
+name: 故障报告 · Bug report
+description: 复现一个文件处理或桌面界面问题。Report a reproducible problem.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请使用自行生成的小样本。请勿上传原文件、密码、账号、私人路径、未脱敏的截图或完整日志。
+        Use synthetic data. Remove paths and identifiers. [Privately report security issues](https://github.com/kundbd/FileBox-Community/security/policy).
+  - type: input
+    id: version
+    attributes:
+      label: 文件盒子版本及来源 / Version and package
+      placeholder: 1.0.0-preview.1, portable
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: 运行环境 / Windows and .NET Desktop Runtime versions
+      description: 界面问题请注明主题、语言和显示缩放。For UI issues include theme, language and DPI.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 给出文件格式、大小和样本生成方法。For conversions include the local converter and version.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期与实际结果 / Expected and actual results
+      description: 可附去除私人信息的错误提示或退出码。Include a redacted error or exit code.
+    validations:
+      required: true

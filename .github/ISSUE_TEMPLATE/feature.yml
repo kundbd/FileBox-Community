@@ -1,0 +1,22 @@
+name: 改进建议 · Feature request
+description: 从实际工作中的一个麻烦说起。Tell us about a specific task.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 想解决什么问题？ / What are you trying to do?
+      description: 请用虚构文件名描述当前操作。Use fictional names and paths.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 希望怎样操作？ / How should it work?
+      description: 请考虑离线环境、已有文件、取消和出错时的行为。Consider offline use, conflicts and cancellation.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 怎样验证？ / How could we test it?

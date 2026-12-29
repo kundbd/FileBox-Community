@@ -1,0 +1,82 @@
+FileBox Community Edition
+Third-party software notices / 第三方软件声明
+==================================================
+
+本项目根目录的 MIT 许可仅覆盖本项目有权许可的原创部分。第三方软件
+及随附的原始版权声明和使用条件各自保留效力。完整条文见 licenses/。
+软件不包含 Microsoft Office、LibreOffice、WinRAR 或 7-Zip 桌面程序。
+
+The root MIT license covers original FileBox contributions. Third-party
+components retain their own copyright and license terms. The following
+notices accompany this source tree and the Windows distribution. The
+self-extracting archive embeds license texts in its Licenses dialog.
+
+Runtime components
+------------------
+
+SharpCompress 0.48.0
+https://github.com/adamhathcock/sharpcompress/tree/0.48.0
+MIT. See licenses/archive-libraries.txt for the upstream license and the
+additional notices for bundled codecs and other source contributions.
+RAR support is for decoding only. The UnRAR terms prohibit using its code
+to recreate the proprietary RAR compression algorithm. FileBox does not
+provide a RAR encoder. This MIT project does not relicense those components.
+
+SharpZipLib 1.4.2
+https://github.com/icsharpcode/SharpZipLib/tree/v1.4.2
+MIT. See licenses/archive-libraries.txt.
+
+CommunityToolkit.Mvvm 8.4.0
+https://github.com/CommunityToolkit/dotnet/tree/v8.4.0
+MIT. See licenses/CommunityToolkit.Mvvm.txt and CommunityToolkit.NOTICES.txt.
+
+ModernWpfUI 0.9.6 (ModernWpf and ModernWpf.Controls)
+https://github.com/Kinnara/ModernWpf/tree/v0.9.6
+MIT. Copyright (c) 2019 Yimeng Wu. See licenses/ModernWpfUI.txt.
+Portions derive from Microsoft WinUI (Microsoft Corporation) and WPF
+(.NET Foundation and Contributors), also MIT. See licenses/WinUI.txt
+and licenses/dotnet-desktop.txt.
+https://github.com/microsoft/microsoft-ui-xaml/blob/main/LICENSE
+
+Microsoft .NET apphost (Windows x64)
+https://github.com/dotnet/runtime
+https://github.com/dotnet/core/blob/main/license-information-windows.md
+The main executable and the single-file extractor use the framework-dependent
+.NET apphost. See licenses/dotnet-runtime.txt and dotnet-runtime.NOTICES.txt.
+Install Microsoft .NET 10 Desktop Runtime (x64) separately. This distribution
+does not include its runtime libraries. Microsoft's separate license terms
+apply to the runtime. If publishing for other platforms or bundling a runtime,
+review all applicable notices and distribution requirements first.
+
+Packaging and development
+-------------------------
+
+The installer uses Inno Setup by Jordan Russell and Martijn Laan.
+https://jrsoftware.org/isinfo.php
+The compiler is not distributed. See licenses/InnoSetup.txt.
+
+The build and test projects retrieve the following tools via NuGet.
+They are not included in the application distribution.
+- Microsoft.NET.ILLink.Tasks, Microsoft.NET.Test.Sdk, Microsoft.CodeCoverage,
+  Microsoft.TestPlatform.ObjectModel and Microsoft.TestPlatform.TestHost (MIT)
+- Newtonsoft.Json (MIT)
+- xunit, xunit.core, xunit.assert, xunit.abstractions, xunit.analyzers,
+  xunit.extensibility.core, xunit.extensibility.execution and
+  xunit.runner.visualstudio (Apache-2.0)
+https://github.com/dotnet/runtime
+https://github.com/JamesNK/Newtonsoft.Json
+https://github.com/microsoft/vstest
+https://github.com/xunit/xunit
+https://github.com/xunit/visualstudio.xunit
+
+The three archive fixtures in the test project contain only deterministic
+synthetic text. They were produced with 7-Zip. No 7-Zip executable or
+library is redistributed. Windows fonts and system icons are accessed
+through Windows where available and are not shipped as separate assets.
+
+Optional interoperability
+-------------------------
+
+Microsoft Office and LibreOffice are separate, optional installations.
+FileBox calls the user's installed applications for document conversion.
+Their licenses, privacy settings, filters and availability remain separate.

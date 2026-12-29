@@ -1,0 +1,29 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DrawingImage x:Key="ArchiveEditorialGraphic">
+    <DrawingImage.Drawing><DrawingGroup>
+      <GeometryDrawing Brush="Transparent" Geometry="M0,0 H160 V100 H0 Z"/>
+      <GeometryDrawing Brush="#151515" Geometry="M22,34 L54,8 H128 V90 H22 Z"/>
+      <GeometryDrawing Brush="White" Geometry="M22,34 L54,8 V34 Z"/>
+      <GeometryDrawing Brush="{DynamicResource EditorialAccentBrush}" Geometry="M22,39 H128 V54 H22 Z"/>
+      <GeometryDrawing Brush="White" Geometry="M81,54 A36,36 0 0 1 117,90 H81 Z"/>
+      <GeometryDrawing Brush="White" Geometry="M43,65 L51,73 L43,81 L35,73 Z"/>
+      <GeometryDrawing Geometry="M7,34 H145 M54,0 V100 M137,7 V96"><GeometryDrawing.Pen><Pen Brush="#151515" Thickness="0.7"/></GeometryDrawing.Pen></GeometryDrawing>
+    </DrawingGroup></DrawingImage.Drawing>
+  </DrawingImage>
+  <DrawingImage x:Key="CheckEditorialGraphic">
+    <DrawingImage.Drawing><DrawingGroup>
+      <GeometryDrawing Brush="Transparent" Geometry="M0,0 H160 V100 H0 Z"/>
+      <GeometryDrawing Geometry="M32,10 H84 L111,36 V90 H32 Z M84,10 V36 H111 M45,48 H82 M45,60 H82 M45,72 H65"><GeometryDrawing.Pen><Pen Brush="{DynamicResource TextFillColorPrimaryBrush}" Thickness="1.6"/></GeometryDrawing.Pen></GeometryDrawing>
+      <GeometryDrawing Geometry="M20,3 V96 M120,3 V96 M8,36 H150 M8,90 H150"><GeometryDrawing.Pen><Pen Brush="{DynamicResource TextFillColorTertiaryBrush}" Thickness="0.6"/></GeometryDrawing.Pen></GeometryDrawing>
+      <GeometryDrawing Brush="{DynamicResource CardBackgroundFillColorDefaultBrush}" Geometry="M112,53 L132,66 L112,88 L92,66 Z"><GeometryDrawing.Pen><Pen Brush="{DynamicResource TextFillColorPrimaryBrush}" Thickness="1.8"/></GeometryDrawing.Pen></GeometryDrawing>
+    </DrawingGroup></DrawingImage.Drawing>
+  </DrawingImage>
+  <DrawingImage x:Key="AssistantEditorialGraphic">
+    <DrawingImage.Drawing><DrawingGroup>
+      <GeometryDrawing Brush="Transparent" Geometry="M0,0 H160 V100 H0 Z"/>
+      <GeometryDrawing Geometry="M8,10 H27 L35,20 H67 V47 H8 Z M82,63 H103 L111,73 H151 V96 H82 Z"><GeometryDrawing.Pen><Pen Brush="{DynamicResource WorkspaceAssistantInkBrush}" Thickness="1.8"/></GeometryDrawing.Pen></GeometryDrawing>
+      <GeometryDrawing Geometry="M67,32 H102 V64 M38,47 V86 H82 M132,9 V63"><GeometryDrawing.Pen><Pen Brush="{DynamicResource WorkspaceAssistantInkBrush}" Thickness="0.8"><Pen.DashStyle><DashStyle Dashes="2 3"/></Pen.DashStyle></Pen></GeometryDrawing.Pen></GeometryDrawing>
+      <GeometryDrawing Brush="{DynamicResource EditorialAccentBrush}" Geometry="M110,23 H147 V50 H110 Z"/>
+    </DrawingGroup></DrawingImage.Drawing>
+  </DrawingImage>
+</ResourceDictionary>

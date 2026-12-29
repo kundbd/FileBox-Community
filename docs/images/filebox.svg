@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="112" height="112" role="img" aria-label="FileBox">
+  <defs>
+    <linearGradient id="space" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2e6be6"/>
+      <stop offset="1" stop-color="#8b7be8"/>
+    </linearGradient>
+  </defs>
+  <rect width="28" height="28" rx="6" fill="url(#space)"/>
+  <path fill="white" fill-rule="evenodd" d="M12 5 21 10 21 19 12 24 3 19 3 10Z M12 7.5 6 11 12 14.5 18 11Z M5 13 5 17.8 11 21.2 11 16.2Z M13 16.2 13 21.2 19 17.8 19 13Z M9 2 15 2 15 4 9 4Z M23 8 25 8 25 14 23 14Z"/>
+</svg>
+
