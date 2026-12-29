@@ -70,6 +70,8 @@ public sealed class ConvertPublishTests : IDisposable
         Move(stage, target);
         var entry = Path.Combine(target, "entry");
         var time = File.GetLastWriteTimeUtc(entry);
+        // Advance past one Windows NTFS ChangeTime clock tick (~15.6 ms) before mutating the same file in place.
+        Thread.Sleep(40);
         if (replace) File.Move(entry, At("saved"));
         File.WriteAllText(entry, "new");
         File.SetLastWriteTimeUtc(entry, time);
@@ -140,6 +142,8 @@ public sealed class ConvertPublishTests : IDisposable
     {
         File.WriteAllText(At("part"), "generated");
         Move(At("part"), At("out"));
+        // Advance past one Windows NTFS ChangeTime clock tick (~15.6 ms) so rename-out/rename-back stamps a newer ChangeTime.
+        Thread.Sleep(40);
         File.Move(At("out"), At("saved"));
         File.Move(At("saved"), At("out"));
         Assert.Throws<TargetInvocationException>(Undo);
